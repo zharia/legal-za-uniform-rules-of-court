@@ -11861,20 +11861,21 @@ theorem rule24_later_delivery_after_refusal_requires_court_permission
 theorem rule24_reconvention_requires_rules18_and20_particulars
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r) :
-    r.claimMaterialFactsComplyWithRules18And20 := h.2.1
+    r.rule18ParticularsCompliant ∧ r.rule20ParticularsCompliant :=
+  ⟨h.2.1, h.2.2.1⟩
 
 theorem rule24_document_must_be_separate_or_clearly_headed
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r) :
     r.separatelyDocumentedOrClearlyHeaded :=
-  h.2.2.2.1
+  h.2.2.2.2.1
 
 theorem rule24_joining_other_persons_requires_leave
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r)
     (hjoin : r.otherPersonsJoinedWithPlaintiff) :
     r.courtLeaveToJoinOtherPersons :=
-  (h.2.2.2.2.2 hjoin).2.1
+  (h.2.2.2.2.2.2 hjoin).2.1
 
 theorem rule24_joining_other_persons_requires_entitlement_and_terms
     (r : Rule24ReconventionClaim)
@@ -11882,7 +11883,7 @@ theorem rule24_joining_other_persons_requires_entitlement_and_terms
     (hjoin : r.otherPersonsJoinedWithPlaintiff) :
     r.defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff ∧
       r.courtTermsForJoinderComplied := by
-  have hjoinFacts := h.2.2.2.2.2 hjoin
+  have hjoinFacts := h.2.2.2.2.2.2 hjoin
   exact ⟨hjoinFacts.1, hjoinFacts.2.2⟩
 
 theorem rule24_joining_other_persons_requires_additional_title_unless_rule18_proviso
@@ -11892,7 +11893,7 @@ theorem rule24_joining_other_persons_requires_additional_title_unless_rule18_pro
     r.rule18_2ProvisoApplies ∨
       (r.pleaHasAdditionalTitleCorrespondingToAction ∧
         r.allFurtherPleadingsCarryAdditionalTitle) :=
-  h.2.2.2.2.1 hjoin
+  h.2.2.2.2.2.1 hjoin
 
 theorem rule24_irregular_claim_entitles_other_party_to_rule30_route
     (r : Rule24ReconventionClaim)
