@@ -14506,6 +14506,44 @@ def rule30RemedyFixture : Rule30IrregularProceedingRemedy :=
     applicationForExtensionToComply := False
     extensionApplicationIsOnlyFurtherStep := False }
 
+/-- A Rule 24(5) irregular reconvention is connected to the actual
+    Rule 30(2) admissibility gate. This does not deem the application
+    admissible merely because the Rule 24 defect exists. -/
+def Rule24Rule30ApplicationAdmissible
+    (claim : Rule24ReconventionClaim)
+    (remedy : Rule30IrregularProceedingRemedy) : Prop :=
+  Rule24NonComplianceIsIrregularStep claim ∧
+    claim.otherPartyMayActUnderRule30 ∧
+    remedy.irregularOrImproperStepTaken ∧
+    Rule30ApplicationAdmissible remedy
+
+theorem rule24_rule30_composition_requires_rule30_application_gate
+    (claim : Rule24ReconventionClaim)
+    (remedy : Rule30IrregularProceedingRemedy)
+    (h : Rule24Rule30ApplicationAdmissible claim remedy) :
+    Rule30ApplicationAdmissible remedy :=
+  h.2.2.2
+
+example : Rule24Rule30ApplicationAdmissible
+    { rule24ReconventionFixture with
+      separatelyDocumentedOrClearlyHeaded := False }
+    rule30RemedyFixture := by
+  simp [Rule24Rule30ApplicationAdmissible,
+    Rule24NonComplianceIsIrregularStep, Rule24ReconventionCompliant,
+    Rule24DeliveryPermitted, Rule24DocumentFormatCompliant,
+    Rule24TitleCompliant, rule24ReconventionFixture,
+    Rule30ApplicationAdmissible, rule30RemedyFixture,
+    ValidRule30ChallengeDates] <;> native_decide
+
+example : ¬ Rule24Rule30ApplicationAdmissible
+    rule24ReconventionFixture rule30RemedyFixture := by
+  simp [Rule24Rule30ApplicationAdmissible,
+    Rule24NonComplianceIsIrregularStep, Rule24ReconventionCompliant,
+    Rule24DeliveryPermitted, Rule24DocumentFormatCompliant,
+    Rule24TitleCompliant, rule24ReconventionFixture,
+    Rule30ApplicationAdmissible, rule30RemedyFixture,
+    ValidRule30ChallengeDates] <;> native_decide
+
 example : Rule30CourtRemedy
     { rule30RemedyFixture with
       courtSetsAsideWholeOrPart := True
