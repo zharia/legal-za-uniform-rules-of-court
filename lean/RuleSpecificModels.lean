@@ -13268,7 +13268,9 @@ theorem rule27_party_agreement_excludes_rule27_one_court_route
   h.1
 
 def Rule27TimeReliefOrderCompliant (a : Rule27ExtensionApplication) : Prop :=
-  a.courtGrantsExtensionOrAbridgement → Rule27TimeReliefPermitted a
+  a.courtGrantsExtensionOrAbridgement →
+    (Rule27TimeReliefPermitted a ∧
+      (a.courtImposesTerms → a.courtTermsComplied))
 
 theorem rule27_court_extension_order_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
@@ -13282,6 +13284,46 @@ def Rule27TimeReliefNormativeForce : NormativeForce := .discretionary
 
 theorem rule27_court_time_relief_power_is_discretionary :
     Rule27TimeReliefNormativeForce = .discretionary := rfl
+
+example : Rule27TimeReliefOrderCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitSource := .prescribedByTheseRules
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+      courtCancelsExpiryConsequences := False
+      courtImposesTerms := True
+      courtTermsComplied := True
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27TimeLimitSourceInScope]
+
+example : ¬ Rule27TimeReliefOrderCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitSource := .prescribedByTheseRules
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+      courtCancelsExpiryConsequences := False
+      courtImposesTerms := True
+      courtTermsComplied := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27TimeLimitSourceInScope]
 
 def Rule27LateExtensionPermitted (a : Rule27ExtensionApplication) : Prop :=
   Rule27TimeReliefPermitted a ∧ a.applicationAfterOriginalExpiry
