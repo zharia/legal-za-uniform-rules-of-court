@@ -54,14 +54,14 @@ Code changes culminated in `79ffe3fafad25a376ca802cf9767ca247ac31de3`; intermedi
 
 Added Rule 20 date-boundary regressions for trigger-day exclusion (same-day delivery rejected; next court day accepted), month-end (28 January–18/19 February 2027), and leap-day/holiday crossing (29 February–22/23 March 2028). The existing suite already covered all three missing trigger elements, combined-summons exclusion, delivery/content negatives, separate-claim conditions, fifteenth/sixteenth-day boundaries, cross-year pleading-season exclusion and the March 2027 statutory holiday. Replaced the independent list-of-calendar-days Rule 20 implementation in CivilActionSequenceModels with compatibility aliases to the canonical Gregorian-date RuleSpecificModels model; the old divergent clock no longer exists.
 
-Code commits: `00cffc177b4012494be2a61148d25084eb89c809` (deadline boundaries), `ce630bf273070b49ebffeef22aa2f8a2530ac784` (canonical aliases). Provenance refresh: `b0698a8efd7f1d61255f8dc7304ecff7e13ae191`. Current inventory remains 4,952 declarations across eight modules. Rule 20's holiday-source audit and historical Gazette image/version proof remain outstanding. Integrated Lean and Pages acceptance for the combined Rule 19/20 batch is pending.
+Code commits: `00cffc177b4012494be2a61148d25084eb89c809` (deadline boundaries), `ce630bf273070b49ebffeef22aa2f8a2530ac784` (canonical aliases). Provenance refresh: `b0698a8efd7f1d61255f8dc7304ecff7e13ae191`. Current inventory remains 4,953 declarations across eight modules. Rule 20's holiday-source audit and historical Gazette image/version proof remain outstanding. Integrated Lean and Pages acceptance for the combined Rule 19/20 batch is pending.
 
 
 ## 2 January 2027 — Rule 22 adversarial and date-boundary completion batch
 
 The existing Rule 22 model already contained the ordinary/combined summons deadline branches, plea/exception alternatives, strike-out-only-with-exception guard, all Rule 22(4) postponement/override/non-extinguished-part/other-order gateways, per-allegation response inventory and detailed Rule 30 consequence theorem. Added the missing direct month-end and invalid-date regressions (28 January–25/26 February 2027; 30 February 2027 rejected), plus direct confessed-and-avoided and non-deemed-admission witnesses. The full test suite now covers each checklist branch; only shared holiday-source verification, primary Gazette/version proof and final independent review remain.
 
-Code commit: `0101ed5060f8280eafbfe7184148ea3f5cbce232`. Provenance line-map refresh: `b7ddbdbd8d726e67996b7613aea1f2cdb28bbacd`. Inventory remains 4,952 declarations across eight modules. Final Lean and Pages acceptance for the combined Rule 19/20/22 work is pending.
+Code commit: `0101ed5060f8280eafbfe7184148ea3f5cbce232`. Provenance line-map refresh: `b7ddbdbd8d726e67996b7613aea1f2cdb28bbacd`. Inventory remains 4,953 declarations across eight modules. Final Lean and Pages acceptance for the combined Rule 19/20/22 work is pending.
 
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
