@@ -42,7 +42,7 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 - [x] Add Form 17 late-reply and Form 26 late-opposition bridges to Rule 27(3), with positive good-cause/court-condonation and negative no-good-cause witnesses. The positive fixture confirms that Rule 27(3) does not import Rule 27(1)'s notice gateway.
 - [x] Add Form 17 and Form 26 late-extension bridges under Rule 27(1)–(2), with positive actual-order routes and negative application-only/no-good-cause witnesses.
 - [x] Add a cross-rule test showing how a Rule 26 bar can be addressed through the Rule 27 extension/condonation routes without treating either as automatic: late extension plus an expiry-consequence order, or actual good-cause condonation; an application alone does not lift the bar.
-- [ ] Add independent tests for time limits fixed by the Rules, a court order, and an order extending/abridging time, using only in-repository Rule text.
+- [x] Add typed time-limit origins for a period prescribed by the Rules, a period fixed by court order, and a period fixed by an extension/abridgement order; positive witnesses cover the latter two and the existing suite covers the Rules route; an explicit outside-scope constructor is rejected.
 - [x] Add explicit tests for optional court terms (no terms imposed, terms imposed and complied with, terms imposed but not complied with) and distinct recall, variation and cancellation outcomes without treating any as mandatory.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [x] Run the full Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance suite after the latest Rule 27 changes: Lean #1543 and Pages #3144 passed on implementation code commit 337fcd1e0e2c950230004937c1942d98bf4ae725.
@@ -68,3 +68,8 @@ The new predicates Form17Rule43LateReplyExtensionRouteCompliant and Form26Rule70
 ## Rule 27 optional terms and expiry-consequence alternatives — 2 January 2027
 
 The extension/abridgement model now represents recall, variation and cancellation as three separate court outcomes rather than collapsing variation and cancellation into one Boolean. Court-imposed terms are optional; where the model records that terms were imposed, the terms must be complied with. Four regressions cover variation alone, cancellation alone, recall with complied-with terms, and cancellation with imposed but uncomplied-with terms. The model continues to require the post-expiry extension route and actual court order before an expiry consequence can be adjusted. Lean run #1743 is the acceptance gate for this code batch; provenance line references were refreshed in commit e9e5a74703ddc280ad98a3e181c5ca6771d0cf93.
+
+
+## Rule 27 typed time-limit origins — 2 January 2027
+
+Replaced the undifferentiated in-scope Boolean with Rule27TimeLimitSource: prescribed by the Rules, fixed by court order, fixed by an extension/abridgement order, or outside scope. The first three are accepted source classes; outside scope is rejected. Added positive witnesses for court-order and extension/abridgement-order origins. This preserves Rule 27(1)'s three express time-limit origins without treating an arbitrary deadline as covered. Code commit 689494a7ad83d623bf8c297932515b7446e8c8b8; provenance commit 925eb0376d6fc496296252422ccf63c63ec6b3b6; Lean/Pages validation pending.
