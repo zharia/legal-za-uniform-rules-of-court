@@ -84,3 +84,8 @@ The Department of Justice Rules Board notice index was checked through 19 Decemb
 The current RuleSpecificModels contract now separates the mandatory consequence of an unachieved reserve price from the optional highest-bid sale. Failure to reach reserve requires the sheriff's report within five days with the prescribed auction/participant/highest-bid/relevant-factor particulars, the court's reconsideration and an order on how execution proceeds. A sale to the highest bidder is a separate discretionary outcome and additionally requires the court to consider both the report factors and any other relevant factor.
 
 The full eight-module Lean build and unfinished-proof guard passed for code head `96132473621ed53f476959245ca775931b9b48ce` in run #1653. This batch does not close the full GN R.3397/2023 source chain, Form21 page proof, general Rule46/Rule46A interaction, purchaser-default remedies or independent review. Rules46 and 46A remain **Partial**.
+
+
+## Rule 46/46A invalid-date rejection batch — 2 January 2027
+
+Added invalid-date rejection witnesses for all 11 Gregorian Rule 46 sale/notice/conditions date functions and both Rule 46A opposition/hearing functions. Every resolver rejects 30 February 2027. The Rule 46(8)(d) 24-hour DateTime resolver is deliberately excluded from this Gregorian-date batch and remains a distinct elapsed-time model. Positive calendar boundary matrices and the source/version/independent-review gates remain open. Code commit: `5e4958c93e391ae9c6c82572d143ad81cc01fcaa`; integrated Lean validation pending.
