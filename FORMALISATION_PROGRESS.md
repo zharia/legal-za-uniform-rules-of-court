@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 27 typed time-limit origins
+
+Replaced the generic Rule 27 scope Boolean with Rule27TimeLimitSource, distinguishing time prescribed by the Rules, fixed by court order, fixed by an extension/abridgement order, and outside scope. The first three source classes are admitted by Rule 27(1); the outside-scope constructor is rejected. Added positive court-order and extension/abridgement-order witnesses. The source classification is now explicit rather than hidden in an undifferentiated Boolean.
+
+Code commit: 689494a7ad83d623bf8c297932515b7446e8c8b8. Provenance commit: 925eb0376d6fc496296252422ccf63c63ec6b3b6. The provenance inventory is 4,964 declarations. Lean #1747 and Pages validation are pending.
+
+
 ## 2 January 2027 — Rule 24(5)/Rule 30(2) compositional gate
 
 Added Rule24Rule30ApplicationAdmissible and a projection theorem. The composed route requires (1) a Rule 24 non-compliant reconvention, (2) the Rule 24 permission for the other party to act, (3) an irregular step, and (4) Rule 30 application admissibility. Positive and negative witnesses prove that a Rule 24 defect can enter the Rule 30 route only when Rule 30's independent party, notice, particulars and date gates are met; a compliant reconvention cannot use the Rule 24(5) route.
