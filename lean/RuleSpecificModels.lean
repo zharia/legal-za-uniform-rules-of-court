@@ -40880,7 +40880,7 @@ def rule70AttorneyTariffFixedRateCents
   | .B2 => 41700
   | .C1 => 8400
   | .D1 => 700
-  | .D7 => 200
+  | .D7 => 0
   | .F1 => 82800
   | .F2 => 20800
 
@@ -40910,6 +40910,12 @@ def rule70AttorneyTariffRateCents
     | .D7 => 200
     | .F1 => 87400
     | .F2 => 21900
+
+theorem rule70_july_2025_base_has_no_portal_upload_rate :
+    rule70AttorneyTariffRateCents .July2025Base .D7 = 0 := rfl
+
+theorem rule70_november_2025_portal_upload_rate_is_R2_per_page :
+    rule70AttorneyTariffRateCents .November2025GN6753 .D7 = 200 := rfl
 
 def rule70TelephoneTimeRateCents
     (version : Rule70AttorneyTariffVersion) (byAttorney : Bool) : Nat :=
@@ -40988,7 +40994,7 @@ theorem rule70_attorney_tariff_fixed_rates_are_source_exact :
     (rule70AttorneyTariffFixedRateCents .D1 = 700) ∧
     (rule70AttorneyTariffFixedRateCents .D2Attorney = 41700) ∧
     (rule70AttorneyTariffFixedRateCents .D2Candidate = 13000) ∧
-    (rule70AttorneyTariffFixedRateCents .D7 = 200) ∧
+    (rule70AttorneyTariffFixedRateCents .D7 = 0) ∧
     (rule70AttorneyTariffFixedRateCents .F1 = 82800) ∧
     (rule70AttorneyTariffFixedRateCents .F2 = 20800) := by
   decide
