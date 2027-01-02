@@ -636,6 +636,95 @@ theorem gauteng_rule315_requires_complete_checklist_and_registrar_invitation
   ⟨h.2.2.1, h.2.2.2.1⟩
 
 
+/-! ## GN 7648/2026 — canonical main/local seat inventory
+
+The 16 seat identities below are taken from Columns B and C of the Schedule.
+The separate boundary digest records the Column D magisterial-district scope.
+-/
+
+inductive GN7648Seat2026
+  | makhanda | bhisho | gqeberha | mthatha
+  | bloemfontein
+  | pretoria | johannesburg
+  | pietermaritzburg | durban
+  | polokwane | thohoyandou
+  | mbombela | middelburg
+  | kimberley
+  | mahikeng
+  | capeTown
+  deriving DecidableEq, Repr
+
+def gn7648SeatInventory : List GN7648Seat2026 :=
+  [.makhanda, .bhisho, .gqeberha, .mthatha,
+   .bloemfontein,
+   .pretoria, .johannesburg,
+   .pietermaritzburg, .durban,
+   .polokwane, .thohoyandou,
+   .mbombela, .middelburg,
+   .kimberley, .mahikeng, .capeTown]
+
+def gn7648SeatDivision : GN7648Seat2026 → String
+  | .makhanda | .bhisho | .gqeberha | .mthatha => "Eastern Cape"
+  | .bloemfontein => "Free State"
+  | .pretoria | .johannesburg => "Gauteng"
+  | .pietermaritzburg | .durban => "KwaZulu-Natal"
+  | .polokwane | .thohoyandou => "Limpopo"
+  | .mbombela | .middelburg => "Mpumalanga"
+  | .kimberley => "Northern Cape"
+  | .mahikeng => "North West"
+  | .capeTown => "Western Cape"
+
+def gn7648SeatIsMain : GN7648Seat2026 → Bool
+  | .makhanda | .bloemfontein | .pretoria | .pietermaritzburg
+  | .polokwane | .mbombela | .kimberley | .mahikeng | .capeTown => true
+  | _ => false
+
+/-- First printed Schedule page on which the seat row begins. -/
+def gn7648SeatSchedulePage : GN7648Seat2026 → Nat
+  | .makhanda | .bhisho => 4
+  | .gqeberha | .mthatha => 5
+  | .bloemfontein | .pretoria => 6
+  | .johannesburg | .pietermaritzburg | .durban => 7
+  | .polokwane | .thohoyandou | .mbombela => 8
+  | .middelburg | .kimberley | .mahikeng => 9
+  | .capeTown => 10
+
+def gn7648MainSeatCount : Nat :=
+  (gn7648SeatInventory.filter gn7648SeatIsMain).length
+
+def gn7648LocalSeatCount : Nat :=
+  (gn7648SeatInventory.filter (fun s => !gn7648SeatIsMain s)).length
+
+def gn7648DivisionInventory : List String :=
+  ["Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal",
+   "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape"]
+
+theorem gn7648_seat_inventory_has_sixteen_unique_seats :
+    gn7648SeatInventory.length = 16 ∧ gn7648SeatInventory.Nodup := by
+  decide
+
+theorem gn7648_schedule_has_nine_main_seats :
+    gn7648MainSeatCount = 9 := by
+  decide
+
+theorem gn7648_schedule_has_seven_local_seats :
+    gn7648LocalSeatCount = 7 := by
+  decide
+
+theorem gn7648_schedule_covers_nine_divisions :
+    gn7648DivisionInventory.length = 9 ∧ gn7648DivisionInventory.Nodup := by
+  decide
+
+theorem gn7648_johannesburg_is_gauteng_local_seat :
+    gn7648SeatDivision .johannesburg = "Gauteng" ∧
+      gn7648SeatIsMain .johannesburg = false := by
+  decide
+
+theorem gn7648_thohoyandou_is_limpopo_local_seat :
+    gn7648SeatDivision .thohoyandou = "Limpopo" ∧
+      gn7648SeatIsMain .thohoyandou = false := by
+  decide
+
 /-! ## GN 7648/2026 — main/local seat jurisdiction and trial-roll transition
 
 Official source: GN 7648, GG 54935, 2 July 2026, Schedule pp. 4–10;
