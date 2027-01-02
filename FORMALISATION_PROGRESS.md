@@ -1,5 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+**Rule 65 integrated fixture repair — 2 January 2027:** the first build after the duty-field refinement found two older integrated witnesses in `TrialAndRemedialModels.lean` still using the former structure fields. Both witnesses now use the explicit appointment/status/enrolment/registrar-transmission fields and a post-commencement date. The integrated positive fixture is a non-resident appointment; the negative fixture is a resident appointment after commencement. All eight provenance module line maps have been refreshed in place; declaration inventory remains exactly **4,989**. Code: `f3c1cd8dd9310b26f5cd5ebd5131fa357b5060a1`; provenance: `ab076abdf591f4b94ee189b51a1ae343e14788fc`. The subsequent full Lean build is the acceptance gate.
+
+
 **Rule 65 proof-repair checkpoint — 2 January 2027:** the first integrated build exposed an incorrect conjunction projection in the new prospective-residence theorem. The theorem was rewritten to expose the full predicate before destructuring its final disjunction; this is a proof repair, not a semantic change. Code head `bbd8dc8e4dd4489177bdf7f4ea506b736adb21da`; Lean #1798 is the acceptance run. Provenance line map refreshed at `1e09dac8ca049d3e5b0b48a74d9dc6656e6d8c8c`. The failed runs #1795–#1797 remain recorded as failures and are not counted as validation.
 
 
