@@ -15675,6 +15675,26 @@ example : rule34PerformanceExpiry { year := 2027, month := 2, day := 30 } = none
 example : rule34JudgmentApplicationEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule34CostsReconsiderationNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+def rule34CostsApplicationNoticeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 9 5
+    "date notice of an application for costs is delivered"
+
+def rule34CostsApplicationEarliestDate (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34CostsApplicationNoticeSpecification
+    noticeDate 20 .nextCourtDay 10
+
+example : rule34CostsApplicationEarliestDate { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 4 } := by native_decide
+example : rule34CostsApplicationEarliestDate { year := 2026, month := 12, day := 17 } =
+    some { year := 2026, month := 12, day := 24 } := by native_decide
+example : rule34CostsApplicationEarliestDate { year := 2028, month := 2, day := 28 } =
+    some { year := 2028, month := 3, day := 6 } := by native_decide
+example : rule34CostsApplicationEarliestDate { year := 2027, month := 3, day := 17 } =
+    some { year := 2027, month := 3, day := 25 } := by native_decide
+example : rule34CostsApplicationEarliestDate { year := 2027, month := 2, day := 30 } = none := by
+  native_decide
+
 /-! ## Rule 34A — interim payments in personal-injury and death claims -/
 
 structure Rule34AInterimPaymentFacts where
