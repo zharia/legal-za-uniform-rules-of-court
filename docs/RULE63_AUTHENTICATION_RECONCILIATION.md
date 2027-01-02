@@ -26,14 +26,21 @@ The integrated Lean batch adds positive and negative examples for:
 - the Rule 63(5) power-of-attorney exception with and without the two-witness condition; and
 - the Rule 63(2A) Convention route without importing the ordinary place, authenticator-signature or seal conditions.
 
-The new witnesses protect the corrected override semantics, type the Rule 63(1) document definition and prevent the subrule (2A) and subrule (4) routes from bypassing the definition/scope boundaries. The earlier implementation incorrectly conjoined ordinary subrule (2) formalities with subrule (2A); that defect has been corrected.
+The new witnesses protect the corrected override semantics, type the Rule 63(1) document definition, prevent the subrule (2A) and subrule (4) routes from bypassing the definition/scope boundaries, and reject an unsigned underlying document even where authentication or discretionary actual-signature acceptance would otherwise be available. The earlier implementation incorrectly conjoined ordinary subrule (2) formalities with subrule (2A); that defect has been corrected.
 
 ## Remaining work
 
 - Complete the source/context interpretation of the “unless inconsistent with the context” qualification and the opaque section 8 officer reference without importing the referenced Act.
-- Separate the underlying document signature from the authenticator's signature in the ordinary route.
+- The underlying document's purported signatory signature is now separately represented from the authenticator's signature and required by an integrated signed-document scope predicate, including the discretionary Rule 63(4) court/public-office acceptance route.
 - Reconcile each listed category and the historic country wording against only the Gazette/source records already directly included in the repository's Uniform Rules source documentation.
 - Add any further boundary witnesses justified by the supplied text, especially around the relationship between subrules (2), (2A), (3), (4) and (5).
 - Obtain independent legal review after the repository's source-proof and completion-candidate gates are met.
 
 **Completion status:** Rule 63 remains Partial. Passing Lean tests establish consistency of the encoded predicates, not legal completeness or proof of the referenced external instruments.
+
+
+## Rule 63 underlying signature and authentication separation — 2 January 2027
+
+Added `Rule63SignedDocumentScope`, which records the purported signatory's signature on the underlying document separately from the authenticator's signature. `Rule63SignedDocumentAuthenticationSufficient` requires both signed-document scope and a sufficient authentication route; `Rule63SignedDocumentCourtAcceptancePower` applies the same underlying-signature condition to the discretionary actual-signature acceptance route. Four witnesses accept a signed ordinarily authenticated document, reject an unsigned document, accept the court/public-office discretion for a signed document despite ordinary route formalities being absent, and reject that discretion for an unsigned document.
+
+Code commit `1b1087f3aa754bc48263dba7d5ccbebddb49ee8d`; provenance commit `4d2dc6ef7e7c9d072ac7bcced20e26f5e1f07db3`. Lean/Pages validation pending. The “unless inconsistent with the context” interpretation, opaque section 8 officer dependency, source/version proof and independent review remain open.
