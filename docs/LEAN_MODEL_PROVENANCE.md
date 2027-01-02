@@ -13,8 +13,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/TrialAndRemedialModels.lean | 401 |
 | lean/CriminalAndTariffModels.lean | 209 |
 | lean/ScheduleFormCatalogue.lean | 644 |
-| lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | 5016 |
+| lean/LocalDivisionDirectiveModels.lean | 123 |
+| **Total** | 5033 |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11
