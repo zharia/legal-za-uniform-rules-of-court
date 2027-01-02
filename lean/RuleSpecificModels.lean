@@ -24532,9 +24532,6 @@ theorem rule65_resident_commissioner_not_appointed_after_substitution
 /- Rule 66's single canonical model and its opaque Prescription Act gate
    are defined and tested in TrialAndRemedialModels.lean. -/
 
-/- Rule 66's single canonical model and its opaque Prescription Act gate
-   are defined and tested in TrialAndRemedialModels.lean. -/
-
 /-! Rule 65 commencement and registrar-circulation regressions. -/
 
 example : Rule65CommissionerEnrolmentCompliant
@@ -24577,6 +24574,39 @@ example : ¬ Rule65CommissionerEnrolmentCompliant
       eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2027, month := 2, day := 30 } } := by
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+
+example : ¬ Rule65CommissionerEnrolmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := False
+      becomesCommissionerOfHighCourtByAppointment := True
+      entitledToEnrolmentInEveryOtherDivision := True
+      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
+      commissionerResidesWithinRepublic := False
+      appointmentDate := { year := 2021, month := 1, day := 1 } } := by
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+
+example : ¬ Rule65CommissionerEnrolmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := True
+      becomesCommissionerOfHighCourtByAppointment := False
+      entitledToEnrolmentInEveryOtherDivision := True
+      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
+      commissionerResidesWithinRepublic := False
+      appointmentDate := { year := 2021, month := 1, day := 1 } } := by
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+
+example : ¬ Rule65CommissionerEnrolmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := True
+      becomesCommissionerOfHighCourtByAppointment := True
+      entitledToEnrolmentInEveryOtherDivision := False
+      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
+      commissionerResidesWithinRepublic := False
+      appointmentDate := { year := 2021, month := 1, day := 1 } } := by
   simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
