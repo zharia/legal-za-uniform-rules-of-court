@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 2 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4961 declarations across 420 module/section groups; 419 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4960 declarations across 420 module/section groups; 419 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 226 |
 | lean/TrialAndRemedialModels.lean | 401 |
 | lean/CriminalAndTariffModels.lean | 204 |
-| lean/ScheduleFormCatalogue.lean | 645 |
+| lean/ScheduleFormCatalogue.lean | 644 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | 4952 |
 ## Declaration-by-declaration inventory
