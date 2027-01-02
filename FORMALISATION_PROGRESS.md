@@ -1,5 +1,14 @@
 # 2 January 2027 — GN 7648/2026 seat boundaries and transition
 
+## 2 January 2027 — Rule 69 separate general/additional-practitioner scale correction
+
+The pricing bridge now distinguishes the Rule 67A(3)(a) general scale from the separate additional-practitioner scale specified under Rule 67A(4)(b). For a single-practitioner fee the general order scale applies, defaulting to Scale A when omitted. For an additional-practitioner fee the claimed Rule 69 scale must match the separate Rule 67A(4)(b) indication. Added one positive and one negative cross-rule witness for this distinction.
+
+**Final direct pricing evidence:** 17/17 examples; 2/2 pricing/scale theorems; 3/3 scale-rate constants; 3/3 fee-at-ceiling positives; 3/3 over-ceiling rejections; 1/1 application scale match and 2/2 application rejections; 2/2 single-practitioner general/default scale cases; 1/1 additional-practitioner scale match and 1/1 mismatch rejection. The exact eight-module inventory is 5,048 declaration occurrences / 5,046 unique keys.
+
+Code: `cfccc35128935716a72916b3c69f108a1b57b4d1`. Provenance: `2b6ac72053d962e88b0bf08355169b31e5d05bd1`. Lean #1835 and Pages #3651 pending.
+
+
 ## 2 January 2027 — Rule 69 scale-priced quarter-hour fee and Rule 67A integration
 
 The Rule 69 tariff already derived quarter-hour units from elapsed minutes and represented the three Scale A/B/C unit rates, but did not connect the time units to a claimed amount or force the charged scale to match the costs order. Added a typed priced-charge record and a cap predicate: claimed cents must be positive and no greater than the derived quarter-hour units multiplied by the selected scale's maximum. The Rule 67A bridge now checks the costs-award/party-and-party context, the Rule 67A scale determination, the Rule 69 application selection and the amount charged. An omitted costs-order scale resolves to A; an expressly selected scale must be honoured.
