@@ -3673,7 +3673,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** models automatic bar for replication/subsequent pleadings and the five-court-day notice route with the 16 December–15 January exclusion integrated into the calendar count; Rule 27 extension/abridgement after expiry, good cause, discretionary consequence adjustment, condonation and rule nisi revival; Rule 28 amendment notice, objection and unopposed/court-authorised routes; Rule 29 pleadings closure and trial notice; and Rule 30 irregular-step gateways and remedies. Remaining work: integrate the same seasonal calendar into every affected pleading deadline, expand Rule 27 order/terms and all court discretion, and add field-level negative/countermodel evidence.
 ### lean/RuleSpecificModels.lean — Rules 31–34 — confession/default, summary judgment, special cases and settlement offers
 **Rule/source references:** [Rules 31–34, Uniform Rules of Court, source transcription lines 2130–2455](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2130-L2455)
-**Declarations:** 48
+**Declarations:** 49
 - structure Rule31ConfessionFacts (L15041)
 - def Rule31ConfessionPermitted (L15050)
 - def Rule31ConfessionJudgmentApplication (L15056)
@@ -3722,6 +3722,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule32DefendantAffidavitDeadlineSpecification (L2572)
 - def rule32DefendantAffidavitLatestDate (L2576)
 - def rule34CostsApplicationNoticeSpecification (L15678)
+- def rule34CostsApplicationEarliestDate (L15682)
 **Proof boundary:** models confession signatures/exclusions, non-liquidated default routes and rescission, registrar default judgment/reconsideration, paid-judgment rescission, eligible summary-judgment claims and affidavit/security defences, agreed special cases/separate questions, and settlement offers/tenders, acceptance, default enforcement and without-prejudice confidentiality. Full registrar discretion, all rescission routes, partial summary-judgment orders, Rule 34 costs/address particulars and all exceptions remain open.
 ### lean/RuleSpecificModels.lean — Rule 34A — interim payments
 **Rule/source references:** [Rule 34A, Uniform Rules of Court, source transcription lines 2510–2580](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2510-L2580)
