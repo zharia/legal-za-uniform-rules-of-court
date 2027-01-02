@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 24/27/25 integrated Lean acceptance
+
+The reconciled Rule 24, Rule 27 and Rule 25 code head d29d2cd5795af4412764c84c3621769b565fe82c passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1755](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53304369305). The run includes the Rule 24/Rule 30 composition, typed Rule 27 time-limit origins, separate recall/variation/cancellation, general and expiry-adjustment terms, Form 17/Form 26 bridge reconciliation, and the Rule 25 three-clock boundary suite. Pages #3389 passed the provenance/source/browser checks for the current 4,965-declaration inventory; Pages #3390–#3393 are validating the subsequent boundary/source-count documentation commits.
+
+
 ## 2 January 2027 — Rule 25/Rule 27 validation checkpoint
 
 - Rule 25 boundary batch: invalid-date tests now cover each of the three clocks; month-end and leap-day pairs cover the 15-day and both 10-day clocks; public-holiday tests cover the 2027 March holiday sequence. The audit checklist now separates completed boundary tests from the still-open holiday-source verification.
