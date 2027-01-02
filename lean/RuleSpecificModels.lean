@@ -24526,6 +24526,14 @@ theorem rule65_resident_commissioner_not_appointed_after_substitution
     (hafter : (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ≤
       (gregorianOrdinal c.appointmentDate).getD 0) :
     ¬ c.commissionerResidesWithinRepublic := by
+  change validGregorianDate c.appointmentDate = true ∧
+    c.appointedByDivisionForAffidavitsOutsideRepublic ∧
+    c.becomesCommissionerOfHighCourtByAppointment ∧
+    c.entitledToEnrolmentInEveryOtherDivision ∧
+    c.eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars ∧
+    ((gregorianOrdinal c.appointmentDate).getD 0 <
+      (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ∨
+      ¬ c.commissionerResidesWithinRepublic) at h
   rcases h with ⟨_, _, _, _, _, hresidence⟩
   exact hresidence.resolve_left (Nat.not_lt.mpr hafter)
 
