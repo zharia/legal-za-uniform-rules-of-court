@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 65 duty decomposition and adversarial witnesses
+
+Refined the Rule 65 model beyond the initial date correction. It now represents separately: appointment by a Division for taking affidavits outside the Republic; the legal consequence that the appointee becomes a commissioner of the High Court; entitlement to enrolment in every other Division; and the duty of each Division's registrar to transmit that Division's appointee names and addresses to every other Division's registrars. The prospective residence bar remains date-derived from 1 December 2020.
+
+Added negative witnesses for an appointment outside the permitted purpose, failure to acquire High Court commissioner status, and failure of enrolment entitlement, in addition to the commencement, circulation and invalid-date boundaries. The Rule 65 audit now records **5/5 textual requirements represented** and **7/7 direct positive/negative witnesses**. The four Rule-specific declarations remain unchanged; the provenance inventory remains 4,989. Code's final test-only refinement: `c0cfbcce316abc74d1340da7911a2dced70c19e8`; line map refresh: `4724c23dfb9891866607e7a221758b47e6c2573e`. Final Lean and Pages validation pending.
+
+
 ## 2 January 2027 — Rule 65 prospective appointment restriction corrected
 
 The previous Rule 65 predicate excluded every Republic-resident commissioner, irrespective of when appointed. That did not preserve the prospective force of the source wording “shall hereafter be appointed”. The model now carries the appointment date and applies the residence prohibition only on or after the substituted Rule's 1 December 2020 commencement. A valid pre-commencement resident appointment remains admissible; a resident appointment on commencement is rejected. The predicate also rejects invalid appointment dates and missing inter-registrar name/address circulation.
