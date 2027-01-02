@@ -24664,6 +24664,70 @@ def rule67ItemBStatus : Rule67FeeItemStatus := .operative
 def rule67ItemCIStatus : Rule67FeeItemStatus := .operative
 def rule67ItemCIIStatus : Rule67FeeItemStatus := .omitted
 
+/-! Rule 67 historical tariff regimes evidenced by GN R.1157/2020
+    (effective 1 December 2020) and GN R.3397/2023 (effective
+    19 June 2023). These are source-version facts, not current fee rules. -/
+
+inductive Rule67HistoricalTariffRegime where
+  | preGN1157
+  | postGN1157PreGN3397
+  | postGN3397
+  deriving DecidableEq, Repr
+
+def rule67GN1157CommencementDate : GregorianDate :=
+  { year := 2020, month := 12, day := 1 }
+
+def rule67GN3397CommencementDate : GregorianDate :=
+  { year := 2023, month := 6, day := 19 }
+
+def rule67HistoricalTariffRegimeAt
+    (date : GregorianDate) : Option Rule67HistoricalTariffRegime :=
+  if !validGregorianDate date then none
+  else
+    let ordinal := (gregorianOrdinal date).getD 0
+    if ordinal < (gregorianOrdinal rule67GN1157CommencementDate).getD 0 then
+      some .preGN1157
+    else if ordinal < (gregorianOrdinal rule67GN3397CommencementDate).getD 0 then
+      some .postGN1157PreGN3397
+    else
+      some .postGN3397
+
+inductive Rule67LegacyItemACharge where
+  | originalInstitutionDocument
+  | unregisteredBillOfCosts
+  | appealPowerOfAttorney
+  | noticeOfAppealToFullCourt
+  deriving DecidableEq, Repr
+
+def rule67LegacyItemAFeeCents : Rule67LegacyItemACharge → Nat
+  | .originalInstitutionDocument => 8000
+  | .unregisteredBillOfCosts => 6000
+  | .appealPowerOfAttorney => 8000
+  | .noticeOfAppealToFullCourt => 8000
+
+def rule67LegacyItemAChargeableInFormaPauperis
+    (regime : Rule67HistoricalTariffRegime)
+    (isInFormaPauperisInstitutionDocument : Bool) : Bool :=
+  regime == .preGN1157 && !isInFormaPauperisInstitutionDocument
+
+def rule67TypedWordItemActive
+    (regime : Rule67HistoricalTariffRegime) : Bool :=
+  regime != .postGN3397
+
+def rule67TypedWordFeePerHundredWordsCents : Nat := 200
+
+def rule67OrderPhotocopyFeeCentsAtRegime
+    (regime : Rule67HistoricalTariffRegime) : Nat :=
+  match regime with
+  | .preGN1157 | .postGN1157PreGN3397 => 100
+  | .postGN3397 => 220
+
+def rule67OrderPhotocopySubitemNumberAtRegime
+    (regime : Rule67HistoricalTariffRegime) : Nat :=
+  match regime with
+  | .preGN1157 | .postGN1157PreGN3397 => 2
+  | .postGN3397 => 1
+
 def rule67CertificateFeePerCertifiedCopyCents : Nat := 200
 def rule67OrderPhotocopyFeePerA4PageOrPartCents : Nat := 220
 
@@ -24758,6 +24822,48 @@ example : ¬ Rule67CourtFeesCompliant
       claimedOrderPhotocopyFeeCents := 221 } := by
   simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
     rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
+/-! Rule 67 source-version boundaries and superseded tariff rows. -/
+
+example : rule67HistoricalTariffRegimeAt
+    { year := 2020, month := 11, day := 30 } = some .preGN1157 := by
+  native_decide
+
+example : rule67HistoricalTariffRegimeAt
+    { year := 2020, month := 12, day := 1 } =
+      some .postGN1157PreGN3397 := by
+  native_decide
+
+example : rule67HistoricalTariffRegimeAt
+    { year := 2023, month := 6, day := 18 } =
+      some .postGN1157PreGN3397 := by
+  native_decide
+
+example : rule67HistoricalTariffRegimeAt
+    { year := 2023, month := 6, day := 19 } = some .postGN3397 := by
+  native_decide
+
+example : rule67HistoricalTariffRegimeAt
+    { year := 2023, month := 2, day := 29 } = none := by
+  native_decide
+
+example : rule67LegacyItemAFeeCents .originalInstitutionDocument = 8000 := by rfl
+example : rule67LegacyItemAFeeCents .unregisteredBillOfCosts = 6000 := by rfl
+example : rule67LegacyItemAFeeCents .appealPowerOfAttorney = 8000 := by rfl
+example : rule67LegacyItemAFeeCents .noticeOfAppealToFullCourt = 8000 := by rfl
+
+example : rule67LegacyItemAChargeableInFormaPauperis .preGN1157 true = false := by rfl
+example : rule67LegacyItemAChargeableInFormaPauperis .preGN1157 false = true := by rfl
+example : rule67LegacyItemAChargeableInFormaPauperis .postGN1157PreGN3397 false = false := by rfl
+
+example : rule67TypedWordItemActive .postGN1157PreGN3397 = true := by rfl
+example : rule67TypedWordItemActive .postGN3397 = false := by rfl
+example : rule67TypedWordFeePerHundredWordsCents = 200 := by rfl
+
+example : rule67OrderPhotocopyFeeCentsAtRegime .postGN1157PreGN3397 = 100 := by rfl
+example : rule67OrderPhotocopyFeeCentsAtRegime .postGN3397 = 220 := by rfl
+example : rule67OrderPhotocopySubitemNumberAtRegime .postGN1157PreGN3397 = 2 := by rfl
+example : rule67OrderPhotocopySubitemNumberAtRegime .postGN3397 = 1 := by rfl
 
 inductive Rule67AScale where
   | A
