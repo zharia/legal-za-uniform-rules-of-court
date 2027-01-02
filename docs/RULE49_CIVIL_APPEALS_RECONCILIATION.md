@@ -241,3 +241,8 @@ The previous audit section treated the 40-court-day lapse mechanism as part of t
 The exact provenance inventory now separates the current and historical models and contains 4,877 declaration occurrences / 4,875 unique declaration keys across 421 groups (420 source-linked). Run #1679 passed the preceding code head only. The new current/historical separation and acceptance fixtures require a fresh full eight-module Lean run, followed by Pages provenance/source/browser acceptance.
 
 **Remaining Rule 49 work:** year/holiday and court-authorised extension date pairs; complete receipt/service and lapse/remedy matrix for the current version; Rule27 interaction, full GN R.2642/1987 page-image proof and original 1965 page-image proof; independent practitioner review. Rule49 remains Partial.
+
+
+## Related criminal-appeal date boundary checks — 2 January 2027
+
+The separate Rule 49A criminal-appeal notice period (10 court days after leave) and Rule 51 section 309C hearing-notice lead time (10 court days) now have month-end, year-rollover, leap-day and Easter/public-holiday boundary pairs, plus invalid-date rejection. These are separate from the current civil Rule 49 appeal model and do not import the Criminal Procedure Act's substantive criteria. Code commit: `09a8b1218a5a2fa622b701099a402707f4fb5175`; integrated Lean validation pending.
