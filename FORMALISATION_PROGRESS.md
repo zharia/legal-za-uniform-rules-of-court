@@ -1,5 +1,13 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 25/Rule 27 validation checkpoint
+
+- Rule 25 boundary batch: invalid-date tests now cover each of the three clocks; month-end and leap-day pairs cover the 15-day and both 10-day clocks; public-holiday tests cover the 2027 March holiday sequence. The audit checklist now separates completed boundary tests from the still-open holiday-source verification.
+- Rule 27/Form bridge integration: the form catalogue uses typed Rule 27 time-limit sources and separate recall/variation/cancellation/terms fields. All affected Rule27TimeReliefPermitted simp lists now unfold Rule27TimeLimitSourceInScope.
+- Pages/provenance: [run #3389](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53304462057) passed the current provenance, source-consistency, site and browser checks after the ScheduleFormCatalogue line-map refresh.
+- Lean: #1752/#1753 failed on earlier code heads; #1754 failed on three Rule 27 typed-source simp goals in ScheduleFormCatalogue. The proof lists were repaired in d29d2cd5795af4412764c84c3621769b565fe82c; [run #1755](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53304369305) is the current full eight-module acceptance gate.
+
+
 ## 2 January 2027 — Rule 27 integration proof repair in the form catalogue
 
 The full build found that the Rule 27 type change also affects Form 17/Form 26 and Rule 26 relief witnesses in ScheduleFormCatalogue. Those witnesses now unfold Rule27TimeLimitSourceInScope explicitly, matching the canonical Rule 27 tests. Code commit d29d2cd5795af4412764c84c3621769b565fe82c; ScheduleFormCatalogue provenance refresh 8bb453b5bf09e8ab3ee8c11f5d3297b06bc593e9. This repairs the integration gap rather than weakening or bypassing the typed Rule 27 gate. Lean #1755 is the acceptance gate for this code head.
