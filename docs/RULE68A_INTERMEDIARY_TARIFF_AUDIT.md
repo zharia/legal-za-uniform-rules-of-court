@@ -1,0 +1,51 @@
+# Rule 68A — Non-criminal intermediary tariff audit
+
+**Audit date:** 2 January 2027  
+**Controlling in-repository text:** `Uniform-Rules-of-Court.md`, Rule 68A, with the substituted paragraphs identified as GN R.6230, GG 52750, effective 4 July 2025.  
+**Source boundary:** The model and this audit use only the Rule 68A transcription and amendment annotation already present in the repository. Public Service rates remain opaque where the permitted source text refers to rates “prescribed from time to time”.
+
+## Clause disposition
+
+| Clause | Required condition | Model disposition |
+|---|---|---|
+| Opening scope | Intermediary appointed under section 37A(1), appearing in non-criminal proceedings, not in full-time State employment | Appointment and non-full-time State-employment gates are required by the appearance-fee predicate; separate rate predicates remain opaque |
+| 68A(1)(a) | R210 per hour or part, capped at R1,680 per day | Exact integer-cent daily fee is calculated and capped |
+| 68A(1)(b) | Count from the beginning of the required appearance hour to the end of the hour in which excused | Replaced caller-supplied hour count with a derived clock-hour block calculation |
+| 68A(2)(a)(i) | Public transport: least expensive fare along shortest route for each actually and necessarily taken journey | Positive/negative route and journey tests |
+| 68A(2)(a)(ii) | Private transport: Public Service allowance, capped at the 1551–1750 cc band | Allowance-rate and engine-band conditions are explicit |
+| 68A(2)(b) | Parking/tolls: satisfactory proof and reasonable actual expense | Proof, reasonableness and actual journey are required |
+| 68A(2) proviso | If residence and business are at different locations, use the closer location or a court-directed alternative | Explicit conditional location-selection gate |
+| 68A(3)(a)(i) | Absence of 24 hours or longer: Public Service subsistence allowance | Threshold selects the prescribed-rate branch |
+| 68A(3)(a)(ii) | Absence shorter than 24 hours: reasonable actual expenses with corroborative documents | Threshold selects actual-expense and documentation branch |
+| 68A(3)(b) | Allowance payable for the full absence period | Full-period claim condition |
+| 68A(3)(c) | Add 24 hours for each 600 km or part thereof travelled | Derived ceiling division; no caller-supplied travel-time assertion |
+| 68A(3)(d) | No allowance where fare includes meals and accommodation | Explicit exclusion |
+
+## Clock-hour calculation correction
+
+The former model accepted `hoursOrPartAppearedInCourt` as an input. That could undercount the source's clock-hour rule. For example, a required appearance at 09:15 and excusal at 10:05 spans only 50 elapsed minutes, but the tariff counts from the beginning of the 09:00 hour through the end of the 10:00 hour: **two chargeable hours**, not one.
+
+The new `rule68AClockHourBlocks` function derives the count from minute-of-day inputs:
+`floor(excusalMinute / 60) + 1 - floor(requiredMinute / 60)`.
+It rejects reversed times and values outside the same-day minute range. The per-day amount is then `min(blocks × R210, R1,680)`. The model deliberately represents one daily appearance interval; separate daily records are required for a multi-day appearance so that the daily cap is not silently treated as a multi-day cap.
+
+## Executable acceptance evidence
+
+- 09:15–10:05 derives **2 hours** and R420.
+- 09:00–09:59 derives **1 hour**.
+- 09:00–10:00 derives **2 hours**.
+- 09:00–17:00 derives 9 hours but the payable daily fee remains capped at R1,680.
+- A claimed R210 for 09:59–10:00 is rejected because the source clock-hour rule requires 2 blocks.
+- Reversed and out-of-range time inputs are rejected.
+- Existing transport and subsistence regressions remain: mutually exclusive transport modes, actual/necessary journey, least-cost public transport, private-vehicle ceiling, parking/toll proof, closer-location rule, 24-hour threshold, full absence, 600 km increments, supporting documents and meals/accommodation exclusion.
+
+## Quantitative disposition
+
+- Textual clause markers: **12/12 represented (100%)**.
+- New clock-hour edge cases: **5/5 direct witnesses**, plus **2/2 exact boundary function examples**.
+- Rule 68A acceptance milestone: **not accepted**. Gazette page-image/version proof, rate evidence where it exists in the permitted corpus, exhaustive independent review and practitioner review remain open.
+
+## Change record
+
+Code: `ece64e3d3ae2093e1da74759f1626c1e789efa85` (clock-hour calculation), `7683a71028b3f15deb2c6f44facca6a175154166` (declaration scanner alignment), `5c4763b97b46ec9013aff4bf00df203a08909c76` (exact-boundary witnesses).  
+Provenance refresh and integrated Lean/Pages validation pending.
