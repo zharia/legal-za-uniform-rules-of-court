@@ -29523,6 +29523,7 @@ theorem rule47a_demand_alone_does_not_displace_legal_aid_exemption
 /-! ## Rule 68A — non-criminal intermediary fees and allowances -/
 
 structure Rule68AIntermediaryAllowance where
+  proceedingsAreNonCriminal : Prop
   intermediaryNotFullTimeStateEmployee : Prop
   intermediaryAppointedUnderSection37A1 : Prop
   appearanceRequiredMinuteOfDay : Nat
@@ -29561,7 +29562,8 @@ def rule68AClockHourBlocks (requiredMinuteOfDay excusedMinuteOfDay : Nat) :
   else none
 
 def Rule68AAppearanceFeeCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
-  a.intermediaryNotFullTimeStateEmployee ∧
+  a.proceedingsAreNonCriminal ∧
+    a.intermediaryNotFullTimeStateEmployee ∧
     a.intermediaryAppointedUnderSection37A1 ∧
     (rule68AClockHourBlocks a.appearanceRequiredMinuteOfDay
       a.appearanceExcusedMinuteOfDay).isSome ∧
@@ -43960,7 +43962,8 @@ example : ¬ Rule37BExtensionOrderCompliant
 /-! ## Rules 68A and 70 — intermediary allowances and taxation-notice regressions -/
 
 def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
-  { intermediaryNotFullTimeStateEmployee := True
+  { proceedingsAreNonCriminal := True
+    intermediaryNotFullTimeStateEmployee := True
     intermediaryAppointedUnderSection37A1 := True
     appearanceRequiredMinuteOfDay := 540
     appearanceExcusedMinuteOfDay := 540
@@ -44019,6 +44022,11 @@ example : ¬ Rule68ATransportAllowanceCompliant
 
 example : rule68AClockHourBlocks 540 599 = some 1 := by native_decide
 example : rule68AClockHourBlocks 540 600 = some 2 := by native_decide
+
+example : ¬ Rule68AAppearanceFeeCompliant
+    { rule68ARegressionFixture with proceedingsAreNonCriminal := False } := by
+  simp [Rule68AAppearanceFeeCompliant, rule68AClockHourBlocks,
+    rule68ARegressionFixture]
 
 example : Rule68AAppearanceFeeCompliant
     { rule68ARegressionFixture with
