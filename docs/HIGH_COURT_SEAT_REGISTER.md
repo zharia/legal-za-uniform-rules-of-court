@@ -44,7 +44,7 @@ The [Office of the Chief Justice court-directory page](https://www.ocj.gov.za/ab
 
 ## Seat boundaries and transitional treatment
 
-The table above identifies seats; it does not reproduce the full Column D jurisdiction descriptions. For legal selection of a seat, use the exact magisterial district and sub-district allocation in the Gazette Schedule, not geographic proximity or an old division-wide description. The Schedule's full boundary text is the controlling source and must be transcribed/modelled before automated seat selection is claimed.
+The structured Column D transcription for all 16 seats is now recorded in [HIGH_COURT_SEAT_BOUNDARIES_2026.md](HIGH_COURT_SEAT_BOUNDARIES_2026.md), with printed Gazette page references and the principal district/sub-district allocations and express exclusions. The digest is not a certified geospatial boundary engine; exact boundary geometry, later amendments and circuit districts remain open. For legal selection of a seat, use the Gazette Schedule rather than geographic proximity or an old division-wide description.
 
 GN 7648 paragraph 2 provides a transitional rule for proceedings already placed on the trial roll but not concluded before commencement: those proceedings must be concluded as if the notice had not been published. Any historical or current case-routing model must preserve this transition.
 
@@ -72,7 +72,7 @@ The same statement says the proposed relocation of the Eastern Cape main seat fr
 
 ## Work still required
 
-- [ ] Transcribe and validate every Column D boundary description against Gazette page images.
+- [x] Produce a structured Column D boundary transcription for all 16 main/local seats from the Gazette page images (see HIGH_COURT_SEAT_BOUNDARIES_2026.md). [ ] Independently proofread the structured transcription and build a validated district/sub-district boundary dataset.
 - [ ] Identify every division-specific practice direction, manual, circular, Court Online instrument and local form applicable to each of the 16 seats.
 - [ ] Determine whether any instrument applies division-wide, to one seat, to a class of proceedings or only during a specified rollout phase.
 - [ ] Build a separate circuit-court register from each establishing/amending Gazette notice.
