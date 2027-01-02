@@ -3820,56 +3820,6 @@ def ValidCriminalFullCourtAppeal (a : CriminalFullCourtAppeal) : Prop :=
 
 /-! ## Rule 67 — court fees -/
 
-inductive Rule67FeeItem
-  | registrarCertificateOnCertifiedCopy
-  | photocopyOfA4CourtOrderPageOrPart
-  deriving DecidableEq, Repr
-
-/-- Amounts are represented in South African cents, as stated in the
-    supplied consolidation (not inflation-adjusted). -/
-def rule67FeeCents : Rule67FeeItem → Nat
-  | .registrarCertificateOnCertifiedCopy => 200
-  | .photocopyOfA4CourtOrderPageOrPart => 220
-
-theorem rule67_certificate_fee_is_two_rand :
-    rule67FeeCents .registrarCertificateOnCertifiedCopy = 200 := rfl
-
-theorem rule67_A4_order_copy_fee_is_two_rand_twenty :
-    rule67FeeCents .photocopyOfA4CourtOrderPageOrPart = 220 := rfl
-
-structure Rule67FeeClaim where
-  item : Rule67FeeItem
-  units : Nat
-  amountCents : Nat
-
-def Rule67FeeClaimCompliant (claim : Rule67FeeClaim) : Prop :=
-  claim.units > 0 ∧ claim.amountCents = claim.units * rule67FeeCents claim.item
-
-example : Rule67FeeClaimCompliant
-    { item := .registrarCertificateOnCertifiedCopy
-      units := 3
-      amountCents := 600 } := by
-  simp [Rule67FeeClaimCompliant, rule67FeeCents]
-
-example : Rule67FeeClaimCompliant
-    { item := .photocopyOfA4CourtOrderPageOrPart
-      units := 4
-      amountCents := 880 } := by
-  simp [Rule67FeeClaimCompliant, rule67FeeCents]
-
-example : ¬ Rule67FeeClaimCompliant
-    { item := .photocopyOfA4CourtOrderPageOrPart
-      units := 2
-      amountCents := 439 } := by
-  simp [Rule67FeeClaimCompliant, rule67FeeCents]
-
-example : ¬ Rule67FeeClaimCompliant
-    { item := .registrarCertificateOnCertifiedCopy
-      units := 0
-      amountCents := 0 } := by
-  simp [Rule67FeeClaimCompliant, rule67FeeCents]
-
-
 /-! ## Rule 37 — pre-trial direction amendment -/
 
 structure Rule37PreTrialDirectionAmendment where
