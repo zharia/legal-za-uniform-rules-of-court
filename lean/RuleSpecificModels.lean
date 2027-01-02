@@ -45261,6 +45261,38 @@ example : rule37MinutesLatestDate { year := 2027, month := 2, day := 30 } = none
 example : rule37BSetDownExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule37BRegistrarNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rules 47–48 full positive calendar matrix for security and taxation review clocks. -/
+example : rule47SecurityFurnishingExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule48TaxationReviewNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule48StatedCaseSupplyExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 25 } := by native_decide
+example : rule48PartySubmissionsExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule48TaxingMasterReportExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 25 } := by native_decide
+example : rule48FurtherSubmissionsExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule47SecurityFurnishingExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule48TaxationReviewNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule48StatedCaseSupplyExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 18 } := by native_decide
+example : rule48PartySubmissionsExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule48TaxingMasterReportExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 18 } := by native_decide
+example : rule48FurtherSubmissionsExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule47SecurityFurnishingExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule48TaxationReviewNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule48StatedCaseSupplyExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 28 } := by native_decide
+example : rule48PartySubmissionsExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule48TaxingMasterReportExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 28 } := by native_decide
+example : rule48FurtherSubmissionsExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule47SecurityFurnishingExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule48TaxationReviewNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule48StatedCaseSupplyExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 19 } := by native_decide
+example : rule48PartySubmissionsExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule48TaxingMasterReportExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 19 } := by native_decide
+example : rule48FurtherSubmissionsExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule47SecurityFurnishingExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule48TaxationReviewNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule48StatedCaseSupplyExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule48PartySubmissionsExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule48TaxingMasterReportExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule48FurtherSubmissionsExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+
 /-! Rule 43 respondent-reply and hearing-notice boundary matrix. -/
 example : rule43RespondentReplyExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
 example : rule43RespondentReplyExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
