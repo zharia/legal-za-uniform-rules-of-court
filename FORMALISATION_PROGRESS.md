@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — provenance acceptance defect repaired
+
+Pages runs #3426–#3432 exposed one remaining exact-key mismatch: the RuleSpecificModels Lean source contained `rule34CostsApplicationEarliestDate` but the provenance inventory omitted it (source keys 4,977; inventory keys 4,976). Added the missing declaration at its actual source line 15682, corrected the Rule 31–34 section declaration count to 49, and reconciled the global inventory to 4,977. This is a direct source-to-inventory repair, not a blanket count adjustment. Pages run #3433 is the validation gate for the fix.
+
+
 ## 2 January 2027 — Rule 29/30 and Rule 31/32 integrated Lean acceptance
 
 The Rule 29/30 and Rule 31/32 date batch passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1763](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53306423294). This includes Rule 29 trial-notice expiry and direct last-day/next-day witnesses; Rule 30 notice, cure and application boundaries; Rule 31 Form 2C paid-rescission forward/backward 10-court-day functions; and Rule 32 15-day application/hearing and five-day affidavit cutoffs, with calendar/invalid-date coverage. Rule34's later date batch is being validated separately in #1764.
