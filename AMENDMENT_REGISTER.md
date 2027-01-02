@@ -15,6 +15,16 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 
 ## Verified later amendments
 
+## Rule 67 primary-source reconciliation — GN R.1157/2020 and GN R.3397/2023
+
+The Rule 67 tariff transition has now been checked against the original Gazette page images, not only the consolidation annotations:
+
+- [GN R.1157/2020, GG 43856, official DoJ PDF](https://www.justice.gov.za/legislation/notices/2020/20201030-gg43856rg11190gon1157-RulesBoard_HighCourt.pdf), printed pp. 73–74. Item 5 substitutes the tariff. The previous item 67(a) fee categories are bracketed deletions; item 67(b) is R2.00; item 67(c)(i) is R2.00 per 100 typed words or part; item 67(c)(ii) is R1.00 per A4 photocopy page or part. The notice commences on 1 December 2020.
+- [GN R.3397/2023, GG 48571, official DoJ PDF](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf), printed p. 59, item 17. The replacement removes the typed-word charge, renumbers the prior photocopy paragraph (ii) as paragraph (i), and increases the A4 photocopy charge from R1.00 to R2.20. Commencement is 19 June 2023.
+
+The Rule-specific visual proof closes the Rule 67-specific source/version subtask for these two notices. It does not close either instrument's full audit: both notices affect other Rules and/or Schedule forms, which remain recorded in `docs/AMENDMENT_IMPACT_MAP.md`.
+
+
 The complete chronology and its current annotation-derived impact map are indexed in [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md) and [docs/AMENDMENT_IMPACT_MAP.md](docs/AMENDMENT_IMPACT_MAP.md). The latter maps all 123 chronology entries at Rule level: 107 base-source instruments, ten older tariff notices, five later Gazette overlays and the original promulgation. Six older tariff notices have Gazette-reproduction checks (GN R.1546/1978, R.1577/1979, R.1996/1984, R.210/1989, R.810/1986 and R.2164/1987); five Rule-impact attributions remain secondary-source only (GN R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985).
 
 | Gazette | Notice | Publication | Effective date | Subject | Ingestion state |
