@@ -30611,6 +30611,37 @@ example : ¬ Rule68ASubsistenceAllowanceCompliant
   simp [Rule68ASubsistenceAllowanceCompliant,
     Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
 
+example : Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
+      privateTransportUsed := True
+      publicServiceMileageAllowanceApplied := True
+      engineCapacityWithin1551To1750Maximum := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      intermediaryNotFullTimeStateEmployee := False
+      publicTransportUsed := True
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
+      leastExpensivePublicFareShortestRoute := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : ¬ Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      intermediaryAppointedUnderSection37A1 := False
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
+      actualResidenceAbsenceHours := 24
+      absenceHours := 24
+      publicServiceSubsistenceRateApplied := True
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
 example : ¬ Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
       subsistenceAllowanceClaimed := True
@@ -44273,6 +44304,7 @@ example : Rule68ATransportAllowanceCompliant
     { rule68ARegressionFixture with
       publicTransportUsed := True
       journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
       leastExpensivePublicFareShortestRoute := True } := by
   simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
 
