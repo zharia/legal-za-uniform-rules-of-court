@@ -1,5 +1,13 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 68 in forma pauperis disbursement control
+
+- Strengthened Rule 68(1): when service disbursements are recovered in an in forma pauperis matter, the model now requires that they exist, be necessary, be greater than zero and not exceed the amount actually incurred.
+- Preserved the separate prohibition on charging a service fee. Seven existing fixture records were migrated; added **1 positive exact-recovery witness** and **1 negative over-recovery witness**.
+- Code: `d2f4cc3e3359ca0e15b434f6ed2691627e3162cc`. Provenance line map refreshed without declaration-count change: `40233d4047da906c1d5922f514833e4e0cc48164`; 5,009 occurrences / 5,007 unique keys.
+- Lean #1818 and Pages #3578 were triggered for this code/provenance pair; acceptance is pending their completed results.
+
+
 ## 2 January 2027 — Rule 68 tariff audit and item 14 correction
 
 - Added `docs/RULE68_SHERIFF_TARIFF_AUDIT.md`, reconciling Rule 68(1)–(3) and tariff items 1–17 against the source transcription and the GN R.6753/2025 tariff facts already recorded in `AMENDMENT_REGISTER.md`.
