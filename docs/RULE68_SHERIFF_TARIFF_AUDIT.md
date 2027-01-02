@@ -58,6 +58,14 @@ All monetary values below are from the repository's GN R.6753/2025 tariff extrac
 | 16 | Interpleader referred to Rule 58: R993 | Referral condition and fixed fee |
 | 17 | Urgent/after-hours additional R350 on written mandator instruction for item 2/5 work; urgent means same day or within 24 hours; after-hours means before 07:00/after 19:00 weekdays or weekend/public holiday; mandator pays unless court orders otherwise; payable irrespective of success | Written instruction, underlying-work, timing, payer and outcome-independent gates |
 
+## In forma pauperis disbursement boundary
+
+Rule 68(1) expressly preserves recovery of necessary disbursements incurred for service while prohibiting a service fee in in forma pauperis proceedings. The predicate now requires any recovered disbursement to be positive, necessary, actually incurred and no greater than the amount incurred. This closes the prior weakness where a Boolean “disbursement exists” flag could permit an unbounded recovery amount.
+
+Direct witnesses:
+- An actual necessary disbursement of R25.00 recovered at R25.00 is accepted.
+- Recovery of R25.01 against R25.00 incurred is rejected.
+
 ## Specific source-to-model correction
 
 The item 14 predicate previously calculated only the R11-per-page fax/e-mail amount. It did not account for the source's express addition of telephone charges. The model now carries separate telephone charges actually incurred and claimed, requires those amounts to agree, and includes them in the total item 14 amount.
