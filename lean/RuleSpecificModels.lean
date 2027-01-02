@@ -24648,6 +24648,115 @@ example (c : Rule65ForeignCommissioner) (h : Rule65AppointmentCompliant c) :
     Rule65EnrolmentEntitlementInEveryOtherDivision c :=
   rule65_appointment_confers_enrolment_entitlement_in_every_other_division c h
 
+/-! ## Rule 67 — current registrar court-fee items -/
+
+/-- The current supplied text preserves item (a) as repealed, item (c)(i)
+    as operative, and item (c)(ii) as omitted. These statuses are not
+    interchangeable fee-bearing entries. -/
+inductive Rule67FeeItemStatus where
+  | repealed
+  | omitted
+  | operative
+  deriving DecidableEq, Repr
+
+def rule67ItemAStatus : Rule67FeeItemStatus := .repealed
+def rule67ItemCIStatus : Rule67FeeItemStatus := .operative
+def rule67ItemCIIStatus : Rule67FeeItemStatus := .omitted
+
+def rule67CertificateFeePerCertifiedCopyCents : Nat := 200
+def rule67OrderPhotocopyFeePerA4PageOrPartCents : Nat := 220
+
+structure Rule67CourtFeeClaim where
+  certifiedCopyCertificateCount : Nat
+  orderPhotocopyA4PageOrPartCount : Nat
+  claimedCertificateFeeCents : Nat
+  claimedOrderPhotocopyFeeCents : Nat
+
+/-- Rule 67(b): R2.00 for each registrar's certificate on a certified
+    copy. Rule 67(c)(i): R2.20 for each A4 photocopy page or part thereof
+    of an order made by the registrar. Counts are supplied as discrete
+    chargeable units; the amounts are derived, not caller-selected. -/
+def Rule67CourtFeesCompliant (c : Rule67CourtFeeClaim) : Prop :=
+  c.claimedCertificateFeeCents =
+      c.certifiedCopyCertificateCount * rule67CertificateFeePerCertifiedCopyCents ∧
+    c.claimedOrderPhotocopyFeeCents =
+      c.orderPhotocopyA4PageOrPartCount *
+        rule67OrderPhotocopyFeePerA4PageOrPartCents
+
+theorem rule67_certificate_fee_is_two_rand_per_certificate
+    (c : Rule67CourtFeeClaim)
+    (h : Rule67CourtFeesCompliant c) :
+    c.claimedCertificateFeeCents =
+      c.certifiedCopyCertificateCount * 200 := by
+  simpa [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents] using h.1
+
+theorem rule67_order_photocopy_fee_is_two_rand_twenty_per_page_or_part
+    (c : Rule67CourtFeeClaim)
+    (h : Rule67CourtFeesCompliant c) :
+    c.claimedOrderPhotocopyFeeCents =
+      c.orderPhotocopyA4PageOrPartCount * 220 := by
+  simpa [Rule67CourtFeesCompliant, rule67OrderPhotocopyFeePerA4PageOrPartCents] using h.2
+
+example : rule67ItemAStatus = .repealed := by rfl
+example : rule67ItemCIStatus = .operative := by rfl
+example : rule67ItemCIIStatus = .omitted := by rfl
+
+example : Rule67CourtFeesCompliant
+    { certifiedCopyCertificateCount := 1
+      orderPhotocopyA4PageOrPartCount := 1
+      claimedCertificateFeeCents := 200
+      claimedOrderPhotocopyFeeCents := 220 } := by
+  simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
+    rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
+example : Rule67CourtFeesCompliant
+    { certifiedCopyCertificateCount := 3
+      orderPhotocopyA4PageOrPartCount := 0
+      claimedCertificateFeeCents := 600
+      claimedOrderPhotocopyFeeCents := 0 } := by
+  simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
+    rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
+example : Rule67CourtFeesCompliant
+    { certifiedCopyCertificateCount := 0
+      orderPhotocopyA4PageOrPartCount := 2
+      claimedCertificateFeeCents := 0
+      claimedOrderPhotocopyFeeCents := 440 } := by
+  simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
+    rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
+example : ¬ Rule67CourtFeesCompliant
+    { certifiedCopyCertificateCount := 2
+      orderPhotocopyA4PageOrPartCount := 0
+      claimedCertificateFeeCents := 200
+      claimedOrderPhotocopyFeeCents := 0 } := by
+  simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
+    rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
+example : ¬ Rule67CourtFeesCompliant
+    { certifiedCopyCertificateCount := 0
+      orderPhotocopyA4PageOrPartCount := 2
+      claimedCertificateFeeCents := 0
+      claimedOrderPhotocopyFeeCents := 220 } := by
+  simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
+    rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
+example : ¬ Rule67CourtFeesCompliant
+    { certifiedCopyCertificateCount := 1
+      orderPhotocopyA4PageOrPartCount := 1
+      claimedCertificateFeeCents := 201
+      claimedOrderPhotocopyFeeCents := 220 } := by
+  simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
+    rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
+example : ¬ Rule67CourtFeesCompliant
+    { certifiedCopyCertificateCount := 1
+      orderPhotocopyA4PageOrPartCount := 1
+      claimedCertificateFeeCents := 200
+      claimedOrderPhotocopyFeeCents := 221 } := by
+  simp [Rule67CourtFeesCompliant, rule67CertificateFeePerCertifiedCopyCents,
+    rule67OrderPhotocopyFeePerA4PageOrPartCents]
+
 inductive Rule67AScale where
   | A
   | B
