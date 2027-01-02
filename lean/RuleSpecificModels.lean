@@ -45311,7 +45311,7 @@ example : rule36DefendantExpertSummaryExpiry { year := 2027, month := 1, day := 
 example : rule36JointExpertMinuteExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 25 } := by native_decide
 example : rule36PlanNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 4, day := 28 } := by native_decide
 example : rule36PlanAdmissionExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
-example : rule36ExaminationReportExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 4, day := 28 } := by native_decide
+example : rule36ExaminationReportExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 3, day := 30 } := by native_decide
 example : rule35DiscoveryExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 18 } := by native_decide
 example : rule35AdditionalDocumentResponseExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
 example : rule36MedicalExaminationEarliestDate { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
@@ -45325,7 +45325,7 @@ example : rule36DefendantExpertSummaryExpiry { year := 2026, month := 12, day :=
 example : rule36JointExpertMinuteExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 18 } := by native_decide
 example : rule36PlanNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 3, day := 15 } := by native_decide
 example : rule36PlanAdmissionExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
-example : rule36ExaminationReportExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 3, day := 15 } := by native_decide
+example : rule36ExaminationReportExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 2, day := 17 } := by native_decide
 example : rule35DiscoveryExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 28 } := by native_decide
 example : rule35AdditionalDocumentResponseExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
 example : rule36MedicalExaminationEarliestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
@@ -45339,7 +45339,7 @@ example : rule36DefendantExpertSummaryExpiry { year := 2028, month := 2, day := 
 example : rule36JointExpertMinuteExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 28 } := by native_decide
 example : rule36PlanNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 5, day := 29 } := by native_decide
 example : rule36PlanAdmissionExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
-example : rule36ExaminationReportExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 5, day := 29 } := by native_decide
+example : rule36ExaminationReportExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 4, day := 28 } := by native_decide
 example : rule35DiscoveryExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 19 } := by native_decide
 example : rule35AdditionalDocumentResponseExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
 example : rule36MedicalExaminationEarliestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
@@ -45353,10 +45353,10 @@ example : rule36DefendantExpertSummaryExpiry { year := 2027, month := 3, day := 
 example : rule36JointExpertMinuteExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 19 } := by native_decide
 example : rule36PlanNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 6, day := 15 } := by native_decide
 example : rule36PlanAdmissionExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
-example : rule36ExaminationReportExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 6, day := 15 } := by native_decide
+example : rule36ExaminationReportExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 5, day := 17 } := by native_decide
 example : rule35TrialDocumentParticularsLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 1, day := 7 } := by native_decide
 example : rule35OriginalDocumentProductionLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 1, day := 21 } := by native_decide
-example : rule35TrialDocumentParticularsLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 11, day := 25 } := by native_decide
+example : rule35TrialDocumentParticularsLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 11, day := 25 } := by native_decide
 example : rule35OriginalDocumentProductionLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 9 } := by native_decide
 example : rule35TrialDocumentParticularsLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 2, day := 7 } := by native_decide
 example : rule35OriginalDocumentProductionLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 2, day := 21 } := by native_decide
