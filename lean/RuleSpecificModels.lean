@@ -42018,7 +42018,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
   (t.item5dVIIIClaimed →
     (t.moneyTakenInExecutionCents > 0 ∧
       t.item5dVIIIFeeHundredthsOfCent =
-        min 9740000
+        min 10320000
           (rule68MovablePercentageFeeHundredths
             t.moneyTakenInExecutionCents 9))) ∧
   (t.item5dIXClaimed →
