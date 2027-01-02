@@ -1,5 +1,17 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — exact all-module provenance reconciliation and integrated acceptance
+
+Reconciled the provenance index by **ordered declaration occurrence**, not a one-name-to-one-line map. This matters for dotted Lean declarations: the source checker recognises multiple occurrences of the same captured identifier, and each must retain its own source line. All eight modules now match the checker exactly: **4,979 declaration occurrences, 4,977 unique module/kind/name keys, zero missing keys, zero extra keys, and zero multiplicity mismatches**. Corrected 4,979 recorded line references. The provenance count is 4,979.
+
+- Provenance repair commit: `fcdee841590141a89cb324467cc02af18cb43b7e` (docs commit).
+- Full eight-module Lean build and unfinished-proof/axiom guard: [#1781 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53311716279) on implementation head `54a6f4e22e71977a3da8cf9dd07a7d58ddc8f81d`.
+- Current Pages/source/provenance/site/browser gate: [#3477 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53313186386) on provenance repair head `fcdee841590141a89cb324467cc02af18cb43b7e`.
+- Current main documentation checkpoint: `0ba824c5bcd05c2e5bcdf5e2d2e05088e4636d9c`.
+
+This closes the current provenance-line defect. It does **not** close Rule semantic/source/version audits, form acceptance, amendment impact proof, local directive mapping, integrated assurance or independent audits. The milestone acceptance denominators remain those in `docs/COMPLETION_MILESTONE_PLAN.md`; no Rule is promoted merely because Lean and Pages pass.
+
+
 ## 2 January 2027 — Rules 35–53 integrated date acceptance
 
 Integrated Lean acceptance evidence:
