@@ -1,14 +1,18 @@
 # Current execution checkpoint and binding instructions — 1 January 2027
 
-## Latest validated integrated state — 2 January 2027 (updated)
+## Latest validated integrated state — 2 January 2027
 
-- **Current code head:** a1ddc815c59a16d0e894f42d532d8cd18397800d on main. **Frozen M0 baseline:** 914bb71f101d7dbb2520f3195585f140285af9b5.
-- **Lean and guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1711](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216441898) for the current code head; the M0 baseline independently passed in #1701.
-- **Pages/provenance/source/browser:** run [#3281](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216470426) passed. The current exact declaration inventory is 4,926 declarations across all eight Lean modules.
-- **Rule 69:** endpoint-exclusive reservation-fee calendar corrected; all linked integrated witnesses now agree with the computed intervening court-day count. 7 January–12 January 2027 = two court days; 8 January–12 January = one.
-- **Rule 70:** inclusive 15/16 January seasonal boundary regressions remain in the integrated model.
-- **M0:** **Complete — 7/7 exit deliverables (100%)**. The baseline includes 91 Rule identifiers, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats, with material source gaps allocated to later milestones. Frozen code baseline SHA is the one above.
-- **Quantitative progress:** the authoritative numerator/denominator dashboard is in [COMPLETION_MILESTONE_PLAN.md](COMPLETION_MILESTONE_PLAN.md). Rule/form/instrument/Division units count as complete only when their entire milestone acceptance gate is met. Partial implementation and declaration counts are separate indicators, not completion proxies.
+- **Current main HEAD:** 1288576d9dbe035fcc31c35b2b3883c1c18a1496 (docs: expand Rule 19 source coverage disposition).
+- **Latest implementation code head:** 1b7428f0a8911787cba379b47db21058486d0a6b. **Frozen M0 baseline:** 914bb71f101d7dbb2520f3195585f140285af9b5.
+- **Lean:** [run #1741](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53300027706) passed the full eight-module build and unfinished-proof/axiom guard on the Rule 19 State timing repair.
+- **Pages/provenance:** [#3345](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53299831662), [#3346](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53300068558), [#3347](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53300136831) and [#3348](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53300274752) passed the 4,960-declaration provenance inventory, Rule 19 line map and Rule 19 audit checks. Latest documentation commits are awaiting their Pages reruns.
+- **Provenance:** exactly 4,960 declarations across eight Lean modules; module totals, declaration names/multiplicities and RuleSpecificModels line references reconciled.
+- **Rule 19:** 58 declarations in its RuleSpecificModels group; 5/5 numbered subrules, 4/4 Rule 19(3) paragraphs and 7/7 named State-defendant categories represented. The mediated State period passes at 20 counted court days, rejects 19, and accepts the court-authorised 10-day route at 10. Lean #1741 passed; primary-source/version and independent review remain open.
+- **Rule 26:** 8/9 operational audit checks (88.89%). Rule 41A suspension is composed with the underlying pleading clock, five-day notice and Rule 25(1)/(4)/(5) automatic bars; only original Gazette page-image/historical-version proof remains open in its audit checklist.
+- **Rule 69:** endpoint-exclusive reservation-fee calendar and typed quarter-hour charge/minimum-hour arithmetic passed Lean #1703 and Pages #3248–#3249.
+- **Rule 70:** 249-word/3-figure rejection, 249-word/4-figure acceptance and First Schedule form exemption passed Lean #1704 and Pages #3251–#3253.
+- **M0:** **Complete — 7/7 exit deliverables (100%)**. The baseline indexes 91 Rule identifiers, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats. Circuit-district and per-seat applicability work is assigned to M7; instrument-level primary-source/impact proof to M6; clause-level Rule/form acceptance to M1–M5.
+- **Quantitative milestone dashboard:** [COMPLETION_MILESTONE_PLAN.md](COMPLETION_MILESTONE_PLAN.md). Milestone acceptance percentages are not inferred from declaration counts or partial implementation.
 
 ## Outstanding gates — current
 
