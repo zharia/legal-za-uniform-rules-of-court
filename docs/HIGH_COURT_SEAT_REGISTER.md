@@ -34,7 +34,7 @@ The following is the current main/local seat inventory established by the 2026 G
 | North West | Mahikeng | Main | 9–10 | Current main seat; no local seat listed in the Schedule |
 | Western Cape | Cape Town | Main | 10 | Current main seat; no local seat listed in the Schedule |
 
-**Inventory count:** 9 main seats and 7 local seats (16 seat records across 9 Divisions).
+**Inventory count:** 9 main seats and 7 local seats (16 seat records across 9 Divisions). The canonical identities, Division mapping, Schedule page references, 9/7/9 counts and uniqueness are also formalised in `lean/LocalDivisionDirectiveModels.lean` under `GN7648Seat2026`.
 
 ## Independent current-directory cross-check
 
