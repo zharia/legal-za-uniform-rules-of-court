@@ -40890,6 +40890,21 @@ inductive Rule70AttorneyTariffVersion where
   | November2025GN6753
   deriving DecidableEq, Repr
 
+/-- Explicit version presence avoids treating a later tariff item as a
+    zero-priced item in the historical base. -/
+def rule70AttorneyTariffItemExists
+    (version : Rule70AttorneyTariffVersion)
+    (item : Rule70AttorneyTariffFixedItem) : Bool :=
+  match version, item with
+  | .July2025Base, .D7 => false
+  | _, _ => true
+
+theorem rule70_july_2025_base_excludes_portal_upload_item :
+    rule70AttorneyTariffItemExists .July2025Base .D7 = false := rfl
+
+theorem rule70_november_2025_overlay_includes_portal_upload_item :
+    rule70AttorneyTariffItemExists .November2025GN6753 .D7 = true := rfl
+
 def rule70AttorneyTariffRateCents
     (version : Rule70AttorneyTariffVersion)
     (item : Rule70AttorneyTariffFixedItem) : Nat :=
