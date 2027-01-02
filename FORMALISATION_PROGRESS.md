@@ -1,5 +1,15 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 57 hearing and release workflow tests
+
+Added 13 positive/negative Rule 57 witnesses across subrules (4), (8)–(11) and (14)–(15): cause/reason for dispensation; Master-report and curator-notice preconditions for set-down; conditional patient notification; court-required attendance; consideration of adduced evidence; costs-from-assets discretion; independent compliance for separate person/property curators; and service on both curator and Master with the 15-day minimum and prompt report/comment. Negative witnesses cover missing cause, report, attendance, evidence consideration, fit-cost determination, incomplete second curator and 14-day notice.
+
+- Code commit: `1a9eb314d7f4f4e3f022fb813f9cb7b9b19222c6`.
+- Provenance refresh: `82b4fafd5e317701247bb66010def9b9cbc81d03`; inventory remains 4,980 declaration occurrences.
+- Rule57 audit: `37e5f31c7c78c03522298293fcd00a1d474e88f3`; semantic register: `c121d792dd959048c16f94c4ab2fab39277e0b20`; master matrix: `c632c49e0ad7b117c276eb5efc9dfa9e38fc47d8`.
+- Lean/Pages validation pending. Rule57 still requires full clause/source/version reconciliation and independent review; this batch closes only the enumerated executable workflow gaps.
+
+
 ## 2 January 2027 — Rule 55 all-eight-subrule operational witness closure
 
 Extended the Rule 55 suite by 11 positive/negative witnesses for subrules (4)–(8): mandatory closing warrant-list transmission; execution-process permission after record deposit; unpaid-fine particulars and warrant delivery; immediate circuit-town fine return with all required fields and conditional warrant-delivery date; and multi-district clerk duties. Together with the preceding 14 issuer/formality/arrest witnesses, every one of Rule 55's eight subrules now has direct operational test coverage. The audit's outstanding Rule 55 items are now source/version/Gazette proof and independent practitioner review, not untested operational branches.
