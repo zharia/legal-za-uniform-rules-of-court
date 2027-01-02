@@ -9696,6 +9696,23 @@ example : Rule22PleaDateTimely
     { year := 2028, month := 3, day := 1 } = false := by
   native_decide
 
+
+/- Rule 22 date-engine month-end and invalid-date regressions. -/
+example : Rule22PleaDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 25 } = true := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 26 } = false := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2027, month := 2, day := 30 }
+    { year := 2027, month := 3, day := 30 } = false := by
+  native_decide
+
 structure Rule22PleaFacts where
   defendantDeliveredNoticeToDefend : Prop
   declarationServed : Prop
@@ -10147,6 +10164,27 @@ example : Rule22AllegationDeemedAdmitted
       explanationOrQualificationNecessary := False
       explanationOrQualificationStated := False } := by
   rfl
+
+example : Rule22AllegationResponseCompliant
+    { disposition := .confessedAndAvoided
+      extentOfNonAdmissionSpecified := False
+      explanationOrQualificationNecessary := False
+      explanationOrQualificationStated := False } := by
+  simp [Rule22AllegationResponseCompliant]
+
+example : ¬ Rule22AllegationDeemedAdmitted
+    { disposition := .admitted
+      extentOfNonAdmissionSpecified := False
+      explanationOrQualificationNecessary := False
+      explanationOrQualificationStated := False } := by
+  simp [Rule22AllegationDeemedAdmitted]
+
+example : ¬ Rule22PleaContentCompliant
+    { rule22PleaContentFixture with
+      materialFactsAdmittedOrDeniedOrConfessedAndAvoided := False
+      anyMaterialFactsNotAdmitted := False } := by
+  simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
+
 
 def rule22PleaAuditEvidenceFixture : Rule22PleaAuditEvidence where
   responses :=
