@@ -21846,6 +21846,51 @@ example : ¬ Rule61InterpretationCostsCompliant
        requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
   simp [Rule61InterpretationCostsCompliant]
 
+example : Rule61InterpretationCostsCompliant
+    ({ evidenceGivenInLanguageNotSufficientlyUnderstood := True
+       interpreterCompetentInLanguagesConcerned := True
+       interpreterSwornToInterpretFaithfully := True
+       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+       interpretationServiceEmployed := True
+       evidenceGivenInOfficialLanguage := False
+       interpretationCostsInCause := True
+       courtOrdersDifferentCostsTreatment := False
+       partyRepresentativeRequiresOfficialLanguageInterpretation := False
+       requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
+  simp [Rule61InterpretationCostsCompliant]
+
+example : ¬ Rule61InterpretationCostsCompliant
+    ({ evidenceGivenInLanguageNotSufficientlyUnderstood := True
+       interpreterCompetentInLanguagesConcerned := True
+       interpreterSwornToInterpretFaithfully := True
+       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+       interpretationServiceEmployed := True
+       evidenceGivenInOfficialLanguage := False
+       interpretationCostsInCause := False
+       courtOrdersDifferentCostsTreatment := False
+       partyRepresentativeRequiresOfficialLanguageInterpretation := False
+       requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
+  simp [Rule61InterpretationCostsCompliant]
+
+example : Rule61InterpretationCostsCompliant
+    ({ evidenceGivenInLanguageNotSufficientlyUnderstood := True
+       interpreterCompetentInLanguagesConcerned := True
+       interpreterSwornToInterpretFaithfully := True
+       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+       interpretationServiceEmployed := True
+       evidenceGivenInOfficialLanguage := False
+       interpretationCostsInCause := False
+       courtOrdersDifferentCostsTreatment := True
+       partyRepresentativeRequiresOfficialLanguageInterpretation := False
+       requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
+  simp [Rule61InterpretationCostsCompliant]
+
 example : Rule61InterpretationServiceCompliant
     { evidenceGivenInLanguageNotSufficientlyUnderstood := True
       interpreterCompetentInLanguagesConcerned := True
