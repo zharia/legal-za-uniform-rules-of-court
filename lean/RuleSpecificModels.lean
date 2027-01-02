@@ -30123,7 +30123,8 @@ def Rule69QuarterHourChargeUnderApplicationCompliant
     Rule69PricedQuarterHourChargeCompliant p
 
 /-- Rule 67A's costs order selects the rate used by the Rule 69(7) cap.
-    An omitted scale defaults to A; an express scale must be used. -/
+    A single-practitioner fee uses the general order scale (default A).
+    An additional-practitioner fee uses the scale stated under Rule 67A(4)(b). -/
 def Rule67A69QuarterHourPricingCompliant
     (costs : Rule67ACostsAwardAndTaxation)
     (a : Rule69AdvocateTariffApplication)
@@ -30132,17 +30133,24 @@ def Rule67A69QuarterHourPricingCompliant
     costs.partyPartyFeesOrDisbursementsIncludedInBill ∧
     Rule67ACostsTariffCompliant costs ∧
     Rule67AScaleDeterminationCompliant costs ∧
-    Rule67A69SelectedScaleCompliant costs a ∧
+    Rule69TariffApplicationCompliant a ∧
     Rule69QuarterHourChargeUnderApplicationCompliant a p ∧
-    p.scale = costs.scaleApplied
+    ((a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill ∧
+        costs.multiplePractitionerFeesAllowed ∧
+        costs.multiplePractitionerFeesScaleSpecified = some p.scale) ∨
+      (¬ a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill ∧
+        p.scale = costs.scaleApplied))
 
 theorem rule67a69_quarter_hour_price_uses_cost_order_scale
     (costs : Rule67ACostsAwardAndTaxation)
     (a : Rule69AdvocateTariffApplication)
     (p : Rule69PricedQuarterHourCharge)
     (h : Rule67A69QuarterHourPricingCompliant costs a p) :
-    p.scale = costs.scaleApplied :=
-  h.2.2.2.2.2.2
+    (a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill ∧
+      costs.multiplePractitionerFeesScaleSpecified = some p.scale) ∨
+    (¬ a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill ∧
+      p.scale = costs.scaleApplied) :=
+  h.2.2.2.2.2.2.2
 
 theorem rule69_unopposed_application_charge_has_one_hour_minimum
     (c : Rule69QuarterHourCharge)
@@ -30308,6 +30316,56 @@ example : ¬ Rule67A69QuarterHourPricingCompliant
       costsOrderScaleSpecified := none
       scaleApplied := .A }
     { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 75000 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 150000 } := by
+  decide
+
+example : Rule67A69QuarterHourPricingCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      costsOrderScaleSpecified := some .A
+      scaleApplied := .A
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True
+      scaleFeeClaimed := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 75000 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 150000 } := by
+  decide
+
+example : ¬ Rule67A69QuarterHourPricingCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      costsOrderScaleSpecified := some .A
+      scaleApplied := .A
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .A }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True
       scaleFeeClaimed := True
       scaleBSelected := True
       scaleQuarterHourFeeCents := 75000 }
