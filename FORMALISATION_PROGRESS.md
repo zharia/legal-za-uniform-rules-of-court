@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 27 order-term enforcement refinement
+
+The Rule 27(1) extension/abridgement order predicate now enforces optional terms generally, not merely when a Rule 27(2) expiry consequence is recalled, varied or cancelled. If no terms are imposed, no additional term-compliance condition is introduced; if terms are imposed, compliance is required. Added a theorem extracting that obligation. Code commit f53327a18c215a58a7e2d44d6ac91ce9ddf03bf2; provenance commit 0ecad95bf9785ef4eecaef8aa0c5e6e10774233c; total provenance 4,965 declarations. Lean acceptance for this latest code is pending.
+
+
 ## 2 January 2027 — Rule 27 typed time-limit origins
 
 Replaced the generic Rule 27 scope Boolean with Rule27TimeLimitSource, distinguishing time prescribed by the Rules, fixed by court order, fixed by an extension/abridgement order, and outside scope. The first three source classes are admitted by Rule 27(1); the outside-scope constructor is rejected. Added positive court-order and extension/abridgement-order witnesses. The source classification is now explicit rather than hidden in an undifferentiated Boolean.
