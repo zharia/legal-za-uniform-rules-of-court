@@ -5480,3 +5480,14 @@ Implementation commits: `e2dd8da55f7eb7f1a60554fc640b7629690e134c` (Rule 69 endp
 
 
 **Follow-up proof repair — 2 January 2027:** Lean run #1698 exposed four integrated reservation-fee witnesses whose local `hcount` proofs still used the pre-correction endpoint-inclusive values. Those witnesses have now been recalculated to match the endpoint-exclusive resolver. The corrected code head is `cc03f03c0334ff6f95b4371739f2885c197e983f`; provenance line references are refreshed at `f22c578a8cd46c20ea1f42f68bbaeba9f5a0e530`. The subsequent Lean and Pages runs are the acceptance gates; earlier failed runs remain failures and are not counted as validation.
+
+
+## Rule 65 and provenance acceptance — 2 January 2027
+
+**Rule 65 implementation:** five textual requirements represented in the predicate; seven direct positive/negative witnesses plus two integrated witnesses; prospective residence restriction is dated from 1 December 2020. This is model/fixture coverage, not full Rule acceptance: original Gazette image/version proof, appointment-register and inter-registrar operational evidence, full independent clause review and independent practitioner review remain open.
+
+**Rule 68A proof repair:** the first build after the Rule 65 batch exposed an over-deep conjunction projection in the Rule 68A clock-hour fee theorem. The theorem now projects the equality from the correct final conjunct. The eight-module Lean build passed in run #1803 on c15fafcef07761e26490a97ffe7b9324a8cb7607.
+
+**Provenance correction:** Pages run #3540 exposed a missing rule68ARegressionFixture provenance row; the next pass exposed stale duplicate declaration line references because the refresh routine had not updated every occurrence of repeated declarations. The inventory was rebuilt against the exact eight-module checker semantics, preserving duplicate occurrences and all provenance groups. Final register: **4,990 declaration occurrences / 4,988 unique keys**, with exact declaration multiplicity and line references. Pages run #3542 passed all steps, including provenance, legal-source consistency and Playwright browser acceptance, on ea09edc8042c380d4f6b2af4a40ca98d893b23a7.
+
+**Measured M4 work item — Rule 65:** clause representation 5/5 (100%); direct witnesses 7/7 (100%); integrated witnesses 2/2 (100%); full Rule acceptance 0/1 (0%) because source/version, operational and independent-review gates remain outstanding. No milestone-level percentage is inferred from this clause-specific work item.
