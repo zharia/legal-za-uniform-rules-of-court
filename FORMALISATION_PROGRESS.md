@@ -1,3 +1,11 @@
+# 2 January 2027 — Rule 68A and Rule 70 integrated validation closure
+
+- The Rule 68A scope and derived clock-hour fee changes are covered by the integrated eight-module Lean build and unfinished-proof/axiom guard. **Lean #1821 passed** on descendant code head `68c10828d12a5aae4d1a8b91d2666c8571780f31`.
+- The Rule 70 portal-upload catalogue/version-presence correction is included in that same passing build. July 2025 absence and November 2025 presence are represented distinctly; the zero value is an absence sentinel, not a chargeable zero-rate tariff.
+- **Pages #3589 passed** on documentation head `b808c887118983ea2710423964318cf26bdf69ce`: declaration provenance, legal-source/coverage consistency, navigation/index/accessibility hooks, static assets/controls, public procedural-guide coverage and browser acceptance all passed.
+- Exact live inventory: **5,016 declaration occurrences / 5,014 unique declaration keys** across eight modules.
+- This closes the implementation-validation gate for these increments only. Rule 68A and Rule 70 remain unaccepted pending Gazette page-image/version reconciliation, complete amendment/source proof, remaining exceptions and cross-rule effects, operational workflows, independent legal review and practitioner sign-off.
+
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
 ## 2 January 2027 — Rule 68 in forma pauperis disbursement control
