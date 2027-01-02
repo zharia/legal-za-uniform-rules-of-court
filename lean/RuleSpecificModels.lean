@@ -24497,8 +24497,9 @@ theorem rule64a_transfer_requires_scope_disposal_and_thirty_years
 
 structure Rule65ForeignCommissioner where
   appointedByDivisionForAffidavitsOutsideRepublic : Prop
-  entitledToEnrolmentInOtherDivisions : Prop
-  registrarsExchangeNamesAndAddresses : Prop
+  becomesCommissionerOfHighCourtByAppointment : Prop
+  entitledToEnrolmentInEveryOtherDivision : Prop
+  eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars : Prop
   commissionerResidesWithinRepublic : Prop
   appointmentDate : GregorianDate
 
@@ -24512,8 +24513,9 @@ def rule65SubstitutionCommencementDate : GregorianDate :=
 def Rule65CommissionerEnrolmentCompliant (c : Rule65ForeignCommissioner) : Prop :=
   validGregorianDate c.appointmentDate = true ∧
     c.appointedByDivisionForAffidavitsOutsideRepublic ∧
-    c.entitledToEnrolmentInOtherDivisions ∧
-    c.registrarsExchangeNamesAndAddresses ∧
+    c.becomesCommissionerOfHighCourtByAppointment ∧
+    c.entitledToEnrolmentInEveryOtherDivision ∧
+    c.eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars ∧
     ((gregorianOrdinal c.appointmentDate).getD 0 <
       (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ∨
       ¬ c.commissionerResidesWithinRepublic)
@@ -24537,8 +24539,9 @@ theorem rule65_resident_commissioner_not_appointed_after_substitution
 
 example : Rule65CommissionerEnrolmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      entitledToEnrolmentInOtherDivisions := True
-      registrarsExchangeNamesAndAddresses := True
+      becomesCommissionerOfHighCourtByAppointment := True
+      entitledToEnrolmentInEveryOtherDivision := True
+      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := True
       appointmentDate := { year := 2020, month := 11, day := 30 } } := by
   simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
@@ -24547,8 +24550,9 @@ example : Rule65CommissionerEnrolmentCompliant
 
 example : ¬ Rule65CommissionerEnrolmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      entitledToEnrolmentInOtherDivisions := True
-      registrarsExchangeNamesAndAddresses := True
+      becomesCommissionerOfHighCourtByAppointment := True
+      entitledToEnrolmentInEveryOtherDivision := True
+      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := True
       appointmentDate := { year := 2020, month := 12, day := 1 } } := by
   simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
@@ -24557,8 +24561,9 @@ example : ¬ Rule65CommissionerEnrolmentCompliant
 
 example : ¬ Rule65CommissionerEnrolmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      entitledToEnrolmentInOtherDivisions := True
-      registrarsExchangeNamesAndAddresses := False
+      becomesCommissionerOfHighCourtByAppointment := True
+      entitledToEnrolmentInEveryOtherDivision := True
+      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := False
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2020, month := 12, day := 2 } } := by
   simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
@@ -24567,8 +24572,9 @@ example : ¬ Rule65CommissionerEnrolmentCompliant
 
 example : ¬ Rule65CommissionerEnrolmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      entitledToEnrolmentInOtherDivisions := True
-      registrarsExchangeNamesAndAddresses := True
+      becomesCommissionerOfHighCourtByAppointment := True
+      entitledToEnrolmentInEveryOtherDivision := True
+      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2027, month := 2, day := 30 } } := by
   simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
