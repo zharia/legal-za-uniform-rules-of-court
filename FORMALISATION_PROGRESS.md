@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 25 complete clock-boundary batch
+
+Added invalid-date witnesses for each of the three Rule 25 clocks. Added month-end boundary pairs for Rule 25(1) (15 days) and Rule 25(4)/(5) (10 days each), plus leap-day-crossing pairs for all three. The leap-year fixtures retain the 21 March 2028 public-holiday exclusion. Existing March 2027 cases continue to exercise Human Rights Day, Good Friday and Family Day; the direct 15/16, 10/11 and 10/11 elapsed-day boundaries remain. The holiday-source audit remains open; no new external holiday material was introduced.
+
+Code commit: 2cfd3fe07aa7ed14ccf5c6cced26553558f03f54. Provenance line-map refresh: 6ec140c04ea5ca9d8c46db2fbb321a911a72991f. Rule 25 audit checklist now records the boundary tests as complete. Lean #1752 and Pages validation are pending.
+
+
 ## 2 January 2027 — Rule 26 clock-inventory boundary correction
 
 A full scan of the supplied Rules transcription identified Rule 28(5)–(7) amendment-effecting periods and Rule 28(8) consequential-adjustment time as a possible boundary outside the current Rule 8/20–26 pleading-delivery clock inventory. The source does not expressly classify these periods as time allowed for delivery of a pleading, so the Rule 26 seasonal exclusion is not silently applied. This is now a separately enumerated unresolved acceptance item. The Rule 26 audit denominator has been corrected from 9 to 10: **8/10 (80%)** checks pass; two remain open (Rule 28 classification and primary Gazette page-image/historical-version proof). The M2 dashboard, semantic register, master matrix and boundary ledger have been reconciled.
