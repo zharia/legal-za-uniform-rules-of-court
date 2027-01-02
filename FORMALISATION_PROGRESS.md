@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — source coverage reconciliation
+
+Updated SOURCE_COVERAGE.md to reflect the newly validated Rule 24/25/27/28 implementation evidence: Rule 24/30 compositional gate; all three Rule 25 clock boundaries; typed Rule 27 time-limit origins and remedy branches; and all five Rule 28 deadline-function calendar boundaries. The Rule 26/Rule 28 seasonal classification remains explicitly open and is not represented as solved.
+
+
 ## 2 January 2027 — Rule 28 calendar acceptance passed
 
 The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1757](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53304903434) for the Rule 28 calendar batch. The accepted witnesses cover all five deadline functions: month-end, year rollover, leap day, public-holiday crossings and invalid dates. The tests use the Rule 1 court-day resolver and deliberately do not apply Rule 26's seasonal exclusion; the Rule 26/Rule 28 legal classification remains open. Rule 28 calendar implementation validation is complete; source/version and seasonal-classification acceptance remain open.
