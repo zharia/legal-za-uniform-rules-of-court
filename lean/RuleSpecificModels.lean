@@ -24660,6 +24660,7 @@ inductive Rule67FeeItemStatus where
   deriving DecidableEq, Repr
 
 def rule67ItemAStatus : Rule67FeeItemStatus := .repealed
+def rule67ItemBStatus : Rule67FeeItemStatus := .operative
 def rule67ItemCIStatus : Rule67FeeItemStatus := .operative
 def rule67ItemCIIStatus : Rule67FeeItemStatus := .omitted
 
@@ -24698,6 +24699,7 @@ theorem rule67_order_photocopy_fee_is_two_rand_twenty_per_page_or_part
   simpa [Rule67CourtFeesCompliant, rule67OrderPhotocopyFeePerA4PageOrPartCents] using h.2
 
 example : rule67ItemAStatus = .repealed := by rfl
+example : rule67ItemBStatus = .operative := by rfl
 example : rule67ItemCIStatus = .operative := by rfl
 example : rule67ItemCIIStatus = .omitted := by rfl
 
