@@ -22311,6 +22311,102 @@ example : ¬ Rule55ArrestProcessCompliant
   simp [Rule55ArrestProcessCompliant,
     Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
 
+/-! Rule 55(4)–(8) execution, fine-return and multi-district clerk
+    obligations. -/
+
+example : Rule55WarrantListTransmissionCompliant
+    { rule55ValidSummonsFixture with
+      circuitCourtClosed := True
+      circuitRegistrarTransmitsExecutionWarrantList := True } := by
+  simp [Rule55WarrantListTransmissionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55WarrantListTransmissionCompliant
+    { rule55ValidSummonsFixture with
+      circuitCourtClosed := True
+      circuitRegistrarTransmitsExecutionWarrantList := False } := by
+  simp [Rule55WarrantListTransmissionCompliant, rule55ValidSummonsFixture]
+
+example : Rule55ProvincialExecutionProcessMayIssue
+    { rule55ValidSummonsFixture with
+      executionProcessRequiredAfterRecordsDeposited := True
+      circuitRecordsDepositedWithProvincialRegistrar := True
+      provincialDivisionMayIssueExecutionProcessToParty := True } := by
+  simp [Rule55ProvincialExecutionProcessMayIssue, rule55ValidSummonsFixture]
+
+example : ¬ Rule55ProvincialExecutionProcessMayIssue
+    { rule55ValidSummonsFixture with
+      executionProcessRequiredAfterRecordsDeposited := True
+      circuitRecordsDepositedWithProvincialRegistrar := False
+      provincialDivisionMayIssueExecutionProcessToParty := True } := by
+  simp [Rule55ProvincialExecutionProcessMayIssue, rule55ValidSummonsFixture]
+
+example : Rule55UnpaidFineExecutionCompliant
+    { rule55ValidSummonsFixture with
+      unpaidContemptFine := True
+      fineParticularsAndWarrantDeliveredToSheriff := True } := by
+  simp [Rule55UnpaidFineExecutionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55UnpaidFineExecutionCompliant
+    { rule55ValidSummonsFixture with
+      unpaidContemptFine := True
+      fineParticularsAndWarrantDeliveredToSheriff := False } := by
+  simp [Rule55UnpaidFineExecutionCompliant, rule55ValidSummonsFixture]
+
+example : Rule55FineReturnCompliant
+    { rule55ValidSummonsFixture with
+      circuitCourtClosedInCircuitTown := True
+      circuitRegistrarReturnsFineRegisterToProvincialRegistrar := True
+      fineReturnTransmittedImmediatelyOnClosing := True
+      fineReturnCoversAllFinesDuringSitting := True
+      fineReturnIncludesPartyNames := True
+      fineReturnIncludesFineAmounts := True
+      fineReturnIncludesDateImposed := True
+      fineReturnIncludesDateWarrantDelivered := True
+      fineReturnIncludesRemissionExtent := True
+      fineReturnIncludesPaidWithoutWarrantStatus := True } := by
+  simp [Rule55FineReturnCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55FineReturnCompliant
+    { rule55ValidSummonsFixture with
+      circuitCourtClosedInCircuitTown := True
+      circuitRegistrarReturnsFineRegisterToProvincialRegistrar := True
+      fineReturnTransmittedImmediatelyOnClosing := True
+      fineReturnCoversAllFinesDuringSitting := True
+      fineReturnIncludesPartyNames := False
+      fineReturnIncludesFineAmounts := True
+      fineReturnIncludesDateImposed := True
+      fineReturnIncludesDateWarrantDelivered := True
+      fineReturnIncludesRemissionExtent := True
+      fineReturnIncludesPaidWithoutWarrantStatus := True } := by
+  simp [Rule55FineReturnCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55FineReturnCompliant
+    { rule55ValidSummonsFixture with
+      circuitCourtClosedInCircuitTown := True
+      circuitRegistrarReturnsFineRegisterToProvincialRegistrar := True
+      fineReturnTransmittedImmediatelyOnClosing := True
+      fineReturnCoversAllFinesDuringSitting := True
+      fineReturnIncludesPartyNames := True
+      fineReturnIncludesFineAmounts := True
+      fineReturnIncludesDateImposed := True
+      fineReturnIncludesDateWarrantDelivered := False
+      fineReturnIncludesRemissionExtent := True
+      fineReturnIncludesPaidWithoutWarrantStatus := True
+      fineParticularsAndWarrantDeliveredToSheriff := True } := by
+  simp [Rule55FineReturnCompliant, rule55ValidSummonsFixture]
+
+example : Rule55MultiDistrictClerkDutiesCompliant
+    { rule55ValidSummonsFixture with
+      circuitDistrictComprisesMultipleMagisterialDistricts := True
+      eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict := True } := by
+  simp [Rule55MultiDistrictClerkDutiesCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55MultiDistrictClerkDutiesCompliant
+    { rule55ValidSummonsFixture with
+      circuitDistrictComprisesMultipleMagisterialDistricts := True
+      eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict := False } := by
+  simp [Rule55MultiDistrictClerkDutiesCompliant, rule55ValidSummonsFixture]
+
 structure Rule56CriminalServiceAndEvidence where
   processOrDocumentUnderRule54Or55 : Prop
   policeOfficerServiceSelected : Prop
