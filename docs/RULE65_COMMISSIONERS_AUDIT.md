@@ -8,34 +8,40 @@
 
 | Textual requirement | Model disposition | Executable evidence | Remaining qualification |
 |---|---|---|---|
-| A person must be duly appointed by a Division as commissioner for taking affidavits outside the Republic | Required appointment-scope fact in `Rule65ForeignCommissioner` | Integrated compliance predicate | Appointment instrument and appointment-record evidence are not modelled |
-| By virtue of appointment, the person becomes a commissioner of the High Court | Represented as the legal consequence of the qualifying appointment | Compliance requires the appointment and enrolment-entitlement fields | The model is a rule predicate, not an appointment register |
-| The appointee is entitled to enrolment by the registrar of every other Division | Required enrolment entitlement | Positive and negative tests | No actual registry workflow or proof-of-enrolment record |
-| Each Division's registrar must transmit the appointees' names and addresses to registrars of all other Divisions | Required each-registrar transmission duty | Positive and negative tests | No operational inter-registrar delivery ledger |
-| No person residing within the Republic shall *hereafter* be appointed | Implemented as a prospective restriction from the substitution's commencement, 1 December 2020 | Pre-commencement resident appointment accepted; appointment on commencement rejected; post-commencement resident appointment rejected by the same predicate | No retrospective disqualification is inferred for an appointment made before commencement |
+| A person must be duly appointed by a Division as commissioner for taking affidavits outside the Republic | `Rule65AppointmentCompliant` requires appointment by a Division for that exact purpose and a valid Gregorian appointment date | Positive pre-/post-commencement witnesses; negative missing-appointment witness | Appointment instrument and appointment-record evidence are not modelled |
+| By virtue of appointment, the person becomes a commissioner of the High Court | Derived predicate `Rule65CommissionerOfHighCourtByAppointment`; not an independently caller-asserted Boolean | `rule65_appointment_confers_high_court_commissioner_status` | The theorem proves the encoded consequence; it does not authenticate an appointment instrument |
+| The appointee is entitled to enrolment by the registrar of every other Division | Derived predicate `Rule65EnrolmentEntitlementInEveryOtherDivision` follows from the compliant appointment | `rule65_appointment_confers_enrolment_entitlement_in_every_other_division` | Actual enrolment and registry execution records are not modelled |
+| Each Division's registrar must transmit the names and addresses of its appointees to all other Divisions' registrars | Separate `Rule65RegistrarTransmission` record and `Rule65RegistrarTransmissionCompliant` predicate; names, addresses and all-recipient transmission are independent mandatory components | One positive and three negative witnesses | The record is a per-registrar contract; a live nine-Division delivery ledger is not represented |
+| No person residing within the Republic shall *hereafter* be appointed | Prospective restriction applied from the substitution's commencement, 1 December 2020 | Pre-commencement resident accepted; commencement-day and post-commencement resident rejected; post-commencement non-resident accepted; invalid date rejected; general theorem | No retrospective disqualification is inferred for a valid appointment made before commencement |
 
 ## Date semantics
 
-The former predicate prohibited any Republic-resident commissioner, irrespective of appointment date. That was too broad for the source's prospective word “hereafter”. The revised model adds the appointment date and the Rule 65 substitution commencement date (1 December 2020). It requires a valid Gregorian date and applies the residence prohibition only where the appointment date is on or after commencement. The date is compared through the shared Gregorian ordinal function; no procedural day-counting rule is introduced.
+The former predicate prohibited every Republic-resident commissioner, irrespective of appointment date, and therefore over-read the prospective word “hereafter”. The revised appointment model compares the appointment date with the Rule 65 substitution commencement date (1 December 2020). It requires a valid Gregorian date, an appointment for the stated extra-territorial affidavit-taking purpose, and compliance with the prospective residence bar. A Republic-resident appointee appointed before commencement remains admissible; a resident appointment on or after commencement is rejected.
 
-## Acceptance witnesses
+The registrar transmission obligation is modelled separately. Failure by a registrar to transmit names, addresses or the transmission to every other Division does not erase the appointee's status or entitlement conferred by a valid appointment.
 
-1. **Pre-commencement resident appointment:** 30 November 2020 is accepted when the appointment, enrolment entitlement and registrar circulation conditions are satisfied.
-2. **Commencement-day resident appointment:** 1 December 2020 is rejected.
-3. **Missing registrar circulation:** a post-commencement non-resident appointment is rejected when inter-registrar name/address circulation is absent.
-4. **Invalid appointment date:** 30 February 2027 is rejected.
-5. The theorem `rule65_resident_commissioner_not_appointed_after_substitution` proves that a compliant appointment on or after commencement cannot be for a person residing within the Republic.
+## Acceptance witnesses and proofs
 
-## Current disposition
+- **Appointment/date examples:** 6 direct examples — pre-commencement resident appointment accepted; commencement-day resident appointment rejected; post-commencement non-resident appointment accepted; post-commencement resident appointment rejected; invalid Gregorian date rejected; appointment outside the permitted purpose rejected.
+- **Registrar examples:** 4 direct examples — complete transmission accepted; missing names rejected; missing addresses rejected; failure to transmit to all other Division registrars rejected.
+- **Derived-consequence examples:** 2 direct examples demonstrate that a compliant appointment entails High Court commissioner status and enrolment entitlement.
+- **Integrated examples:** 2 cross-module examples cover a post-commencement resident rejection and non-resident acceptance.
+- **Proofs:** 2 appointment-consequence theorems and 1 general prospective-residence theorem.
 
-- Clause requirements represented: **5/5 (100%)**.
-- Direct positive/negative acceptance witnesses: **7/7 (100%)**.
-- Date-boundary coverage: **2/2 key commencement boundaries** (day before and commencement day), plus invalid-date rejection.
-- Rule-specific implementation declarations: **4** (`Rule65ForeignCommissioner`, `rule65SubstitutionCommencementDate`, `Rule65CommissionerEnrolmentCompliant`, and the prospective-residence theorem).
-- Rule 65 milestone acceptance: **not accepted**. Gazette page-image/version chain, appointment/registry operational evidence, full independent clause review and independent South African practitioner review remain open.
+**Measured Rule 65 implementation:** 5/5 textual requirements represented (100%); 14/14 direct examples across the two Lean modules (100%); 3/3 theorems (100%); 10 Rule-specific declarations (100% indexed in the Rule 63–67A provenance group).
 
-## Change record
+## Remaining Rule 65 acceptance work
 
-Code commits: `0a5350fe3c926feda927a89129af8ed4c1bc6cd8`, `f08f599a56c8191d602f677cb63fd2e45934b3b8`, `83eaf6d9a1da2cb3f7dfbec6724024cb19b56f6e`, `c0cfbcce316abc74d1340da7911a2dced70c19e8`, theorem repair `bbd8dc8e4dd4489177bdf7f4ea506b736adb21da` and integrated TrialAndRemedialModels fixture repair `f3c1cd8dd9310b26f5cd5ebd5131fa357b5060a1`.  
-Final all-module provenance refresh: `ea09edc8042c380d4f6b2af4a40ca98d893b23a7` (4,990 declaration occurrences across eight modules; 4,988 unique declaration keys).  
-Validation: full eight-module Lean build passed in run #1803 on `c15fafcef07761e26490a97ffe7b9324a8cb7607`; Pages provenance, source-consistency and browser acceptance passed in run #3542 on `ea09edc8042c380d4f6b2af4a40ca98d893b23a7`.
+Rule 65 is **not accepted as a complete Rule**. Outstanding items:
+
+1. Verify the original GN R.1157 Gazette page image and exact substitution/version chain using source material already included in the repository; if absent, record the primary-source gap rather than importing outside semantic authority.
+2. Authenticate actual appointment-record requirements and any appointment register evidence available in the repository.
+3. Design and validate an operational per-Division registrar transmission ledger, with traceable names, addresses, recipient Divisions, transmission dates and delivery evidence.
+4. Complete independent clause-by-clause review against the permitted in-repository source.
+5. Obtain independent South African High Court practitioner review.
+
+## Change and validation record
+
+Code commits: `0a5350fe3c926feda927a89129af8ed4c1bc6cd8`, `f08f599a56c8191d602f677cb63fd2e45934b3b8`, `83eaf6d9a1da2cb3f7dfbec6724024cb19b56f6e`, `c0cfbcce316abc74d1340da7911a2dced70c19e8`, `bbd8dc8e4dd4489177bdf7f4ea506b736adb21da`, `f3c1cd8dd9310b26f5cd5ebd5131fa357b5060a1`, `c15fafcef07761e26490a97ffe7b9324a8cb7607`, `87c7b9806d8a16962e15369fc984e2a38d3ce933`, `dacf603218fb0ffb9d49fcc90300c64840c499dd`, `fa8ff013bcf4f613c390299b73433f5792617d23`, `40c852b5d51e67a283bf662765eccca9657b99bc`, `fa8ff013bcf4f613c390299b73433f5792617d23`, and final Rule 65 refinement `d082e36a397885dde403ac352bf7e041c115a90a`.
+
+The current code batch is awaiting final Lean validation. The all-module provenance register was refreshed at `8d9a8c46794bb6fa7b8e79073dcca0044309d1c3` and now contains 4,996 declaration occurrences across eight modules (4,994 unique declaration keys). Pages validation for this final code/provenance head remains pending.
