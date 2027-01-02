@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 26 clock-inventory boundary correction
+
+A full scan of the supplied Rules transcription identified Rule 28(5)–(7) amendment-effecting periods and Rule 28(8) consequential-adjustment time as a possible boundary outside the current Rule 8/20–26 pleading-delivery clock inventory. The source does not expressly classify these periods as time allowed for delivery of a pleading, so the Rule 26 seasonal exclusion is not silently applied. This is now a separately enumerated unresolved acceptance item. The Rule 26 audit denominator has been corrected from 9 to 10: **8/10 (80%)** checks pass; two remain open (Rule 28 classification and primary Gazette page-image/historical-version proof). The M2 dashboard, semantic register, master matrix and boundary ledger have been reconciled.
+
+
 ## 2 January 2027 — Rule 27 typed-source proof repair
 
 Lean #1749 identified six unsolved witnesses because the new Rule27TimeLimitSourceInScope definition was not unfolded by the older Rule 27 simp lists, plus one stale theorem projection after the general order-term predicate was strengthened. The theorem projection was corrected in f53327a18c215a58a7e2d44d6ac91ce9ddf03bf2; the affected Rule 27 witnesses now explicitly unfold Rule27TimeLimitSourceInScope in 9e2f20475d209e1497c89e3cb3805aeb8316bce3. No declaration count change in the latter repair. The latest integrated Lean build is #1751; #1750 is the earlier attempt and is not counted as accepted.
