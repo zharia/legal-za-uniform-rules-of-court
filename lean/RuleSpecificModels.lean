@@ -29711,7 +29711,9 @@ theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents
       a.corroborativeSubsistenceDocumentsProvided := by
   rcases h hclaimed with ⟨_, _, _, _, _, _, _, _, hcosts, _⟩
   have hbelow : ¬ 24 ≤ a.absenceHours := Nat.not_le.mpr hshort
-  simpa [hbelow] using hcosts
+  have hshortDocuments := by
+    simpa [hbelow] using hcosts
+  exact ⟨hshortDocuments.1, hshortDocuments.2.1⟩
 
 /-! ## Rule 69 — Superior Courts legal-practitioner fee tariff -/
 
