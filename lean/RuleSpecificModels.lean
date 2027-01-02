@@ -45289,6 +45289,18 @@ example : rule53OppositionAffidavitExpiry { year := 2027, month := 2, day := 30 
 example : rule53ReplyAffidavitExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule53RecordDispatchExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rule 38, 41A and 45 invalid trigger-date rejection. -/
+example : rule38WitnessDocumentLodgementExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule38NoticeOfDocumentAvailabilityExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule38ThingLocationResponseExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule38ThingInspectionNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule41AMediationCompletionExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule41AMediationJointMinuteExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule41AExtensionNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule45MovableSaleEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule45SheriffSaleNoticeLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule45SheriffSecondSaleNoticeLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+
 /-! Rule 46 and Rule 46A invalid trigger-date rejection across every Gregorian resolver. -/
 example : rule46ReservePriceStipulationExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule46SaleEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
