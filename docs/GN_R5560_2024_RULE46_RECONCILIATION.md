@@ -89,3 +89,8 @@ The full eight-module Lean build and unfinished-proof guard passed for code head
 ## Rule 46/46A invalid-date rejection batch — 2 January 2027
 
 Added invalid-date rejection witnesses for all 11 Gregorian Rule 46 sale/notice/conditions date functions and both Rule 46A opposition/hearing functions. Every resolver rejects 30 February 2027. The Rule 46(8)(d) 24-hour DateTime resolver is deliberately excluded from this Gregorian-date batch and remains a distinct elapsed-time model. Positive calendar boundary matrices and the source/version/independent-review gates remain open. Code commit: `5e4958c93e391ae9c6c82572d143ad81cc01fcaa`; integrated Lean validation pending.
+
+
+## Rule 46A opposition/hearing calendar matrix — 2 January 2027
+
+Added eight positive boundary examples across both Rule 46A date functions: the respondent's 10-court-day opposition period and the earliest hearing date, which is resolved as five court days after the opposition period expires. Both are tested at month-end, year rollover, leap-year and Easter/public-holiday boundaries. The two invalid-date rejection examples remain. Code commit: `54a6f4e22e71977a3da8cf9dd07a7d58ddc8f81d`; integrated Lean validation pending.
