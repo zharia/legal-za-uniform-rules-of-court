@@ -29,3 +29,8 @@ Rule41A(9) fees are now fact-dependent: fee allocation applies only where mediat
 ## Validation boundary
 
 The code head \`96132473621ed53f476959245ca775931b9b48ce\` passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1653](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53185692339). Rules41 and 41A remain **Partial**; no completeness claim is made.
+
+
+## Rule 41A and Rule 45 invalid-date coverage — 2 January 2027
+
+Added invalid trigger-date rejection for all three Rule 41A date functions (mediation completion, post-mediation joint minute and extension notice) and all three Rule 45 movable-execution date functions (earliest sale, ordinary sheriff notice and second-sale notice). Each rejects 30 February 2027. Positive boundary matrices and full source/version and independent review remain open. Code commit: `3d3e1615e8c8e5a633e85eedc36770e113c261c9`; integrated Lean validation pending.
