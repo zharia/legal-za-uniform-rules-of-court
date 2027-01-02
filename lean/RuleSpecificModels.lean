@@ -42430,6 +42430,8 @@ structure Rule68RemainingTariffItems where
   item13Claimed : Prop
   item13FeeCents : Nat
   necessaryFaxOrEmailPages : Nat
+  item14TelephoneChargesActuallyIncurredCents : Nat
+  item14TelephoneChargesClaimedCents : Nat
   item14Claimed : Prop
   item14FeeCents : Nat
   bankChargesActuallyIncurredCents : Nat
@@ -42486,7 +42488,11 @@ def Rule68RemainingTariffItemsCompliant
       t.item13FeeCents = t.necessaryTelephoneAttendances * 2500)) ∧
   (t.item14Claimed →
     (t.necessaryFaxOrEmailPages > 0 ∧
-      t.item14FeeCents = t.necessaryFaxOrEmailPages * 1100)) ∧
+      t.item14TelephoneChargesClaimedCents =
+        t.item14TelephoneChargesActuallyIncurredCents ∧
+      t.item14FeeCents =
+        t.necessaryFaxOrEmailPages * 1100 +
+          t.item14TelephoneChargesClaimedCents)) ∧
   (t.item15Claimed →
     (t.bankChargesActuallyIncurredCents > 0 ∧
       t.item15FeeCents = t.bankChargesActuallyIncurredCents)) ∧
@@ -42538,6 +42544,8 @@ def rule68RemainingTariffItemsFixture : Rule68RemainingTariffItems :=
     item13Claimed := False
     item13FeeCents := 0
     necessaryFaxOrEmailPages := 0
+    item14TelephoneChargesActuallyIncurredCents := 0
+    item14TelephoneChargesClaimedCents := 0
     item14Claimed := False
     item14FeeCents := 0
     bankChargesActuallyIncurredCents := 0
@@ -42647,7 +42655,9 @@ example : Rule68RemainingTariffItemsCompliant
       item13FeeCents := 5000
       item14Claimed := True
       necessaryFaxOrEmailPages := 4
-      item14FeeCents := 4400 } := by
+      item14TelephoneChargesActuallyIncurredCents := 250
+      item14TelephoneChargesClaimedCents := 250
+      item14FeeCents := 4650 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : ¬ Rule68RemainingTariffItemsCompliant
@@ -42656,6 +42666,15 @@ example : ¬ Rule68RemainingTariffItemsCompliant
       necessaryNonFormalLettersOrMessages := 1
       formalLetterAccompaniesProcessOrReturn := True
       item12FeeCents := 2900 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : ¬ Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item14Claimed := True
+      necessaryFaxOrEmailPages := 4
+      item14TelephoneChargesActuallyIncurredCents := 250
+      item14TelephoneChargesClaimedCents := 0
+      item14FeeCents := 4400 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
