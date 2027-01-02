@@ -23845,6 +23845,27 @@ def Rule63MagistratesPowerOfAttorneyExemption
   d.lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney →
     (d.documentKind = .powerOfAttorney ∧ d.dulySignedAndAttestedByTwoCompetentWitnesses)
 
+def rule63OrdinaryAuthenticationFixture : Rule63ForeignDocumentAuthentication :=
+  { documentKind := .otherWriting
+    purportsMadeBeforeSection8Officer := False
+    executedOutsideRepublic := True
+    foreignDocumentForUseInRepublic := True
+    authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+    authenticatedByRecognisedUkConsularOfficer := False
+    authenticatedByForeignGovernmentAuthority := False
+    foreignAuthorisedAuthenticatorCertified := False
+    authenticatedByRecognisedForeignNotary := False
+    activeServiceAndSADFCommissionedOfficer := False
+    apostilleFromHagueConventionState := False
+    authenticationAtForeignPlace := True
+    authenticatorSignsAuthentication := True
+    authenticatorSealAffixed := True
+    authenticatorHasNoOfficialSeal := False
+    noSealFactCertifiedUnderSignature := False
+    courtOrPublicOfficeSatisfiedActuallySigned := False
+    lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+    dulySignedAndAttestedByTwoCompetentWitnesses := False }
+
 /-! Rule 63(1) signed-document scope is distinct from the authenticator's
     signature required by the ordinary Rule 63(2) route. -/
 
@@ -23904,27 +23925,6 @@ theorem rule63_hague_apostille_is_a_sufficient_authentication_route
     (d : Rule63ForeignDocumentAuthentication)
     (h : d.apostilleFromHagueConventionState) :
     Rule63RecognisedAuthenticationRoute d := Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
-
-def rule63OrdinaryAuthenticationFixture : Rule63ForeignDocumentAuthentication :=
-  { documentKind := .otherWriting
-    purportsMadeBeforeSection8Officer := False
-    executedOutsideRepublic := True
-    foreignDocumentForUseInRepublic := True
-    authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
-    authenticatedByRecognisedUkConsularOfficer := False
-    authenticatedByForeignGovernmentAuthority := False
-    foreignAuthorisedAuthenticatorCertified := False
-    authenticatedByRecognisedForeignNotary := False
-    activeServiceAndSADFCommissionedOfficer := False
-    apostilleFromHagueConventionState := False
-    authenticationAtForeignPlace := True
-    authenticatorSignsAuthentication := True
-    authenticatorSealAffixed := True
-    authenticatorHasNoOfficialSeal := False
-    noSealFactCertifiedUnderSignature := False
-    courtOrPublicOfficeSatisfiedActuallySigned := False
-    lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
-    dulySignedAndAttestedByTwoCompetentWitnesses := False }
 
 /- Each ordinary Rule 63(2) authenticator class is independently
    reachable; the shared fixture keeps the foreign-place, signature and
