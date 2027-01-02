@@ -659,3 +659,16 @@ The Rule 68A source's opening applicability conditions now govern all three inde
 - Pages: [#3597](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53348876913) passed provenance, legal-source consistency and browser acceptance.
 
 Rule 68A remains unaccepted pending primary Gazette/version proof, rates where the admitted source corpus supplies them, operational claim workflow and independent practitioner review. This correction does not change M4's 0/21 fully accepted Rule count.
+
+
+## 2 January 2027 — GN 7648 seat-boundary and transition implementation
+
+A structured Column D digest now records the principal jurisdiction allocation for **16/16** gazetted main/local seats across **9/9** Divisions, with printed page references, districts/sub-districts and express exclusions. The canonical seat register and local-directive inventory link to the digest. This is a structured transcription, not a geospatial boundary engine or a substitute for the Gazette.
+
+The GN 7648 paragraph 2 transition is now represented in Lean: proceedings placed on the trial roll before 1 July 2026 and not concluded before commencement must retain the prior seat allocation. Positive, negative and non-applicable witnesses are included.
+
+- Code: `57ad9eb5052c6eab7b7ea93a98efe4a15110a4e3`; Lean [#1825](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53349779124) passed.
+- Provenance: `bcbfef337f698cc5f4812a270db14c237fe99e52`; 5,019 occurrences / 5,017 unique keys.
+- Pages [#3607](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53349927606) passed provenance, legal-source consistency and browser acceptance.
+
+M7 remains 0/9 accepted Divisions. Circuit-court Gazette inventory, independent boundary proof/geospatial data, complete subsidiary/seat-specific directives, per-seat applicability, local calendars and operational filing-channel status remain open.
