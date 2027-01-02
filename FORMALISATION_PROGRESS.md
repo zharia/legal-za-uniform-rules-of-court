@@ -1,5 +1,15 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 62 base filing and inspection matrix
+
+Added ten direct positive/negative Rule 62(3)–(7) witnesses: concise consecutive paragraph numbering; exact five-day bundle timing with secured pages and complete index; attorney particulars on a represented respondent's affidavit; registrar rejection only where non-compliance exists; and registrar-office inspection/copy permission only for a party or personally interested person with leave on good cause. Existing tests cover additional-judge copies, printing/reproduction, and the exhibit/facsimile exception.
+
+- Code: `ad95e04dda0aec06cca934989d7468242e2424fc`.
+- Provenance: `37c0d0cf157b307d09b60d9ae205893e8d4259b9`; inventory remains 4,987 declaration occurrences.
+- Rule62–64 audit: `f5c3e96774f35e0ae85deca3fff7294e3620be2c`; semantic register: `5ef2f42790cc5bd0f2a87eb2f22d94eb95f355fa`; matrix: `7b2d18b823ebbbeeb018917e19e319ac9234cd18`.
+- Lean/Pages validation pending. The e-Justice overlay's exact clause mapping, remaining service/access exceptions, source/version proof and independent review remain open.
+
+
 ## 2 January 2027 — Rule 63 underlying document signature scope
 
 Separated the underlying document's purported signatory from the authenticator's own signature. Added `Rule63SignedDocumentScope`, an integrated ordinary-authentication predicate and a signed-document court/public-office discretion predicate. Four witnesses accept a signed ordinary document, reject an unsigned document, accept discretionary Rule 63(4) treatment for a signed document, and reject it for an unsigned document. This closes the prior model gap in which authentication signature and underlying document signature were not separately represented.
