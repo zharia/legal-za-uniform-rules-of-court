@@ -2573,3 +2573,10 @@ These passing runs close implementation-validation for those increments, not the
 The opening paragraph's applicability conditions now govern appearance, transport and subsistence predicates. Transport is restricted to actually and necessarily taken journeys between court and the intermediary's residence/business; subsistence requires obligatory absence for intermediary service and evidence for claimed travel distance. The model has 28/28 predicate witnesses, 2/2 clock-hour boundary witnesses and 4/4 distance arithmetic witnesses.
 
 Code `531be0f64665d233bc222bf43c9d10ca1c66c6c3` passed Lean #1824. Provenance `41a4aa2b0f17f8c84ca7ff97cf2937d8620a3471` passed Pages #3597, including source consistency and browser acceptance. The live declaration inventory remains 5,016 occurrences / 5,014 unique keys. The remaining primary-source, rate, operational and independent-review gates are unchanged.
+
+
+## 2 January 2027 — GN 7648 seat-boundary and trial-roll transition
+
+Structured Column D summaries for 16/16 main/local seats across all nine Divisions are recorded in `docs/HIGH_COURT_SEAT_BOUNDARIES_2026.md`. The GN 7648 paragraph 2 transition is encoded in Lean and passed the integrated build: [#1825](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53349779124). The 5,019/5,017 declaration provenance inventory and full Pages pipeline passed in [#3607](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53349927606).
+
+Remaining M7 boundary: independent transcription proof and geospatial data, circuit-court Gazette inventory, full directive and subsidiary instrument archive, per-seat applicability, local calendar effects and current operational Court Online channels. M7 is not accepted.
