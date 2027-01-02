@@ -38,11 +38,12 @@ Rule 25(1) carries inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 
 ## Acceptance evidence still required
 
-- [ ] Add separate 15/16-day, 10/11-day and invalid-date witnesses for each Rule 25 trigger.
+- [x] Add separate 15/16-day and 10/11-day boundaries plus invalid-date witnesses for each Rule 25(1), (4) and (5) trigger.
 - [x] Add negative witnesses for missing necessary replication, missing plea to reconvention, failure of Rule 22 compliance, missing customary designation and a bare-joinder case that improperly requires replication.
 - [x] Add positive and negative tests linking Rule 25(2) closure to the supplied Rule 29(b) closure predicate.
 - [x] Add per-allegation joinder-of-issue witnesses for dealt-with and undealt-with material allegations.
-- [ ] Add month-end, cross-year, leap-year and public-holiday fixtures; verify holiday inputs only against source material directly indexed in the repository documentation.
+- [x] Add month-end, cross-year, leap-year and public-holiday boundary fixtures across the 15-day and both 10-day Rule 25 clocks.
+- [ ] Independently verify every shared holiday input against source material directly indexed in the repository's source documentation.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
@@ -59,3 +60,9 @@ Added a reusable replication-sequence fixture and positive/negative witnesses fo
 
 
 **Validation:** the integrated Rule 25 response/closure suite passed the full Lean build and unfinished-proof guard in [run #52959381276](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52959381276) for commit `51614c1e70c7461da04573e87d51071b527f95f9`. The batch includes positive/negative initial-response and further-pleading routes, Rule 22 compliance for a plea to reconvention, bare-joinder/Rule 29(b) closure, and combined per-allegation joinder. The declaration inventory is now 4,110; provenance was regenerated in `015ef6b093c1d0d1b8f5734fb8212024353c4df6`, with fresh Pages validation pending.
+
+
+## Rule 25 clock boundary expansion — 2 January 2027
+
+Added invalid-date regressions for each of Rule 25(1), (4) and (5). Added month-end boundary pairs for all three clocks (28 January to 18/19 February for the 15-day period; 28 January to 11/12 February for each 10-day period). Added leap-day-crossing boundary pairs for all three clocks (28 February 2028 to 20/22 March for the 15-day period; 28 February to 13/14 March for each 10-day period), retaining the 21 March public-holiday exclusion. Existing March 2027 tests cover Human Rights Day, Good Friday and Family Day for both ten-day periods. The 10/11 and 15/16 direct Rule25CourtDaysElapsed pairs remain in place. No external holiday source was added during this batch; the source completeness check remains open.
+
