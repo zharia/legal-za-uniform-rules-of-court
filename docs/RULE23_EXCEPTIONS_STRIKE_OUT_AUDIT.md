@@ -1,6 +1,6 @@
 # Rule 23 — Exceptions and applications to strike out: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — Rule 23(1) and (2) use executable Gregorian court-day calculations; the vague-pleading notice is now a mandatory part of integrated exception compliance, and the Rule 23(2) five-day set-down trigger is derived from the Rule 6(5)(f) affidavit sequence rather than accepted as an arbitrary date. Full source-version and cross-rule verification remains open.  
+**Status:** 4/4 numbered subrules have a model disposition and the enumerated adversarial/calendar test matrix is implemented. Rule 23 remains 0/1 accepted as an M2 Rule pending shared-holiday-source verification, primary Gazette/version proof, final integrated CI and independent review. Rule 23(1)/(2) use executable Gregorian clocks; the vague-pleading notice is mandatory in integrated exception compliance; and the Rule 23(2) five-day set-down trigger derives from the Rule 6(5)(f) affidavit sequence.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 1, lines 310–357, Rule 6(5)(d)–(f), lines 900–930, Rule 23, lines 1868–1910, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in the supplied transcriptions. No other legal authority is admitted.
 
 ## Source boundary
@@ -47,7 +47,7 @@ Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [ ] Complete the latest integrated Lean run for the additional cross-year and alternative-ground witnesses; regenerate exact provenance line references and pass Pages/source-consistency/browser checks for the latest code head.
 
-**Source-proof disposition:** Rule 23 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 23 remains **Partial** pending the listed adversarial, calendar and version-proof work.
+**Source-proof disposition:** Rule 23 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 23 has 4/4 numbered subrules represented and its listed adversarial/calendar implementation work is complete; it remains 0/1 accepted as an M2 Rule pending holiday-source, Gazette/version, integrated CI and independent-review gates.
 
 
 ## Cross-year clock separation — 31 December 2026
