@@ -29588,6 +29588,7 @@ structure Rule68AIntermediaryAllowance where
   appearanceExcusedMinuteOfDay : Nat
   dailyAppearanceFeeCents : Nat
   journeyActuallyAndNecessarilyTaken : Prop
+  journeyBetweenCourtAndResidenceOrBusiness : Prop
   publicTransportUsed : Prop
   leastExpensivePublicFareShortestRoute : Prop
   privateTransportUsed : Prop
@@ -29599,6 +29600,8 @@ structure Rule68AIntermediaryAllowance where
   residenceAndBusinessAtDifferentLocations : Prop
   closerLocationUsedOrCourtDirectedAlternative : Prop
   absentForIntermediaryService : Prop
+  absenceObligedForIntermediaryService : Prop
+  travelDistanceActuallyTravelled : Prop
   actualResidenceAbsenceHours : Nat
   absenceHours : Nat
   publicServiceSubsistenceRateApplied : Prop
@@ -29630,8 +29633,12 @@ def Rule68AAppearanceFeeCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
         a.appearanceExcusedMinuteOfDay).getD 0 * 21000) 168000
 
 def Rule68ATransportAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
+  a.proceedingsAreNonCriminal ∧
+  a.intermediaryNotFullTimeStateEmployee ∧
+  a.intermediaryAppointedUnderSection37A1 ∧
   (a.publicTransportUsed ∨ a.privateTransportUsed →
     (a.journeyActuallyAndNecessarilyTaken ∧
+      a.journeyBetweenCourtAndResidenceOrBusiness ∧
       ¬ (a.publicTransportUsed ∧ a.privateTransportUsed))) ∧
   (a.publicTransportUsed → a.leastExpensivePublicFareShortestRoute) ∧
   (a.privateTransportUsed →
@@ -29639,6 +29646,7 @@ def Rule68ATransportAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop
       a.engineCapacityWithin1551To1750Maximum)) ∧
   (a.parkingOrTollClaimed →
     (a.journeyActuallyAndNecessarilyTaken ∧
+      a.journeyBetweenCourtAndResidenceOrBusiness ∧
       a.satisfactoryProofOfParkingOrToll ∧
       a.reasonableActualParkingOrTollExpense)) ∧
   (a.residenceAndBusinessAtDifferentLocations ∧
@@ -29654,7 +29662,12 @@ def Rule68ATravelAbsenceAllowanceHours
 
 def Rule68ASubsistenceAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
   a.subsistenceAllowanceClaimed →
-    (a.absentForIntermediaryService ∧
+    (a.proceedingsAreNonCriminal ∧
+      a.intermediaryNotFullTimeStateEmployee ∧
+      a.intermediaryAppointedUnderSection37A1 ∧
+      a.absentForIntermediaryService ∧
+      a.absenceObligedForIntermediaryService ∧
+      (a.travelDistanceKilometres > 0 → a.travelDistanceActuallyTravelled) ∧
       a.fullAbsencePeriodClaimed ∧
       a.absenceHours =
         a.actualResidenceAbsenceHours + Rule68ATravelAbsenceAllowanceHours a ∧
@@ -30564,6 +30577,73 @@ example : ¬ Rule70TaxationNoticeProcedureCompliant
       taxingMasterProceedsInAbsence := True
       oppositionNoticeDelivered := False } := by
   simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
+/-- The opening limitation in the Rule 68A tariff governs transport as
+    well as the appearance fee: a criminal proceeding is outside this tariff. -/
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      proceedingsAreNonCriminal := False
+      publicTransportUsed := True
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
+      leastExpensivePublicFareShortestRoute := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      intermediaryAppointedUnderSection37A1 := False
+      publicTransportUsed := True
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
+      leastExpensivePublicFareShortestRoute := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : ¬ Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      proceedingsAreNonCriminal := False
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
+      actualResidenceAbsenceHours := 24
+      absenceHours := 24
+      publicServiceSubsistenceRateApplied := True
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : ¬ Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := False
+      actualResidenceAbsenceHours := 24
+      absenceHours := 24
+      publicServiceSubsistenceRateApplied := True
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : ¬ Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
+      travelDistanceKilometres := 601
+      travelDistanceActuallyTravelled := False
+      actualResidenceAbsenceHours := 0
+      absenceHours := 48
+      publicServiceSubsistenceRateApplied := True
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      publicTransportUsed := True
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := False
+      leastExpensivePublicFareShortestRoute := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
 
 example : Rule70TaxationNoticeProcedureCompliant rule70TaxationNoticeFixture := by
   simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
@@ -44078,6 +44158,7 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
     appearanceExcusedMinuteOfDay := 540
     dailyAppearanceFeeCents := 21000
     journeyActuallyAndNecessarilyTaken := False
+    journeyBetweenCourtAndResidenceOrBusiness := False
     publicTransportUsed := False
     leastExpensivePublicFareShortestRoute := False
     privateTransportUsed := False
@@ -44089,6 +44170,8 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
     residenceAndBusinessAtDifferentLocations := False
     closerLocationUsedOrCourtDirectedAlternative := False
     absentForIntermediaryService := False
+    absenceObligedForIntermediaryService := False
+    travelDistanceActuallyTravelled := False
     actualResidenceAbsenceHours := 0
     absenceHours := 0
     publicServiceSubsistenceRateApplied := False
@@ -44102,6 +44185,7 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
 example : Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
       absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
       actualResidenceAbsenceHours := 23
       absenceHours := 23
       reasonableActualSubsistenceExpenses := True
@@ -44114,6 +44198,7 @@ example : Rule68ASubsistenceAllowanceCompliant
 example : ¬ Rule68ATransportAllowanceCompliant
     { rule68ARegressionFixture with
       journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
       publicTransportUsed := True
       privateTransportUsed := True
       leastExpensivePublicFareShortestRoute := True
@@ -44194,6 +44279,7 @@ example : Rule68ATransportAllowanceCompliant
 example : Rule68ATransportAllowanceCompliant
     { rule68ARegressionFixture with
       journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
       publicTransportUsed := True
       leastExpensivePublicFareShortestRoute := True } := by
   simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
@@ -44201,6 +44287,7 @@ example : Rule68ATransportAllowanceCompliant
 example : ¬ Rule68ATransportAllowanceCompliant
     { rule68ARegressionFixture with
       journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
       privateTransportUsed := True
       engineCapacityWithin1551To1750Maximum := True
       publicServiceMileageAllowanceApplied := False } := by
@@ -44218,8 +44305,10 @@ example : Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
       subsistenceAllowanceClaimed := True
       absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
       actualResidenceAbsenceHours := 0
       travelDistanceKilometres := 601
+      travelDistanceActuallyTravelled := True
       absenceHours := 48
       publicServiceSubsistenceRateApplied := True
       fullAbsencePeriodClaimed := True } := by
@@ -44230,8 +44319,10 @@ example : ¬ Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
       subsistenceAllowanceClaimed := True
       absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
       actualResidenceAbsenceHours := 0
       travelDistanceKilometres := 601
+      travelDistanceActuallyTravelled := True
       absenceHours := 24
       publicServiceSubsistenceRateApplied := True
       fullAbsencePeriodClaimed := True } := by
@@ -44268,6 +44359,7 @@ example : Rule68ATravelAbsenceAllowanceHours
 example : Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
       absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
       actualResidenceAbsenceHours := 24
       absenceHours := 24
       publicServiceSubsistenceRateApplied := True
@@ -44280,6 +44372,7 @@ example : Rule68ASubsistenceAllowanceCompliant
 example : ¬ Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
       absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
       subsistenceAllowanceClaimed := True
       actualResidenceAbsenceHours := 23
       absenceHours := 23
