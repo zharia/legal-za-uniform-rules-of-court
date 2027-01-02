@@ -14,7 +14,7 @@ The former summons predicate used the Attorney-General/deputy witness exception 
 
 A positive witness exercises the AG/deputy witness route while retaining general endorsement. A negative witness rejects AG/deputy witness process when that general endorsement is absent. The shared predicate also continues to require date, signature and direction to the sheriff. The new issuer matrix accepts all four authorised issuer branches (Provincial registrar, Circuit Court registrar, magistrates' court clerk where no Circuit Court registrar is present, and clerk to a judge where no Circuit Court registrar is present) and rejects both fallback clerks when a Circuit Court registrar is present. Four separate negative witnesses reject missing date, issuing-officer signature, general endorsement or sheriff direction. Arrest-and-bail process accepts magistrate/judge issue and rejects an unqualified issuer.
 
-**Remaining Rule55 work:** full source/version/Gazette audit; partial/complete circuit-town fines return conditions; execution process after record deposit; and independent practitioner review. The four issuer routes, both fallback exclusions, four common process-formality negatives, AG witness/general-endorsement interaction and arrest/bail issuer condition now have direct witnesses.
+All eight Rule 55 subrules now have positive/negative operational witnesses. Rules 55(4)–(8) specifically test warrant-list transmission on court closure; execution-process permission only after record deposit; unpaid-fine particulars and warrant delivery; the immediate circuit-town return and its required fields (including the conditional warrant-delivery date); and the multi-magisterial-district clerk duty. Missing party names and missing warrant-delivery date when a warrant was delivered are rejected. **Remaining Rule55 work:** exact source/version/Gazette proof and independent practitioner review.
 
 ## Rule 56 — general criminal proceedings
 
@@ -34,3 +34,10 @@ The endorsement correction is in code head 120cf21ffbefa31bd66e8174f5d3f71e163cf
 Added a reusable process fixture and 14 direct Lean examples: all four permitted issuer routes; both negative fallback cases where a Circuit Court registrar is present; the AG/deputy witness exception with and without Rule 55(3) general endorsement; separate rejection of missing issue-date, issuer signature, general endorsement and sheriff direction; and positive/negative magistrate-or-judge arrest-and-bail issue. The model's issuer fallback is now tested against the exact place-of-sitting condition in Rule 55(1). The remaining Rule 55 open work is narrowed to execution/fine-return field completeness, source/version and independent review.
 
 Code commit `1efb825a23c087864a1c2cdd342c423e9ae6cb94`; provenance refresh `01fff5fff2a224b9e81a198bc7f1f4015ac62556`. Lean and Pages validation pending.
+
+
+## Rule 55(4)–(8) execution and return matrix — 2 January 2027
+
+Added 11 positive/negative witnesses for the remaining operational clauses: close-of-court warrant-list transmission; Provincial Division execution-process permission after record deposit; sheriff delivery of unpaid-fine particulars/warrant; complete immediate circuit-town fine return; conditional inclusion of warrant-delivery date where a warrant was delivered; and clerk duties within each magisterial district of a multi-district circuit. Together with the prior 14 issuer/formality/arrest tests, all eight Rule 55 subrules now have direct operational witness coverage. This does not establish the accuracy of the underlying source/version interpretation or Gazette history.
+
+Code commit `47a8a2acb81debb1a8192d3a07c6f386b496ebc7`; provenance refresh `b63dcca83e8300ed1ef5aca6f0d90e0c2bcf9987`. Lean and Pages validation pending.
