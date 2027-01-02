@@ -29536,13 +29536,20 @@ def Rule19StateNoticePeriodElapsedWithMediation
   countRule19NoticeDaysWithMediation
     n.noticeMediatedCalendarDays n.mediationSuspension
 
+def Rule19StateDefaultJudgmentTimingCompliantBool
+    (n : Rule19NoticeToDefend) : Bool :=
+  if decide (n.summonsServed ∧
+      n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState) then
+    (decide (20 ≤ n.stateNoticePeriodCourtDays) ||
+      decide n.courtAuthorisesShorterStatePeriod) &&
+      match Rule19StateNoticePeriodElapsedWithMediation n with
+      | some elapsed => decide (n.stateNoticePeriodCourtDays ≤ elapsed)
+      | none => false
+  else true
+
 def Rule19StateDefaultJudgmentTimingCompliant
     (n : Rule19NoticeToDefend) : Prop :=
-  (n.summonsServed ∧ n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState) →
-    ((20 ≤ n.stateNoticePeriodCourtDays ∨ n.courtAuthorisesShorterStatePeriod) ∧
-      match Rule19StateNoticePeriodElapsedWithMediation n with
-      | some elapsed => n.stateNoticePeriodCourtDays ≤ elapsed
-      | none => False)
+  Rule19StateDefaultJudgmentTimingCompliantBool n = true
 
 def rule19MediatedNoticeFixture : Rule19NoticeToDefend where
   summonsServed := True
