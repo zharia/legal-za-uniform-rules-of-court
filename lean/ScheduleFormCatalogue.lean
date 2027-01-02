@@ -5147,13 +5147,16 @@ condonation order supported by good cause.
 
 def rule27FormDeadlineCondonationGrantedFixture : Rule27ExtensionApplication :=
   { partiesAgreeToTimeRelief := False
-    timeLimitWithinRuleOrCourtOrderScope := True
+    timeLimitSource := .prescribedByTheseRules
     noticeOfApplication := False
     goodCauseShown := True
     applicationAfterOriginalExpiry := True
     courtGrantsExtensionOrAbridgement := False
     courtRecallsExpiryConsequences := False
-    courtVariesOrCancelsExpiryConsequences := False
+    courtVariesExpiryConsequences := False
+    courtCancelsExpiryConsequences := False
+    courtImposesTerms := False
+    courtTermsComplied := False
     nonComplianceToBeCondoned := True
     courtCondonesNonCompliance := True
     ruleNisiDischargedByApplicantDefault := False
@@ -5244,13 +5247,16 @@ def rule26BarRule27LateExtensionFixture : Rule27ExtensionApplication :=
 
 def rule26BarRule27ApplicationOnlyFixture : Rule27ExtensionApplication :=
   { partiesAgreeToTimeRelief := False
-    timeLimitWithinRuleOrCourtOrderScope := True
+    timeLimitSource := .prescribedByTheseRules
     noticeOfApplication := True
     goodCauseShown := True
     applicationAfterOriginalExpiry := True
     courtGrantsExtensionOrAbridgement := False
     courtRecallsExpiryConsequences := False
-    courtVariesOrCancelsExpiryConsequences := False
+    courtVariesExpiryConsequences := False
+    courtCancelsExpiryConsequences := False
+    courtImposesTerms := False
+    courtTermsComplied := False
     nonComplianceToBeCondoned := True
     courtCondonesNonCompliance := False
     ruleNisiDischargedByApplicantDefault := False
@@ -5264,7 +5270,7 @@ def Rule26BarRule27ReliefCompliant
   (relief.courtGrantsExtensionOrAbridgement →
     Rule27TimeReliefOrderCompliant relief) ∧
   ((relief.courtRecallsExpiryConsequences ∨
-      relief.courtVariesOrCancelsExpiryConsequences) →
+      relief.courtVariesExpiryConsequences ∨ relief.courtCancelsExpiryConsequences) →
     Rule27ExpiryConsequencesAdjustmentCompliant relief) ∧
   (relief.courtCondonesNonCompliance →
     Rule27CondonationOrderCompliant relief)
@@ -5274,7 +5280,7 @@ def Rule26BarLiftedByRule27Relief
     (relief : Rule27ExtensionApplication) : Prop :=
   Rule26BarRule27ReliefCompliant barFacts relief ∧
   (relief.courtRecallsExpiryConsequences ∨
-    relief.courtVariesOrCancelsExpiryConsequences ∨
+    relief.courtVariesExpiryConsequences ∨ relief.courtCancelsExpiryConsequences ∨
     relief.courtCondonesNonCompliance)
 
 theorem rule26_bar_rule27_late_extension_and_expiry_order_lift_bar :
@@ -5314,7 +5320,8 @@ theorem rule26_bar_rule27_application_alone_does_not_lift_bar :
       rule26BarFactsFromRule25Fixture
       rule26BarRule27ApplicationOnlyFixture ∧
     (rule26BarRule27ApplicationOnlyFixture.courtRecallsExpiryConsequences ∨
-      rule26BarRule27ApplicationOnlyFixture.courtVariesOrCancelsExpiryConsequences ∨
+      rule26BarRule27ApplicationOnlyFixture.courtVariesExpiryConsequences ∨
+      rule26BarRule27ApplicationOnlyFixture.courtCancelsExpiryConsequences ∨
       rule26BarRule27ApplicationOnlyFixture.courtCondonesNonCompliance) at h
   rcases h with ⟨_, hrelief⟩
   simp [rule26BarRule27ApplicationOnlyFixture] at hrelief
