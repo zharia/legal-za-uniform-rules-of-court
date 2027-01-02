@@ -27,7 +27,7 @@ The new Rule 36 witnesses exercise copy-on-request, ability-conditioned medical 
 
 The Rule 35–36 batch is committed in lean/RuleSpecificModels.lean and is awaiting integrated Lean build. The Rule 36 semantic corrections are in the same batch. Rules 35–36 remain Partial.
 
-Remaining work includes exhaustive clause-by-clause negative witnesses for every Rule 35/36 route, complete Rule 35(5) RAF/cessionary route coverage, Rule 36 expense/treatment and single-joint-expert exceptions, all calendar boundary and invalid-date cases, source/version proof and independent review. No Rule is promoted to Complete.
+Remaining work includes exhaustive clause-by-clause negative witnesses for every Rule 35/36 route, complete Rule 35(5) RAF/cessionary route coverage, Rule 36 expense/treatment and single-joint-expert exceptions, month-end, cross-year and leap-day calendar cases for every Rule 35/36 clock; source/version proof and independent review. Invalid trigger-date rejection is now tested for all 16 computed Rule 35/36 expiry and backward-cutoff functions. No Rule is promoted to Complete.
 
 ## 31 December 2026 — Rule 35/36 semantic refinement batch
 
@@ -40,3 +40,8 @@ The Rule 35(3) and 35(5) extension is in `fb8d0093d3ceb3f140940c1f0cf1644438c32b
 ## 1 January 2027 — Rule 35(7) / Rule 36(2)(c) validation
 
 The Rule 35 application gateway and Rule 36 conditional expense/cap/costs model passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101) for `289c2a70c31789c34b823836506b1056ba483285`. The all-module provenance inventory has been reconciled to 4,722 declarations across eight modules, 412 section groups and 411 source-linked groups. The Pages/provenance/legal-source/browser pipeline is pending on the new documentation head. Rules 35–36 remain **Partial**.
+
+
+## 2 January 2027 — Rule 35/36 invalid-date acceptance batch
+
+Added invalid Gregorian trigger-date rejection witnesses for all 16 computed Rule 35/36 date functions: the four Rule 35 discovery/trial-document/original-production resolvers and all twelve Rule 36 examination, objection, records, report, expert, joint-minute, plan and admission resolvers. Every function returns `none` for 30 February 2027. The existing 2026 Easter/holiday-crossing fixtures remain in place. Month-end, cross-year and leap-day positive boundaries for every clock, complete clause negatives, source/version proof and independent review remain open. Code commit: `8260556bc5ef363174fe8e27e30c489720e233d0`; integrated Lean acceptance pending.
