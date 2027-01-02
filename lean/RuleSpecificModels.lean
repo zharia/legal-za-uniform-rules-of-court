@@ -13434,7 +13434,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
       courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
   simp [Rule27ExpiryConsequencesAdjustmentCompliant,
     Rule27ExpiryConsequencesAdjustmentAvailable,
-    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example : Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
@@ -13455,7 +13455,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
       courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
   simp [Rule27ExpiryConsequencesAdjustmentCompliant,
     Rule27ExpiryConsequencesAdjustmentAvailable,
-    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example : Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
@@ -13476,7 +13476,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
       courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
   simp [Rule27ExpiryConsequencesAdjustmentCompliant,
     Rule27ExpiryConsequencesAdjustmentAvailable,
-    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example : ¬ Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
@@ -13497,7 +13497,7 @@ example : ¬ Rule27ExpiryConsequencesAdjustmentCompliant
       courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
   simp [Rule27ExpiryConsequencesAdjustmentCompliant,
     Rule27ExpiryConsequencesAdjustmentAvailable,
-    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example : Rule27TimeReliefPermitted
     { partiesAgreeToTimeRelief := False
@@ -13558,7 +13558,7 @@ example :
         ruleNisiDischargedByApplicantDefault := False
         courtOrJudgeRevivesRuleNisi := False
         courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
-  simp [Rule27TimeReliefPermitted]
+  simp [Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example :
     ¬ Rule27TimeReliefPermitted
@@ -13578,7 +13578,7 @@ example :
         ruleNisiDischargedByApplicantDefault := False
         courtOrJudgeRevivesRuleNisi := False
         courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
-  simp [Rule27TimeReliefPermitted]
+  simp [Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example :
     ¬ Rule27TimeReliefPermitted
@@ -13598,7 +13598,7 @@ example :
         ruleNisiDischargedByApplicantDefault := False
         courtOrJudgeRevivesRuleNisi := False
         courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
-  simp [Rule27TimeReliefPermitted]
+  simp [Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example :
     ¬ Rule27TimeReliefPermitted
@@ -13618,7 +13618,7 @@ example :
         ruleNisiDischargedByApplicantDefault := False
         courtOrJudgeRevivesRuleNisi := False
         courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
-  simp [Rule27TimeReliefPermitted]
+  simp [Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example :
     ¬ Rule27CondonationPermitted
@@ -13660,7 +13660,7 @@ example : Rule27TimeReliefPermitted
       ruleNisiDischargedByApplicantDefault := False
       courtOrJudgeRevivesRuleNisi := False
       courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
-  simp [Rule27TimeReliefPermitted]
+  simp [Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example : Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
@@ -13681,7 +13681,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
       courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
   simp [Rule27ExpiryConsequencesAdjustmentCompliant,
     Rule27ExpiryConsequencesAdjustmentAvailable,
-    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
 
 example : Rule27CondonationOrderCompliant
     { partiesAgreeToTimeRelief := False
