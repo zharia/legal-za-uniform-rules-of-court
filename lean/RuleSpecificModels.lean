@@ -23884,14 +23884,16 @@ def Rule63SignedDocumentCourtAcceptancePower
     Rule63CourtOrPublicOfficeAcceptancePower s.authentication
 
 example : Rule63SignedDocumentAuthenticationSufficient
-    { authentication := rule63OrdinaryAuthenticationFixture
+    { authentication := { rule63OrdinaryAuthenticationFixture with
+        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True }
       underlyingDocumentSignedByPurportedSignatory := True } := by
   simp [Rule63SignedDocumentAuthenticationSufficient,
     Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
     rule63OrdinaryAuthenticationFixture]
 
 example : ¬ Rule63SignedDocumentAuthenticationSufficient
-    { authentication := rule63OrdinaryAuthenticationFixture
+    { authentication := { rule63OrdinaryAuthenticationFixture with
+        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True }
       underlyingDocumentSignedByPurportedSignatory := False } := by
   simp [Rule63SignedDocumentAuthenticationSufficient,
     Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
