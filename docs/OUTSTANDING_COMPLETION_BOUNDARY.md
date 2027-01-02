@@ -1,5 +1,10 @@
 # Current execution checkpoint and binding instructions — 2 January 2027
 
+## 2 January 2027 — Rule 68A evidence-recipient refinement
+
+The Rule 68A audit now separates the two evidence routes stated in the text: parking/toll proof must be produced to the Registrar or Taxing Master; short-absence subsistence documents must follow the Public Service prescribed route or satisfy the Registrar/Taxing Master. The current executable tranche covers **34/34 predicate witnesses** (6 appearance, 14 transport, 14 subsistence), plus **2/2 clock-hour** and **4/4 travel-distance arithmetic** cases. Added code commits `2f62f11afa4d7961a46c1e4303d7c7ea327a0b72`, `a89c8a0a148dc4c12d3670e80bc9f34d5eedc976`; provenance `aa4e71029b1e0e073c859ac5ceb215a373d6d871`. Lean/Pages validation for this refinement is pending.
+
+
 ## Latest validated integrated state — 2 January 2027
 
 - **Current code head:** `76e453779f8cf4b00c5ead6b71b710a49c573bdd`. [Lean #1827](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53352409846) passed the full eight-module build and unfinished-proof/axiom guard, including the explicit Rule 67(b) status declaration.
