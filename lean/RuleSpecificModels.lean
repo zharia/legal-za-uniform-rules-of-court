@@ -30078,6 +30078,70 @@ def Rule69QuarterHourChargeCompliant (c : Rule69QuarterHourCharge) : Prop :=
       max (rule69QuarterHourUnitsForMinutes c.minutesWorked)
         (if c.workKind = .unopposedApplication then 4 else 0)
 
+/-- Rule 69(7) states the maximum amount allowed per quarter-hour or part
+    thereof. All arithmetic is in integer cents. -/
+def rule69ScaleQuarterHourMaximumCents : Rule67AScale → Nat
+  | .A => 37500
+  | .B => 75000
+  | .C => 112500
+
+structure Rule69PricedQuarterHourCharge where
+  charge : Rule69QuarterHourCharge
+  scale : Rule67AScale
+  feeAmountCents : Nat
+
+/-- A priced Rule 69 item must first satisfy the time-unit/minimum rule and
+    then remain within the selected scale's maximum for those units. -/
+def Rule69PricedQuarterHourChargeCompliant
+    (p : Rule69PricedQuarterHourCharge) : Prop :=
+  Rule69QuarterHourChargeCompliant p.charge ∧
+    0 < p.feeAmountCents ∧
+    p.feeAmountCents ≤
+      p.charge.quarterHourUnitsClaimed *
+        rule69ScaleQuarterHourMaximumCents p.scale
+
+theorem rule69_priced_quarter_hour_fee_respects_scale_maximum
+    (p : Rule69PricedQuarterHourCharge)
+    (h : Rule69PricedQuarterHourChargeCompliant p) :
+    p.feeAmountCents ≤
+      p.charge.quarterHourUnitsClaimed *
+        rule69ScaleQuarterHourMaximumCents p.scale :=
+  h.2.2
+
+/-- The item-level fee scale must be the scale selected under Rule 69's
+    application, and the amount cannot exceed the corresponding tariff cap. -/
+def Rule69QuarterHourChargeUnderApplicationCompliant
+    (a : Rule69AdvocateTariffApplication)
+    (p : Rule69PricedQuarterHourCharge) : Prop :=
+  Rule69ScaleFeeCompliant a ∧
+    a.scaleFeeClaimed ∧
+    ((a.scaleASelected ∧ p.scale = .A) ∨
+      (a.scaleBSelected ∧ p.scale = .B) ∨
+      (a.scaleCSelected ∧ p.scale = .C)) ∧
+    a.scaleQuarterHourFeeCents =
+      rule69ScaleQuarterHourMaximumCents p.scale ∧
+    Rule69PricedQuarterHourChargeCompliant p
+
+/-- Rule 67A's costs order selects the rate used by the Rule 69(7) cap.
+    An omitted scale defaults to A; an express scale must be used. -/
+def Rule67A69QuarterHourPricingCompliant
+    (costs : Rule67ACostsAwardAndTaxation)
+    (a : Rule69AdvocateTariffApplication)
+    (p : Rule69PricedQuarterHourCharge) : Prop :=
+  costs.courtHasAwardedCosts ∧
+    costs.partyPartyFeesOrDisbursementsIncludedInBill ∧
+    Rule67A69SelectedScaleCompliant costs a ∧
+    Rule69QuarterHourChargeUnderApplicationCompliant a p ∧
+    p.scale = costs.scaleApplied
+
+theorem rule67a69_quarter_hour_price_uses_cost_order_scale
+    (costs : Rule67ACostsAwardAndTaxation)
+    (a : Rule69AdvocateTariffApplication)
+    (p : Rule69PricedQuarterHourCharge)
+    (h : Rule67A69QuarterHourPricingCompliant costs a p) :
+    p.scale = costs.scaleApplied :=
+  h.2.2.2.2.2
+
 theorem rule69_unopposed_application_charge_has_one_hour_minimum
     (c : Rule69QuarterHourCharge)
     (h : Rule69QuarterHourChargeCompliant c)
@@ -30100,6 +30164,159 @@ example : Rule69QuarterHourChargeCompliant
       minutesWorked := 16
       quarterHourUnitsClaimed := 2 } := by
   simp [Rule69QuarterHourChargeCompliant, rule69QuarterHourUnitsForMinutes]
+
+example : rule69ScaleQuarterHourMaximumCents .A = 37500 := by decide
+example : rule69ScaleQuarterHourMaximumCents .B = 75000 := by decide
+example : rule69ScaleQuarterHourMaximumCents .C = 112500 := by decide
+
+example : Rule69PricedQuarterHourChargeCompliant
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .A
+      feeAmountCents := 75000 } := by
+  decide
+
+example : Rule69PricedQuarterHourChargeCompliant
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 150000 } := by
+  decide
+
+example : Rule69PricedQuarterHourChargeCompliant
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .C
+      feeAmountCents := 225000 } := by
+  decide
+
+example : ¬ Rule69PricedQuarterHourChargeCompliant
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .A
+      feeAmountCents := 75001 } := by
+  decide
+
+example : ¬ Rule69PricedQuarterHourChargeCompliant
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 150001 } := by
+  decide
+
+example : ¬ Rule69PricedQuarterHourChargeCompliant
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .C
+      feeAmountCents := 225001 } := by
+  decide
+
+example : Rule69QuarterHourChargeUnderApplicationCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleASelected := True
+      scaleQuarterHourFeeCents := 37500 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .A
+      feeAmountCents := 70000 } := by
+  decide
+
+example : ¬ Rule69QuarterHourChargeUnderApplicationCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleASelected := True
+      scaleQuarterHourFeeCents := 37500 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 70000 } := by
+  decide
+
+example : ¬ Rule69QuarterHourChargeUnderApplicationCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleASelected := True
+      scaleQuarterHourFeeCents := 37500
+      scaleBSelected := True }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .A
+      feeAmountCents := 70000 } := by
+  decide
+
+example : Rule67A69QuarterHourPricingCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      costsOrderScaleSpecified := some .C
+      scaleApplied := .C }
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleCSelected := True
+      scaleQuarterHourFeeCents := 112500 }
+    { charge :=
+        { workKind := .unopposedApplication
+          minutesWorked := 15
+          quarterHourUnitsClaimed := 4 }
+      scale := .C
+      feeAmountCents := 450000 } := by
+  decide
+
+example : Rule67A69QuarterHourPricingCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      costsOrderScaleSpecified := none
+      scaleApplied := .A }
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleASelected := True
+      scaleQuarterHourFeeCents := 37500 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .A
+      feeAmountCents := 75000 } := by
+  decide
+
+example : ¬ Rule67A69QuarterHourPricingCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      costsOrderScaleSpecified := none
+      scaleApplied := .A }
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 75000 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 150000 } := by
+  decide
+
 
 example : ¬ Rule69QuarterHourChargeCompliant
     { workKind := .necessaryPerusal
