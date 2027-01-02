@@ -1,5 +1,15 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 61 actor-specific interpreter and pre-employment inquiry model
+
+Rule 61(1) now has a separate actor model for the court, a party and that party's representative. Each actor independently triggers interpretation when not sufficiently conversant; each has a positive and negative witness, plus a no-trigger control. Rule 61(2) now has an explicit pre-employment inquiry model: if the court conducts the inquiry, it must occur before employment and be grounded in judicial expediency or a party's reasonable request. Both lawful triggers and both invalid cases are tested. Rule 61(3) adds explicit costs-in-the-cause default, missing-default rejection and court-ordered alternative treatment tests alongside the official-language/requesting-party expense branch.
+
+- Code commits: `a482ee1beda3fa68544cc8c1c9215bedb99e8981`, `31ed85c2c3cc7482201bad7158124ffa0cf3dc8e`.
+- Provenance: `6f26967e995fed97b551a82d6086a3aed057f18c`, `a29728748cafee26366d5291292f3023d1bb90d5`; inventory **4,984 declaration occurrences across eight modules**.
+- Rule58–61 audit: `c74f1c30bc1f8c5c4844269b3cd276716d9edec6`; semantic register: `fcbe9740c16145f35635ee83cb99397fe92cb4df`; matrix: `7984e60be97eaf7295a38603bef88f9c3394a6b2`.
+- Lean/Pages validation pending. Rule61 remains unaccepted pending source/version proof, inquiry evidence-record details and independent review.
+
+
 ## 2 January 2027 — Rule 57 hearing and release workflow tests
 
 Added 13 positive/negative Rule 57 witnesses across subrules (4), (8)–(11) and (14)–(15): cause/reason for dispensation; Master-report and curator-notice preconditions for set-down; conditional patient notification; court-required attendance; consideration of adduced evidence; costs-from-assets discretion; independent compliance for separate person/property curators; and service on both curator and Master with the 15-day minimum and prompt report/comment. Negative witnesses cover missing cause, report, attendance, evidence consideration, fit-cost determination, incomplete second curator and 14-day notice.
