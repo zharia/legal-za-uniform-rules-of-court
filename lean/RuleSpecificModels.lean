@@ -24594,6 +24594,14 @@ example : Rule65AppointmentCompliant
 
 example : ¬ Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
+      commissionerResidesWithinRepublic := True
+      appointmentDate := { year := 2020, month := 12, day := 2 } } := by
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+
+example : ¬ Rule65AppointmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2027, month := 2, day := 30 } } := by
   simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
