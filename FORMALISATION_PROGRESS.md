@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 29 test placement correction
+
+Lean #1759 rejected the new Rule 29 timeliness examples because they were placed before the Rule29TrialNoticeDateTimely definition. The expiry-function boundary tests were valid; the two direct timeliness witnesses have now been moved to immediately after their predicate definition. No semantic change and no declaration-count change. Code commit 4317c545416938da15fd2992c39ebd4ab651bfd7; provenance line refresh 4f3144cdde9e921d0078e15abfab9eff9e7a18ba. Lean #1760 is the current full-build gate.
+
+
 ## 2 January 2027 — Rule 29/30 expanded sequence and calendar suite
 
 The Rule 29 and Rule 30 date suite now includes exact last-day/next-day trial-notice witnesses, a Rule 30 cure-expiry same-day rejection and next-day acceptance, and acceptance on the exact fifteenth application day. All three Rule 30 sequential periods and the Rule 29 trial-notice deadline have month-end, cross-year, leap-day, public-holiday and invalid-date fixtures. Three named Rule 30 timeline theorems were added; provenance is now 4,968 declarations across eight modules. M3's Rule 29/30 row, semantic register, audit and source coverage have been updated. The Rule 29 closure-route and Rule 30 actor/remedy/source-version gaps remain open.
