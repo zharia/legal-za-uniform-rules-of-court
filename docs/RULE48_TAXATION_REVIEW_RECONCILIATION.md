@@ -56,3 +56,8 @@ The Rule 48 date model is now joined into a single executable timeline. It uses 
 ## 1 January 2027 — actual-date timeline validation boundary
 
 The Rule48 timeline is included in the full eight-module code head 24df0e5465f58f1ff648b7d2feb5c02373339d6f, passed in run #1667. It binds the 15/20/15/20/10 court-day stages and optional further-information response to actual trigger dates. Rule48 remains **Partial** pending all optional/report receipt permutations, year-end/public-holiday boundaries, historic Gazette page proof, Rule70 scope and independent review.
+
+
+## Rule 48 calendar boundary matrix — 2 January 2027
+
+The five Rule 48 time functions now have month-end, year-rollover, leap-day and Easter/public-holiday boundary pairs: 15 days for the review notice, 20 days for the stated case, 15 days for party submissions, 20 days for the taxing-master report and 10 days for further submissions. Each rejects an invalid 30 February 2027 trigger. These tests exercise the court-day calendar only; conditional optional submissions, report delivery, judicial discretion, amendment/version proof and independent review remain separate closure gates. Code commit: `f4a6226ae09506d3898ffe1709a099c52137fc3d`; integrated Lean validation pending.
