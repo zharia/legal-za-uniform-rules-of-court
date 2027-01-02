@@ -42229,7 +42229,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       noSecurityBondTaken := True
       attachedMovablePropertyRemainsUnderSheriffSupervision := True
       item5eIVDays := 4
-      item5eIVFeeCents := 3400 } := by
+      item5eIVFeeCents := 3600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42240,7 +42240,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       noSecurityBondTaken := False
       attachedMovablePropertyRemainsUnderSheriffSupervision := True
       item5eIVDays := 4
-      item5eIVFeeCents := 3400 } := by
+      item5eIVFeeCents := 3600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
