@@ -45301,6 +45301,49 @@ example : rule45MovableSaleEarliestDate { year := 2027, month := 2, day := 30 } 
 example : rule45SheriffSaleNoticeLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule45SheriffSecondSaleNoticeLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rule 38, 41A and 45 positive calendar matrix: month-end, year rollover,
+    leap-day and Easter/public-holiday crossings for all ten date functions. -/
+example : rule38WitnessDocumentLodgementExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule38NoticeOfDocumentAvailabilityExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 4 } := by native_decide
+example : rule38ThingLocationResponseExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule38ThingInspectionNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 4 } := by native_decide
+example : rule41AMediationCompletionExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 3, day := 11 } := by native_decide
+example : rule41AMediationJointMinuteExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 4 } := by native_decide
+example : rule41AExtensionNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 4 } := by native_decide
+example : rule45MovableSaleEarliestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule45SheriffSaleNoticeLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 1, day := 7 } := by native_decide
+example : rule45SheriffSecondSaleNoticeLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 1, day := 14 } := by native_decide
+example : rule38WitnessDocumentLodgementExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule38NoticeOfDocumentAvailabilityExpiry { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 24 } := by native_decide
+example : rule38ThingLocationResponseExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule38ThingInspectionNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 24 } := by native_decide
+example : rule41AMediationCompletionExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 2, day := 1 } := by native_decide
+example : rule41AMediationJointMinuteExpiry { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 24 } := by native_decide
+example : rule41AExtensionNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 24 } := by native_decide
+example : rule45MovableSaleEarliestDate { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule45SheriffSaleNoticeLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 11, day := 25 } := by native_decide
+example : rule45SheriffSecondSaleNoticeLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 2 } := by native_decide
+example : rule38WitnessDocumentLodgementExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule38NoticeOfDocumentAvailabilityExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 6 } := by native_decide
+example : rule38ThingLocationResponseExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule38ThingInspectionNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 6 } := by native_decide
+example : rule41AMediationCompletionExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 4, day := 11 } := by native_decide
+example : rule41AMediationJointMinuteExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 6 } := by native_decide
+example : rule41AExtensionNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 6 } := by native_decide
+example : rule45MovableSaleEarliestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule45SheriffSaleNoticeLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 2, day := 7 } := by native_decide
+example : rule45SheriffSecondSaleNoticeLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 2, day := 14 } := by native_decide
+example : rule38WitnessDocumentLodgementExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule38NoticeOfDocumentAvailabilityExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 25 } := by native_decide
+example : rule38ThingLocationResponseExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule38ThingInspectionNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 25 } := by native_decide
+example : rule41AMediationCompletionExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 5, day := 4 } := by native_decide
+example : rule41AMediationJointMinuteExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 25 } := by native_decide
+example : rule41AExtensionNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 25 } := by native_decide
+example : rule45MovableSaleEarliestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule45SheriffSaleNoticeLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 2, day := 24 } := by native_decide
+example : rule45SheriffSecondSaleNoticeLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 3 } := by native_decide
+
 /-! Rule 46 and Rule 46A invalid trigger-date rejection across every Gregorian resolver. -/
 example : rule46ReservePriceStipulationExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule46SaleEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
