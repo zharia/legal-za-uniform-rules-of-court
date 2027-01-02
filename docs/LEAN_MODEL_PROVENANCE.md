@@ -20,8 +20,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 11
 - inductive RuleId (L16)
 - def allRuleIds (L27)
-- def RuleId (L64)
-- def RuleId (L64)
+- def RuleId (L38)
+- def RuleId (L58)
 - def RuleId (L64)
 - theorem rule_catalogue_has_no_duplicate_identifiers (L67)
 - theorem lettered_rule_reference_retains_suffix (L70)
