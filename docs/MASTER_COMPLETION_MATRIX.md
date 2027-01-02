@@ -647,3 +647,15 @@ The following increments are now included in passing integrated CI:
 Evidence: [Lean #1821](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340114664), code head `68c10828d12a5aae4d1a8b91d2666c8571780f31`; [Pages #3589](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340189928), documentation head `b808c887118983ea2710423964318cf26bdf69ce`.
 
 This is increment-level implementation and validation evidence only. M4 remains 0/21 accepted Rules because the milestone exit gate additionally requires complete primary-source/version reconciliation, clause and exception coverage, cross-rule assurance and independent practitioner review. The overall matrix is not promoted on the strength of compilation or CI alone.
+
+
+## 2 January 2027 — Rule 68A global applicability and allowance boundary repair
+
+The Rule 68A source's opening applicability conditions now govern all three independent claim predicates, not only appearance fees. Transport requires the actual/necessary court-to-residence-or-business journey; subsistence requires an absence obligatory for intermediary service and actual-travel evidence where distance is claimed. Regression coverage is **28/28 predicate witnesses** (appearance 6, transport 11, subsistence 11), **2/2** exact clock-hour boundaries and **4/4** distance arithmetic boundaries.
+
+- Code: `531be0f64665d233bc222bf43c9d10ca1c66c6c3`.
+- Lean: [#1824](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53348808655) passed the eight-module build and unfinished-proof/axiom guard.
+- Provenance: `41a4aa2b0f17f8c84ca7ff97cf2937d8620a3471`; 5,016 occurrences / 5,014 unique keys.
+- Pages: [#3597](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53348876913) passed provenance, legal-source consistency and browser acceptance.
+
+Rule 68A remains unaccepted pending primary Gazette/version proof, rates where the admitted source corpus supplies them, operational claim workflow and independent practitioner review. This correction does not change M4's 0/21 fully accepted Rule count.
