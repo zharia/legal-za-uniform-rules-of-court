@@ -24500,19 +24500,80 @@ structure Rule65ForeignCommissioner where
   entitledToEnrolmentInOtherDivisions : Prop
   registrarsExchangeNamesAndAddresses : Prop
   commissionerResidesWithinRepublic : Prop
+  appointmentDate : GregorianDate
+
+/-- Rule 65 was substituted with effect from 1 December 2020. Its prohibition
+    is prospective: a Republic resident may not be appointed on or after that
+    commencement date. A valid earlier appointment is not retrospectively
+    disqualified by the words "shall hereafter be appointed". -/
+def rule65SubstitutionCommencementDate : GregorianDate :=
+  { year := 2020, month := 12, day := 1 }
 
 def Rule65CommissionerEnrolmentCompliant (c : Rule65ForeignCommissioner) : Prop :=
-  c.appointedByDivisionForAffidavitsOutsideRepublic ∧
-    c.entitledToEnrolmentInOtherDivisions ∧ c.registrarsExchangeNamesAndAddresses ∧
-    ¬ c.commissionerResidesWithinRepublic
+  validGregorianDate c.appointmentDate = true ∧
+    c.appointedByDivisionForAffidavitsOutsideRepublic ∧
+    c.entitledToEnrolmentInOtherDivisions ∧
+    c.registrarsExchangeNamesAndAddresses ∧
+    ((gregorianOrdinal c.appointmentDate).getD 0 <
+      (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ∨
+      ¬ c.commissionerResidesWithinRepublic)
 
-theorem rule65_foreign_commissioner_must_not_reside_in_republic
+theorem rule65_resident_commissioner_not_appointed_after_substitution
     (c : Rule65ForeignCommissioner)
-    (h : Rule65CommissionerEnrolmentCompliant c) :
-    ¬ c.commissionerResidesWithinRepublic := h.2.2.2
+    (h : Rule65CommissionerEnrolmentCompliant c)
+    (hafter : (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ≤
+      (gregorianOrdinal c.appointmentDate).getD 0) :
+    ¬ c.commissionerResidesWithinRepublic := by
+  rcases h with ⟨_, _, _, _, hresidence⟩
+  exact hresidence.resolve_left (Nat.not_lt.mpr hafter)
 
 /- Rule 66's single canonical model and its opaque Prescription Act gate
    are defined and tested in TrialAndRemedialModels.lean. -/
+
+/- Rule 66's single canonical model and its opaque Prescription Act gate
+   are defined and tested in TrialAndRemedialModels.lean. -/
+
+/-! Rule 65 commencement and registrar-circulation regressions. -/
+
+example : Rule65CommissionerEnrolmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := True
+      entitledToEnrolmentInOtherDivisions := True
+      registrarsExchangeNamesAndAddresses := True
+      commissionerResidesWithinRepublic := True
+      appointmentDate := { year := 2020, month := 11, day := 30 } } := by
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+
+example : ¬ Rule65CommissionerEnrolmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := True
+      entitledToEnrolmentInOtherDivisions := True
+      registrarsExchangeNamesAndAddresses := True
+      commissionerResidesWithinRepublic := True
+      appointmentDate := { year := 2020, month := 12, day := 1 } } := by
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+
+example : ¬ Rule65CommissionerEnrolmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := True
+      entitledToEnrolmentInOtherDivisions := True
+      registrarsExchangeNamesAndAddresses := False
+      commissionerResidesWithinRepublic := False
+      appointmentDate := { year := 2020, month := 12, day := 2 } } := by
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+
+example : ¬ Rule65CommissionerEnrolmentCompliant
+    { appointedByDivisionForAffidavitsOutsideRepublic := True
+      entitledToEnrolmentInOtherDivisions := True
+      registrarsExchangeNamesAndAddresses := True
+      commissionerResidesWithinRepublic := False
+      appointmentDate := { year := 2027, month := 2, day := 30 } } := by
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
 inductive Rule67AScale where
   | A
