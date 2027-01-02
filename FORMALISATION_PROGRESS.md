@@ -50,6 +50,12 @@ New declarations in this batch: 16 (11 calendar/State/address/late-notice, two i
 
 Code commits: `4ba0ee3bb2b5ff0ae876e17ce91674362008d9c6`, `29df779aefbfb46a5c5d2055742b9e79166d4611`, `6e36a8144fbca80e5ab3e0a88c87598d4183aeba`, `57e3eb85f24e9eb1a93e71c2ac1fdbab07c27c0c`, `7ecb67eb614820a02b93d593248bdf2148124b22`, `b3744306f43bf252b5a9acd754cce37cbbb2a82a`, `7ecb67eb614820a02b93d593248bdf2148124b22`. Provenance commits: `5dbf6635b2fe91c66bd3d02bfa2cb7cbd6b24b88`, `2673271ea839ec7274b49b616150b97cbbfd0236`, `7a3d2870ec0e12158c2f7e53bfeccf9d8b5ab2db`, `b0b61f1901b039e41ce94a54dd16ac02b67d8ea8`, `8e27abf8aba611cfe87c5297d919f97e768fe698`. The first two Lean attempts exposed missing simp unfolding, malformed fixtures and an incorrectly associated integrated conjunction; each is corrected in later commits. Final Lean/Pages acceptance is pending at this checkpoint.
 
+## 2 January 2027 — Rule 20 deadline and canonical-model reconciliation
+
+Added Rule 20 date-boundary regressions for trigger-day exclusion (same-day delivery rejected; next court day accepted), month-end (28 January–18/19 February 2027), and leap-day/holiday crossing (29 February–22/23 March 2028). The existing suite already covered all three missing trigger elements, combined-summons exclusion, delivery/content negatives, separate-claim conditions, fifteenth/sixteenth-day boundaries, cross-year pleading-season exclusion and the March 2027 statutory holiday. Replaced the independent list-of-calendar-days Rule 20 implementation in CivilActionSequenceModels with compatibility aliases to the canonical Gregorian-date RuleSpecificModels model; the old divergent clock no longer exists.
+
+Code commits: `00cffc177b4012494be2a61148d25084eb89c809` (deadline boundaries), `ce630bf273070b49ebffeef22aa2f8a2530ac784` (canonical aliases). Provenance refresh: `b0698a8efd7f1d61255f8dc7304ecff7e13ae191`. Current inventory remains 4,952 declarations across eight modules. Rule 20's holiday-source audit and historical Gazette image/version proof remain outstanding. Integrated Lean and Pages acceptance for the combined Rule 19/20 batch is pending.
+
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
 - **Code head:** a1ddc815c59a16d0e894f42d532d8cd18397800d.
