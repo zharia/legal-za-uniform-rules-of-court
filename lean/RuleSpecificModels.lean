@@ -13234,7 +13234,10 @@ structure Rule27ExtensionApplication where
   applicationAfterOriginalExpiry : Prop
   courtGrantsExtensionOrAbridgement : Prop
   courtRecallsExpiryConsequences : Prop
-  courtVariesOrCancelsExpiryConsequences : Prop
+  courtVariesExpiryConsequences : Prop
+  courtCancelsExpiryConsequences : Prop
+  courtImposesTerms : Prop
+  courtTermsComplied : Prop
   nonComplianceToBeCondoned : Prop
   courtCondonesNonCompliance : Prop
   ruleNisiDischargedByApplicantDefault : Prop
@@ -13276,8 +13279,10 @@ def Rule27ExpiryConsequencesAdjustmentAvailable
 
 def Rule27ExpiryConsequencesAdjustmentCompliant
     (a : Rule27ExtensionApplication) : Prop :=
-  (a.courtRecallsExpiryConsequences ∨ a.courtVariesOrCancelsExpiryConsequences) →
-    Rule27ExpiryConsequencesAdjustmentAvailable a
+  (a.courtRecallsExpiryConsequences ∨ a.courtVariesExpiryConsequences ∨
+      a.courtCancelsExpiryConsequences) →
+    (Rule27ExpiryConsequencesAdjustmentAvailable a ∧
+      (a.courtImposesTerms → a.courtTermsComplied))
 
 def Rule27ExpiryConsequencesAdjustmentNormativeForce : NormativeForce := .discretionary
 
@@ -13324,16 +13329,17 @@ theorem rule27_no_reservice_direction_requires_revival
 theorem rule27_expiry_adjustment_requires_late_extension_order
     (a : Rule27ExtensionApplication)
     (h : Rule27ExpiryConsequencesAdjustmentCompliant a)
-    (hadjust : a.courtRecallsExpiryConsequences ∨ a.courtVariesOrCancelsExpiryConsequences) :
+    (hadjust : a.courtRecallsExpiryConsequences ∨ a.courtVariesExpiryConsequences ∨
+      a.courtCancelsExpiryConsequences) :
     Rule27LateExtensionPermitted a ∧ a.courtGrantsExtensionOrAbridgement :=
-  h hadjust
+  (h hadjust).1
 
 theorem rule27_expiry_recall_requires_extension_order
     (a : Rule27ExtensionApplication)
     (h : Rule27ExpiryConsequencesAdjustmentCompliant a)
     (hrecall : a.courtRecallsExpiryConsequences) :
     Rule27ExpiryConsequencesAdjustmentAvailable a :=
-  h (Or.inl hrecall)
+  (h (Or.inl hrecall)).1
 
 theorem rule27_extension_or_abridgement_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
@@ -13345,6 +13351,90 @@ theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
     (h : Rule27LateExtensionPermitted a) :
     a.applicationAfterOriginalExpiry ∧ a.goodCauseShown :=
   ⟨h.2, h.1.2.2.2⟩
+
+example : Rule27ExpiryConsequencesAdjustmentCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := True
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesExpiryConsequences := True
+      courtCancelsExpiryConsequences := False
+      courtImposesTerms := False
+      courtTermsComplied := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+
+example : Rule27ExpiryConsequencesAdjustmentCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := True
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+      courtCancelsExpiryConsequences := True
+      courtImposesTerms := False
+      courtTermsComplied := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+
+example : Rule27ExpiryConsequencesAdjustmentCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := True
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := True
+      courtVariesExpiryConsequences := False
+      courtCancelsExpiryConsequences := False
+      courtImposesTerms := True
+      courtTermsComplied := True
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+
+example : ¬ Rule27ExpiryConsequencesAdjustmentCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := True
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+      courtCancelsExpiryConsequences := True
+      courtImposesTerms := True
+      courtTermsComplied := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
 
 /-! Rule 27 adversarial witnesses: the court route is not available where
     agreement exists, or where any statutory gateway condition is absent. -/
@@ -13358,7 +13448,10 @@ example :
         applicationAfterOriginalExpiry := False
         courtGrantsExtensionOrAbridgement := False
         courtRecallsExpiryConsequences := False
-        courtVariesOrCancelsExpiryConsequences := False
+        courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
         nonComplianceToBeCondoned := False
         courtCondonesNonCompliance := False
         ruleNisiDischargedByApplicantDefault := False
@@ -13375,7 +13468,10 @@ example :
         applicationAfterOriginalExpiry := False
         courtGrantsExtensionOrAbridgement := False
         courtRecallsExpiryConsequences := False
-        courtVariesOrCancelsExpiryConsequences := False
+        courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
         nonComplianceToBeCondoned := False
         courtCondonesNonCompliance := False
         ruleNisiDischargedByApplicantDefault := False
@@ -13392,7 +13488,10 @@ example :
         applicationAfterOriginalExpiry := False
         courtGrantsExtensionOrAbridgement := False
         courtRecallsExpiryConsequences := False
-        courtVariesOrCancelsExpiryConsequences := False
+        courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
         nonComplianceToBeCondoned := False
         courtCondonesNonCompliance := False
         ruleNisiDischargedByApplicantDefault := False
@@ -13409,7 +13508,10 @@ example :
         applicationAfterOriginalExpiry := False
         courtGrantsExtensionOrAbridgement := False
         courtRecallsExpiryConsequences := False
-        courtVariesOrCancelsExpiryConsequences := False
+        courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
         nonComplianceToBeCondoned := False
         courtCondonesNonCompliance := False
         ruleNisiDischargedByApplicantDefault := False
@@ -13426,7 +13528,10 @@ example :
         applicationAfterOriginalExpiry := False
         courtGrantsExtensionOrAbridgement := False
         courtRecallsExpiryConsequences := False
-        courtVariesOrCancelsExpiryConsequences := False
+        courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
         nonComplianceToBeCondoned := False
         courtCondonesNonCompliance := False
         ruleNisiDischargedByApplicantDefault := False
@@ -13445,7 +13550,10 @@ example : Rule27TimeReliefPermitted
       applicationAfterOriginalExpiry := False
       courtGrantsExtensionOrAbridgement := True
       courtRecallsExpiryConsequences := False
-      courtVariesOrCancelsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
       nonComplianceToBeCondoned := False
       courtCondonesNonCompliance := False
       ruleNisiDischargedByApplicantDefault := False
@@ -13461,7 +13569,10 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
       applicationAfterOriginalExpiry := True
       courtGrantsExtensionOrAbridgement := True
       courtRecallsExpiryConsequences := True
-      courtVariesOrCancelsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
       nonComplianceToBeCondoned := False
       courtCondonesNonCompliance := False
       ruleNisiDischargedByApplicantDefault := False
@@ -13479,7 +13590,10 @@ example : Rule27CondonationOrderCompliant
       applicationAfterOriginalExpiry := False
       courtGrantsExtensionOrAbridgement := False
       courtRecallsExpiryConsequences := False
-      courtVariesOrCancelsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
       nonComplianceToBeCondoned := True
       courtCondonesNonCompliance := True
       ruleNisiDischargedByApplicantDefault := False
@@ -13495,7 +13609,10 @@ example : Rule27RuleNisiRevivalOrderCompliant
       applicationAfterOriginalExpiry := False
       courtGrantsExtensionOrAbridgement := False
       courtRecallsExpiryConsequences := False
-      courtVariesOrCancelsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
       nonComplianceToBeCondoned := False
       courtCondonesNonCompliance := False
       ruleNisiDischargedByApplicantDefault := True
@@ -13511,7 +13628,10 @@ example : ¬ Rule27RuleNisiRevivalOrderCompliant
       applicationAfterOriginalExpiry := False
       courtGrantsExtensionOrAbridgement := False
       courtRecallsExpiryConsequences := False
-      courtVariesOrCancelsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+        courtCancelsExpiryConsequences := False
+        courtImposesTerms := False
+        courtTermsComplied := False
       nonComplianceToBeCondoned := False
       courtCondonesNonCompliance := False
       ruleNisiDischargedByApplicantDefault := True
