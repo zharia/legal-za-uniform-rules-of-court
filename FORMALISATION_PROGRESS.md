@@ -1,5 +1,18 @@
 # 2 January 2027 — GN 7648/2026 seat boundaries and transition
 
+## 2 January 2027 — Rule 67 primary Gazette reconciliation and historical tariff model
+
+Visually inspected the original Government Gazette pages for both Rule 67 tariff amendments. GN R.1157/2020 (GG 43856) printed pp. 73–74 confirms the full tariff substitution, the deletion of the four item 67(a) charges, item 67(b) at R2.00, typed-word item 67(c)(i) at R2.00 per 100 words, A4-copy item 67(c)(ii) at R1.00 and commencement on 1 December 2020. GN R.3397/2023 (GG 48571) printed p. 59, item 17, removes the typed-word fee, renumbers the A4-copy fee from c(ii) to c(i), raises it from R1.00 to R2.20, and commences 19 June 2023.
+
+- Added an executable three-regime date resolver and historical fee schedule, including the four legacy 67(a) rates and in-forma-pauperis initial-document exemption.
+- Added exact date cases for 30 November/1 December 2020 and 18/19 June 2023; invalid-date rejection; historic 67(a) rates; typed-word presence/absence; pre-/post-2023 A4 rates and subitem numbering.
+- Rule 67 section now has **30/30 direct examples**, **22 canonical declarations**, and **3 date-resolved tariff regimes**. Current item status remains 4/4; current fee arithmetic remains 3/3 positive, 4/4 negative, and 2/2 theorems.
+- Removed the superseded duplicate Rule67 fee model from `TrialAndRemedialModels.lean`; only the richer canonical model in `RuleSpecificModels.lean` remains.
+- Code: duplicate removal `473176fdaa7c1b6e954c4331cecb8e9eb0cd525e`; historical tariff model `37f5cfc4a673ba37d675e41646bd709d27aff0b8`.
+- Provenance: `c7d844cc4b4ca3a22fcd58ef0785c7ee536e4b11`; live inventory **5,041 occurrences / 5,039 unique module-qualified keys**.
+- Pages #3635 passed provenance/source/browser validation. Lean #1831 is still the acceptance gate for the new historical-version code. Rule 67 source-page proof is closed; independent clause and practitioner review remain outstanding.
+
+
 ## 2 January 2027 — Rule 68A proof recipients and subsistence document standards
 
 The source text requires parking/toll proof to be produced to the Registrar or Taxing Master, and permits short-absence subsistence documentation to follow the Public Service prescribed-document route or satisfy the Registrar/Taxing Master. The model now represents those destinations and alternatives as closed Lean inductive types rather than unqualified booleans.
