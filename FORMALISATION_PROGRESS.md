@@ -1,5 +1,15 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 55 issuer and process-formality matrix
+
+Added 14 direct Rule 55 witnesses: all four permitted summons-issuer routes; both prohibited fallback-clerk cases when a Circuit Court registrar is present at the place of sitting; the AG/deputy witness exception with and without Rule 55(3) general endorsement; separate negative cases for missing issue-date, issuing-officer signature, general endorsement and sheriff direction; and positive/negative arrest-and-bail issuer cases (magistrate/judge required). Added a reusable typed fixture. The Rule 55 audit, semantic register and master matrix now reflect this narrower outstanding boundary.
+
+- Code: `1efb825a23c087864a1c2cdd342c423e9ae6cb94`.
+- Provenance: `01fff5fff2a224b9e81a198bc7f1f4015ac62556`; 4,980 declaration occurrences across eight modules.
+- Rule 55 documentation: `e2da73a3f126cc7e86c16e3fc6840848116e56ce`, `6cc8fd22e20ab9eac28fd8e28421d2d649436a16`, `61f29e383359040f26b5e9fe1ed794451df5a407`.
+- Lean and Pages acceptance for the code/documentation batch pending. Rule 55 remains unaccepted until fine-return/execution completeness, source/version proof and independent review close.
+
+
 ## 2 January 2027 — Rule 60(3) alternative grounds separated by regression
 
 Added three executable Rule 60(3) witnesses: (1) the interests-of-justice-not-required plus expense/inconvenience/delay route succeeds independently of sworn-translator unavailability; (2) that route fails without the expense/inconvenience/delay condition; and (3) it fails where the alternative translator is not competent to the court's satisfaction. The existing no-sworn-translator route remains independently tested. Actual court admission and correctness certification remain required; judicial discretion is not converted into a mandatory power.
