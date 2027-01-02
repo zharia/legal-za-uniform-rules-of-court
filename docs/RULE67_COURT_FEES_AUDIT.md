@@ -41,4 +41,4 @@ Rule 67 is **not accepted as a complete Rule**. Outstanding:
 
 Implementation commit: `90704af887c160f1c360378b2988b915d51030f1`.  
 Provenance commit: `5a89b444908d5ba58a6a33e4e9405c9d4788e61f`; inventory **5,006 declaration occurrences / 5,004 unique keys** across eight Lean modules.  
-The full Lean build and Pages provenance/source/browser checks are pending for this Rule 67 batch.
+The full eight-module Lean build passed in run #1809 on `90704af887c160f1c360378b2988b915d51030f1`. Pages provenance, legal-source consistency and Playwright browser acceptance passed in run #3559 on `05759c7f746cc41b866e6712af72354822dbcd3a`.
