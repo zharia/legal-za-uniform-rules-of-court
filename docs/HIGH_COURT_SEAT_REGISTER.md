@@ -2,7 +2,7 @@
 
 **Research cut-off:** 19 December 2026  
 **Legal basis:** Superior Courts Act 10 of 2013, section 6(3), and Government Notice 7648, Government Gazette 54935, 2 July 2026, effective 1 July 2026.  
-**Status:** Seat identities and seat-area instrument inventoried; division-specific directives, circuit courts, operational arrangements and all local calendar effects remain open.
+**Status:** 16/16 main/local seat identities and structured Column D boundary summaries recorded from GN 7648/2026; independent proofreading, geospatial boundary data, circuit courts, per-seat directive applicability, operational arrangements and local calendars remain open.
 
 ## Controlling rule
 
