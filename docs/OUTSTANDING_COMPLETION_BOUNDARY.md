@@ -2,7 +2,7 @@
 
 ## Latest validated integrated state — 2 January 2027
 
-- **Current Lean code head:** `f69b53bc0477b26f02b420a40ac4bb53080b9ab4`. [Lean #1817](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53336741583) passed the full eight-module build and unfinished-proof/axiom guard. This includes the Rule 68 tariff witness corrections and item 14's additional telephone-charge rule.
+- **Latest validated Lean code head:** `f69b53bc0477b26f02b420a40ac4bb53080b9ab4`. [Lean #1817](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53336741583) passed the full eight-module build and unfinished-proof/axiom guard for the item 14 telephone-charge rule. A further in forma pauperis disbursement-boundary refinement is on code commit `d2f4cc3e3359ca0e15b434f6ed2691627e3162cc`; Lean #1818 and Pages #3578 are pending.
 - **Latest provenance/Pages head:** `31f96be4964cdd1f147f8adaaf60e6bdc8a0aa67`. [Pages #3571](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53337364201) passed after three missing Rule 68 catalogue declarations were added to the provenance register.
 - **Provenance:** 5,009 declaration occurrences / 5,007 unique declaration keys across eight Lean modules. The exact declaration-name, multiplicity and line-map check passed in Pages #3571.
 - **Rule 65:** 5/5 textual requirements, 14/14 direct examples and 3/3 theorems; source/version and independent-review gates remain open.
