@@ -43879,6 +43879,9 @@ example : ¬ Rule68ATransportAllowanceCompliant
       reasonableActualParkingOrTollExpense := True } := by
   simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
 
+example : rule68AClockHourBlocks 540 599 = some 1 := by native_decide
+example : rule68AClockHourBlocks 540 600 = some 2 := by native_decide
+
 example : Rule68AAppearanceFeeCompliant
     { rule68ARegressionFixture with
       appearanceRequiredMinuteOfDay := 555
