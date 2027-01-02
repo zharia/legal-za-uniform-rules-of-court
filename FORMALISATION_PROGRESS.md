@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 28 calendar boundary suite
+
+Added month-end, year-rollover, leap-day and public-holiday boundary pairs to the Rule 28 amendment clocks: the four 10-court-day periods (objection, leave application, unopposed amendment and court-authorised amendment) and the 15-court-day consequential-adjustment period. Added invalid-date rejection tests for all five expiry functions. These tests exercise the shared Rule 1 court-day resolver only; they do not silently apply Rule 26's seasonal exclusion to Rule 28, whose classification remains an explicit open issue. Rule 28 audit checkbox is now closed for calendar boundary coverage.
+
+Code commits: cd13f5446f33fa8c2148a1049f0ffc890f4ceeeb and 33c542bb23362608307c8f740feabcd366a9bed3. Provenance line-map refresh: 58b0dbe8ab968582ba9d12bc8d94cc392368397e. Audit update: 45fdd6fc72e0897ef7e34fca3c37e5e1d4056d4c. Lean #1756 and Pages validation are pending.
+
+
 ## 2 January 2027 — Rule 24/27/25 integrated Lean acceptance
 
 The reconciled Rule 24, Rule 27 and Rule 25 code head d29d2cd5795af4412764c84c3621769b565fe82c passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1755](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53304369305). The run includes the Rule 24/Rule 30 composition, typed Rule 27 time-limit origins, separate recall/variation/cancellation, general and expiry-adjustment terms, Form 17/Form 26 bridge reconciliation, and the Rule 25 three-clock boundary suite. Pages #3389 passed the provenance/source/browser checks for the current 4,965-declaration inventory; Pages #3390–#3393 are validating the subsequent boundary/source-count documentation commits.
