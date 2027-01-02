@@ -2995,6 +2995,78 @@ example : ¬ Rule62FilingAndInspectionCompliant
        inspectionOrCopyMadeAtRegistrarsOffice := False } : Rule62FilingAndInspection) := by
   simp [Rule62FilingAndInspectionCompliant]
 
+/-! Rule 62(3)–(7) paragraph, bundle, respondent-affidavit,
+    rejection and inspection boundary witnesses. -/
+
+example : Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := True
+      documentDividedIntoConciseConsecutivelyNumberedParagraphs := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := True
+      documentDividedIntoConciseConsecutivelyNumberedParagraphs := False } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      applicantOrPlaintiffResponsibleForHearing := True
+      daysBeforeHearingDocumentsCollated := 5
+      pagesConsecutivelyNumberedAndSuitablySecured := True
+      completeIndexPreparedAndDelivered := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      applicantOrPlaintiffResponsibleForHearing := True
+      daysBeforeHearingDocumentsCollated := 5
+      pagesConsecutivelyNumberedAndSuitablySecured := False
+      completeIndexPreparedAndDelivered := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      respondentAffidavitFiled := True
+      respondentRepresented := True
+      firstPageBearsFilingAttorneyNameAndAddress := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      respondentAffidavitFiled := True
+      respondentRepresented := True
+      firstPageBearsFilingAttorneyNameAndAddress := False } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      documentNonCompliantWithRule62 := True
+      registrarElectsToRejectDocument := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      documentNonCompliantWithRule62 := False
+      registrarElectsToRejectDocument := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      partyToCause := True
+      registrarGrantsLeaveOnGoodCause := True
+      inspectionOrCopyMadeAtRegistrarsOffice := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with
+      personalInterestInCause := False
+      partyToCause := False
+      registrarGrantsLeaveOnGoodCause := True
+      inspectionOrCopyMadeAtRegistrarsOffice := True } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
 theorem rule62_multiple_judge_hearing_requires_additional_copies
     (f : Rule62FilingAndInspection)
     (h : Rule62FilingAndInspectionCompliant f)
