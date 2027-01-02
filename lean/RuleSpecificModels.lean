@@ -22277,6 +22277,40 @@ example : ¬ Rule55SummonsProcessCompliant
   simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
     Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
 
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with processDatedOnIssue := False } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with processSignedByIssuingOfficer := False } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with processEndorsedByPersonSuingItOut := False } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with processDirectedToSheriff := False } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : Rule55ArrestProcessCompliant
+    { rule55ValidSummonsFixture with
+      arrestAndBailProcess := True
+      arrestProcessIssuedByMagistrateOrJudge := True } := by
+  simp [Rule55ArrestProcessCompliant,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55ArrestProcessCompliant
+    { rule55ValidSummonsFixture with
+      arrestAndBailProcess := True
+      arrestProcessIssuedByMagistrateOrJudge := False } := by
+  simp [Rule55ArrestProcessCompliant,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
 structure Rule56CriminalServiceAndEvidence where
   processOrDocumentUnderRule54Or55 : Prop
   policeOfficerServiceSelected : Prop
