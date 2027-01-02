@@ -24497,44 +24497,70 @@ theorem rule64a_transfer_requires_scope_disposal_and_thirty_years
 
 structure Rule65ForeignCommissioner where
   appointedByDivisionForAffidavitsOutsideRepublic : Prop
-  becomesCommissionerOfHighCourtByAppointment : Prop
-  entitledToEnrolmentInEveryOtherDivision : Prop
-  eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars : Prop
   commissionerResidesWithinRepublic : Prop
   appointmentDate : GregorianDate
 
-/-- Rule 65 was substituted with effect from 1 December 2020. Its prohibition
-    is prospective: a Republic resident may not be appointed on or after that
-    commencement date. A valid earlier appointment is not retrospectively
-    disqualified by the words "shall hereafter be appointed". -/
+/-- Rule 65 was substituted with effect from 1 December 2020. The
+    residence prohibition is prospective: a Republic resident may not be
+    appointed on or after that date. Earlier appointments are not retrospectively
+    disqualified by the word "hereafter". -/
 def rule65SubstitutionCommencementDate : GregorianDate :=
   { year := 2020, month := 12, day := 1 }
 
-def Rule65CommissionerEnrolmentCompliant (c : Rule65ForeignCommissioner) : Prop :=
+/-- The appointment is valid only if made by a Division for the stated
+    extra-territorial affidavit-taking purpose, on a valid date, and without
+    contravening the prospective residence restriction. -/
+def Rule65AppointmentCompliant (c : Rule65ForeignCommissioner) : Prop :=
   validGregorianDate c.appointmentDate = true ∧
     c.appointedByDivisionForAffidavitsOutsideRepublic ∧
-    c.becomesCommissionerOfHighCourtByAppointment ∧
-    c.entitledToEnrolmentInEveryOtherDivision ∧
-    c.eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars ∧
     ((gregorianOrdinal c.appointmentDate).getD 0 <
       (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ∨
       ¬ c.commissionerResidesWithinRepublic)
 
+/-- High Court commissioner status follows by operation of Rule 65 from a
+    compliant Division appointment; it is not a separately asserted fact. -/
+def Rule65CommissionerOfHighCourtByAppointment
+    (c : Rule65ForeignCommissioner) : Prop :=
+  Rule65AppointmentCompliant c
+
+/-- The entitlement to enrolment by every other Division's registrar follows
+    from the status conferred by the appointment. -/
+def Rule65EnrolmentEntitlementInEveryOtherDivision
+    (c : Rule65ForeignCommissioner) : Prop :=
+  Rule65CommissionerOfHighCourtByAppointment c
+
+/-- Each Division's registrar must transmit the names and addresses of the
+    commissioners appointed by that Division to every other Division's
+    registrar. This is a separate administrative duty, not a condition of the
+    appointee's status or enrolment entitlement. -/
+structure Rule65RegistrarTransmission where
+  appointedCommissionerNamesIncluded : Prop
+  appointedCommissionerAddressesIncluded : Prop
+  transmittedToAllOtherDivisionRegistrars : Prop
+
+def Rule65RegistrarTransmissionCompliant
+    (r : Rule65RegistrarTransmission) : Prop :=
+  r.appointedCommissionerNamesIncluded ∧
+    r.appointedCommissionerAddressesIncluded ∧
+    r.transmittedToAllOtherDivisionRegistrars
+
+theorem rule65_appointment_confers_high_court_commissioner_status
+    (c : Rule65ForeignCommissioner)
+    (h : Rule65AppointmentCompliant c) :
+    Rule65CommissionerOfHighCourtByAppointment c := h
+
+theorem rule65_appointment_confers_enrolment_entitlement_in_every_other_division
+    (c : Rule65ForeignCommissioner)
+    (h : Rule65AppointmentCompliant c) :
+    Rule65EnrolmentEntitlementInEveryOtherDivision c := h
+
 theorem rule65_resident_commissioner_not_appointed_after_substitution
     (c : Rule65ForeignCommissioner)
-    (h : Rule65CommissionerEnrolmentCompliant c)
+    (h : Rule65AppointmentCompliant c)
     (hafter : (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ≤
       (gregorianOrdinal c.appointmentDate).getD 0) :
     ¬ c.commissionerResidesWithinRepublic := by
-  change validGregorianDate c.appointmentDate = true ∧
-    c.appointedByDivisionForAffidavitsOutsideRepublic ∧
-    c.becomesCommissionerOfHighCourtByAppointment ∧
-    c.entitledToEnrolmentInEveryOtherDivision ∧
-    c.eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars ∧
-    ((gregorianOrdinal c.appointmentDate).getD 0 <
-      (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ∨
-      ¬ c.commissionerResidesWithinRepublic) at h
-  rcases h with ⟨_, _, _, _, _, hresidence⟩
+  rcases h with ⟨_, _, hresidence⟩
   exact hresidence.resolve_left (Nat.not_lt.mpr hafter)
 
 /- Rule 66's single canonical model and its opaque Prescription Act gate
@@ -24542,80 +24568,59 @@ theorem rule65_resident_commissioner_not_appointed_after_substitution
 
 /-! Rule 65 commencement and registrar-circulation regressions. -/
 
-example : Rule65CommissionerEnrolmentCompliant
+example : Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      becomesCommissionerOfHighCourtByAppointment := True
-      entitledToEnrolmentInEveryOtherDivision := True
-      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := True
       appointmentDate := { year := 2020, month := 11, day := 30 } } := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65CommissionerEnrolmentCompliant
+example : ¬ Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      becomesCommissionerOfHighCourtByAppointment := True
-      entitledToEnrolmentInEveryOtherDivision := True
-      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := True
       appointmentDate := { year := 2020, month := 12, day := 1 } } := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65CommissionerEnrolmentCompliant
+example : ¬ Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      becomesCommissionerOfHighCourtByAppointment := True
-      entitledToEnrolmentInEveryOtherDivision := True
-      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := False
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2020, month := 12, day := 2 } } := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65CommissionerEnrolmentCompliant
+example : ¬ Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      becomesCommissionerOfHighCourtByAppointment := True
-      entitledToEnrolmentInEveryOtherDivision := True
-      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2027, month := 2, day := 30 } } := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65CommissionerEnrolmentCompliant
+example : ¬ Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := False
-      becomesCommissionerOfHighCourtByAppointment := True
-      entitledToEnrolmentInEveryOtherDivision := True
-      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2021, month := 1, day := 1 } } := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65CommissionerEnrolmentCompliant
+example : ¬ Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      becomesCommissionerOfHighCourtByAppointment := False
-      entitledToEnrolmentInEveryOtherDivision := True
-      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2021, month := 1, day := 1 } } := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65CommissionerEnrolmentCompliant
+example : ¬ Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
-      becomesCommissionerOfHighCourtByAppointment := True
-      entitledToEnrolmentInEveryOtherDivision := False
-      eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2021, month := 1, day := 1 } } := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
