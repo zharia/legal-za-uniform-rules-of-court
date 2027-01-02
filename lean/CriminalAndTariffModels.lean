@@ -911,6 +911,16 @@ def sheriffTariffCents : SheriffTariffItem → Nat
   | .separateDocument => 1700
   | .urgentAdditionalFee => 35000
 
+/-- Current fixed tariff rates effective 28 November 2025 (GN R.6753). -/
+theorem sheriff_tariff_current_rate_overlay :
+    (sheriffTariffCents .registration,
+      sheriffTariffCents .service,
+      sheriffTariffCents .attemptedService,
+      sheriffTariffCents .travelPerKilometre,
+      sheriffTariffCents .separateDocument,
+      sheriffTariffCents .urgentAdditionalFee) =
+      (1700, 10500, 7800, 800, 1700, 35000) := rfl
+
 structure SheriffAccount where
   inFormaPauperisService : Prop
   serviceFeeCharged : Prop
@@ -922,7 +932,7 @@ structure SheriffAccount where
   alternativeMethodRequestedAtMandatorExpense : Prop
   taxingOfficerDeterminesFeeDispute : Prop
   requestToTaxAccount : Prop
-  daysAfterAccountRendered : Nat
+  courtDaysAfterAccountRendered : Nat
 
 def ValidSheriffAccount (a : SheriffAccount) : Prop :=
   (a.inFormaPauperisService →
@@ -933,7 +943,7 @@ def ValidSheriffAccount (a : SheriffAccount) : Prop :=
       a.reasonableObjectionToLeastExpensiveMethod ∨
       a.alternativeMethodRequestedAtMandatorExpense)) ∧
   (a.requestToTaxAccount → a.taxingOfficerDeterminesFeeDispute) ∧
-  (a.requestToTaxAccount → a.daysAfterAccountRendered ≤ 90)
+  (a.requestToTaxAccount → a.courtDaysAfterAccountRendered ≤ 90)
 
 structure SheriffSeparateDocumentFee where
   documentMentionedInProcessOrAnnexed : Prop
@@ -945,7 +955,7 @@ def ValidSheriffSeparateDocumentFee (f : SheriffSeparateDocumentFee) : Prop :=
   (f.documentMentionedInProcessOrAnnexed ∨ f.criminalProcess →
     f.separateDocumentFeesCentsCharged = 0) ∧
   (¬ f.documentMentionedInProcessOrAnnexed ∧ ¬ f.criminalProcess →
-    f.separateDocumentFeesCentsCharged ≤ f.separateDocumentsServed * 1600)
+    f.separateDocumentFeesCentsCharged ≤ f.separateDocumentsServed * 1700)
 
 structure SheriffAttemptedServiceFee where
   documentsAttemptedOnSamePerson : Nat
@@ -953,7 +963,7 @@ structure SheriffAttemptedServiceFee where
 
 def ValidSheriffAttemptedServiceFee (f : SheriffAttemptedServiceFee) : Prop :=
   f.feeCentsCharged =
-    if f.documentsAttemptedOnSamePerson = 0 then 0 else 7400
+    if f.documentsAttemptedOnSamePerson = 0 then 0 else 7800
 
 /-- Item 3(a): distance is rounded up to kilometres or part thereof. -/
 def sheriffTravelAllowanceCents (kilometresOrPart : Nat) : Nat :=
@@ -1241,6 +1251,12 @@ def rule68FixedTariffCatalogue : List Rule68FixedTariffEntry :=
 
 theorem rule68_fixed_tariff_catalogue_has_fifty_one_entries :
     rule68FixedTariffCatalogue.length = 51 := by decide
+
+def rule68FixedTariffCodes : List String :=
+  rule68FixedTariffCatalogue.map (fun entry => entry.code)
+
+theorem rule68_fixed_tariff_catalogue_codes_are_unique :
+    rule68FixedTariffCodes.Nodup := by decide
 
 /-- These numbered tariff positions are blank in both the 7 August 2020
     substituted tariff (GN R.858/2020, GG 43592, pp. 23–25) and the 24 October
