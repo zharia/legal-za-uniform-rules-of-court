@@ -21722,6 +21722,95 @@ example : Rule61PreEmploymentInquiryCompliant
       inquiryConductedBeforeEmployment := False } := by
   simp [Rule61PreEmploymentInquiryCompliant]
 
+def Rule61ActorScopedInterpretationServiceCompliant
+    (i : Rule61InterpreterUse)
+    (a : Rule61UnderstandingActors)
+    (q : Rule61PreEmploymentCompetenceInquiry) : Prop :=
+  Rule61InterpretationServiceCompliant i ∧
+    Rule61ActorSpecificInterpreterRequired a ∧
+    Rule61PreEmploymentInquiryCompliant q
+
+example : Rule61ActorScopedInterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := True
+      evidenceGivenInOfficialLanguage := False
+      interpretationCostsInCause := True
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False }
+    { evidenceLanguageUnderstoodByCourt := True
+      evidenceLanguageUnderstoodByParty := False
+      evidenceLanguageUnderstoodByLegalRepresentative := True
+      interpreterServiceEmployed := True }
+    { courtConductsCompetenceAndIntegrityInquiry := False
+      courtDeemsInquiryExpedient := False
+      partyRequestsInquiryOnReasonableGrounds := False
+      inquiryConductedBeforeEmployment := False } := by
+  simp [Rule61ActorScopedInterpretationServiceCompliant,
+    Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant, Rule61ActorSpecificInterpreterRequired,
+    Rule61PreEmploymentInquiryCompliant]
+
+example : ¬ Rule61ActorScopedInterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := True
+      evidenceGivenInOfficialLanguage := False
+      interpretationCostsInCause := True
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False }
+    { evidenceLanguageUnderstoodByCourt := True
+      evidenceLanguageUnderstoodByParty := False
+      evidenceLanguageUnderstoodByLegalRepresentative := True
+      interpreterServiceEmployed := False }
+    { courtConductsCompetenceAndIntegrityInquiry := False
+      courtDeemsInquiryExpedient := False
+      partyRequestsInquiryOnReasonableGrounds := False
+      inquiryConductedBeforeEmployment := False } := by
+  simp [Rule61ActorScopedInterpretationServiceCompliant,
+    Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant, Rule61ActorSpecificInterpreterRequired,
+    Rule61PreEmploymentInquiryCompliant]
+
+example : ¬ Rule61ActorScopedInterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := True
+      evidenceGivenInOfficialLanguage := False
+      interpretationCostsInCause := True
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False }
+    { evidenceLanguageUnderstoodByCourt := True
+      evidenceLanguageUnderstoodByParty := False
+      evidenceLanguageUnderstoodByLegalRepresentative := True
+      interpreterServiceEmployed := True }
+    { courtConductsCompetenceAndIntegrityInquiry := True
+      courtDeemsInquiryExpedient := True
+      partyRequestsInquiryOnReasonableGrounds := False
+      inquiryConductedBeforeEmployment := False } := by
+  simp [Rule61ActorScopedInterpretationServiceCompliant,
+    Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant, Rule61ActorSpecificInterpreterRequired,
+    Rule61PreEmploymentInquiryCompliant]
+
 theorem rule61_ununderstood_evidence_requires_employed_competent_sworn_interpreter
     (i : Rule61InterpreterUse)
     (h : Rule61InterpretationServiceCompliant i)
