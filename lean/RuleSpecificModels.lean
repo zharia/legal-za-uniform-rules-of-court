@@ -30150,7 +30150,7 @@ theorem rule67a69_quarter_hour_price_uses_cost_order_scale
       costs.multiplePractitionerFeesScaleSpecified = some p.scale) ∨
     (¬ a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill ∧
       p.scale = costs.scaleApplied) :=
-  h.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2
 
 theorem rule69_unopposed_application_charge_has_one_hour_minimum
     (c : Rule69QuarterHourCharge)
