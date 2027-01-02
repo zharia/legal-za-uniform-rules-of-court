@@ -32,7 +32,7 @@ The integrated service contract joins three distinct subrules. Where evidence is
 
 Positive/negative fixtures test the need-to-service trigger, competency/oath, no-trigger/no-service state, party-expense branch and court-directed alternative allocation.
 
-Rule 61 now separately models the three statutory understanding actors (court, party and representative), with independent positive/negative witnesses for each trigger and a no-trigger control. A separate pre-employment inquiry model requires an inquiry, if conducted, to be supported by expediency or a reasonable party request and to occur before employment; tests cover both lawful triggers, late inquiry and absence of a trigger. The costs matrix now tests the ordinary costs-in-the-cause default, rejection when that default is omitted, and court-ordered alternative allocation, in addition to the official-language/requesting-party expense branch.
+Rule 61 now separately models the three statutory understanding actors (court, party and representative), with independent positive/negative witnesses for each trigger and a no-trigger control. A separate pre-employment inquiry model requires an inquiry, if conducted, to be supported by expediency or a reasonable party request and to occur before employment; tests cover both lawful triggers, late inquiry and absence of a trigger. The costs matrix now tests the ordinary costs-in-the-cause default, rejection when that default is omitted, and court-ordered alternative allocation, in addition to the official-language/requesting-party expense branch. These actor and inquiry models are now composed with the original Rule61 service/competence/oath/costs contract in `Rule61ActorScopedInterpretationServiceCompliant`; integrated positive, missing-service and post-employment-inquiry counterexamples ensure the new facts cannot remain detached helper models.
 
 Remaining work: source/version audit, evidentiary record details and independent review.
 
@@ -56,3 +56,10 @@ Added three Lean witnesses proving that the no-sworn-translator route is not a p
 Added four declarations: actor-specific understanding scope and interpreter trigger; pre-employment competence/integrity inquiry and its compliance predicate. Twelve actor/inquiry witnesses distinguish the court, party and representative independently, confirm no interpreter is required where all understand the evidence, allow an inquiry where expedient or reasonably requested, and reject inquiry after employment or without either trigger. Three additional cost witnesses cover costs-in-the-cause default, failure to apply that default where no exception/order exists, and court-ordered alternative treatment. This strengthens the clause-specific structure without making a discretionary inquiry mandatory.
 
 Code commits `a482ee1beda3fa68544cc8c1c9215bedb99e8981` and `31ed85c2c3cc7482201bad7158124ffa0cf3dc8e`; provenance commits `6f26967e995fed97b551a82d6086a3aed057f18c` and `a29728748cafee26366d5291292f3023d1bb90d5`. Lean and Pages validation pending.
+
+
+## Rule 61 integrated actor-scoped service contract — 2 January 2027
+
+Added `Rule61ActorScopedInterpretationServiceCompliant`, composing the original service, competence, oath, inquiry and costs contract with the separate court/party/representative understanding triggers and the pre-employment inquiry constraints. Three integrated witnesses accept a valid actor-triggered service route, reject missing service for an actor who does not understand the evidence, and reject a competence inquiry conducted after employment. This closes the prior integration gap between the new actor/timing structures and the operative service predicate.
+
+Code commit `f989727b7f2ba7d3ae8f883d309f558825a4c90e`; provenance commit `8ed2b760536dced2c81d37e1b7a0b3a90b434d86`. Lean/Pages validation pending.
