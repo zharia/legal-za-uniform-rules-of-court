@@ -6251,7 +6251,7 @@ def rule53OppositionNoticeExpiry (noticeReceived : GregorianDate) : Option Grego
 def rule53OppositionAffidavitExpiry (subrule4WindowExpiry : GregorianDate) :
     Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule53OppositionAffidavitDeadlineSpecification
-    subrule4WindowExpiry 45 .nextCourtDay 15
+    subrule4WindowExpiry 60 .nextCourtDay 15
 
 def rule53ReplyAffidavitExpiry (answeringAffidavitServed : GregorianDate) :
     Option GregorianDate :=
