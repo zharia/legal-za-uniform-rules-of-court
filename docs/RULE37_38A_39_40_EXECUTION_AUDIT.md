@@ -17,7 +17,7 @@ The latest correction makes the Rule 37(8) gates independent and conditional:
 
 Rule 37(10) deviation requires an in-chambers judge order made without hearing the parties. Rule 37(11) amendment requires an existing pre-trial direction and must occur before trial commences. The advocate-fee exception is identified as Rule 37(8)(a), not a nonexistent “8A” subrule.
 
-**Remaining:** exact calendar/holiday boundaries for all 37 periods, exhaustive agenda/minutes field negatives, all judicial direction and special-costs alternatives, Rule 37A case-management interactions and source/amendment proof.
+**Remaining:** positive month-end, cross-year, leap-day and holiday boundaries for all 37 periods; invalid-date rejection is now tested for all six Rule 37 clocks and both Rule 37B clocks, exhaustive agenda/minutes field negatives, all judicial direction and special-costs alternatives, Rule 37A case-management interactions and source/amendment proof.
 
 ## Rule 38A — referral to referee
 
@@ -46,3 +46,8 @@ The integrated Rule40(7) costs gate now permits ordinary attorney/advocate fees 
 The Rule40 actual-acting/service-chain tranche passed the eight-module Lean build and unfinished-proof guard in [run #1622](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53152075375). The combined Rule 37/38A conference/referral batch passed the same integrated build and guard in [run #1623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53152340188), code head \`614db8b72dac08047bb1601b889721fd3a92090c\`.
 
 The declaration provenance inventory reconciles against all eight Lean modules: 4,765 declarations, 4,763 unique declaration keys, 412 module/section groups and 411 with explicit source links; no missing/extra names, duplicate-count mismatches or stale line references. Rules 37–40 remain **Partial**. Compilation and inventory consistency do not establish complete legal interpretation, Gazette/page-image proof or independent practitioner review.
+
+
+## Rule 37/37B invalid-date rejection — 2 January 2027
+
+Added invalid-date rejection witnesses for all six computed Rule 37 deadlines (post-trial-notice discovery, plaintiff and defendant fallback conference notices, conference latest date, pre-trial documents and minutes) and both Rule 37B deadlines (24-month set-down and registrar's 30-court-day notice). All eight reject 30 February 2027. Positive calendar boundary coverage for every clock remains outstanding. Code commit: `1c00c61fdf34a031a5644803505fdecc75777ffe`; integrated Lean validation pending.
