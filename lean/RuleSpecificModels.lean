@@ -25238,6 +25238,8 @@ structure Rule68SheriffTariffApplication where
   serviceFeeCharged : Prop
   necessaryServiceDisbursementsExist : Prop
   necessaryServiceDisbursementsRecovered : Prop
+  necessaryServiceDisbursementsIncurredCents : Nat
+  necessaryServiceDisbursementsRecoveredCents : Nat
   multipleMethodsAvailable : Prop
   leastExpensiveMethodAdopted : Prop
   reasonableObjectionToLeastExpensiveMethod : Prop
@@ -25254,7 +25256,11 @@ def Rule68InFormaPauperisServiceCompliant (t : Rule68SheriffTariffApplication) :
   t.processForInFormaPauperisProceedings →
     (¬ t.serviceFeeCharged ∧
       (t.necessaryServiceDisbursementsRecovered →
-        t.necessaryServiceDisbursementsExist))
+        (t.necessaryServiceDisbursementsExist ∧
+          t.necessaryServiceDisbursementsIncurredCents > 0 ∧
+          t.necessaryServiceDisbursementsRecoveredCents > 0 ∧
+          t.necessaryServiceDisbursementsRecoveredCents ≤
+            t.necessaryServiceDisbursementsIncurredCents)))
 
 def Rule68LeastCostMethodCompliant (t : Rule68SheriffTariffApplication) : Prop :=
   t.multipleMethodsAvailable →
@@ -25329,6 +25335,8 @@ example : Rule68InFormaPauperisServiceCompliant
        serviceFeeCharged := False
        necessaryServiceDisbursementsExist := True
        necessaryServiceDisbursementsRecovered := False
+       necessaryServiceDisbursementsIncurredCents := 0
+       necessaryServiceDisbursementsRecoveredCents := 0
        multipleMethodsAvailable := False
        leastExpensiveMethodAdopted := False
        reasonableObjectionToLeastExpensiveMethod := False
@@ -25348,6 +25356,50 @@ example : ¬ Rule68InFormaPauperisServiceCompliant
        serviceFeeCharged := False
        necessaryServiceDisbursementsExist := False
        necessaryServiceDisbursementsRecovered := True
+       necessaryServiceDisbursementsIncurredCents := 0
+       necessaryServiceDisbursementsRecoveredCents := 0
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := False
+       sheriffAccountTaxationRequested := False
+       courtDaysFromAccountToTaxationRequest := 0 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68InFormaPauperisServiceCompliant]
+
+example : Rule68InFormaPauperisServiceCompliant
+    ({ processForInFormaPauperisProceedings := True
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := True
+       necessaryServiceDisbursementsRecovered := True
+       necessaryServiceDisbursementsIncurredCents := 2500
+       necessaryServiceDisbursementsRecoveredCents := 2500
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := False
+       sheriffAccountTaxationRequested := False
+       courtDaysFromAccountToTaxationRequest := 0 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68InFormaPauperisServiceCompliant]
+
+example : ¬ Rule68InFormaPauperisServiceCompliant
+    ({ processForInFormaPauperisProceedings := True
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := True
+       necessaryServiceDisbursementsRecovered := True
+       necessaryServiceDisbursementsIncurredCents := 2500
+       necessaryServiceDisbursementsRecoveredCents := 2501
        multipleMethodsAvailable := False
        leastExpensiveMethodAdopted := False
        reasonableObjectionToLeastExpensiveMethod := False
@@ -25367,6 +25419,8 @@ example : ¬ Rule68InFormaPauperisServiceCompliant
        serviceFeeCharged := True
        necessaryServiceDisbursementsExist := True
        necessaryServiceDisbursementsRecovered := False
+       necessaryServiceDisbursementsIncurredCents := 0
+       necessaryServiceDisbursementsRecoveredCents := 0
        multipleMethodsAvailable := False
        leastExpensiveMethodAdopted := False
        reasonableObjectionToLeastExpensiveMethod := False
@@ -25386,6 +25440,8 @@ example : Rule68SheriffAccountTaxationTimely
        serviceFeeCharged := False
        necessaryServiceDisbursementsExist := False
        necessaryServiceDisbursementsRecovered := False
+       necessaryServiceDisbursementsIncurredCents := 0
+       necessaryServiceDisbursementsRecoveredCents := 0
        multipleMethodsAvailable := False
        leastExpensiveMethodAdopted := False
        reasonableObjectionToLeastExpensiveMethod := False
@@ -25405,6 +25461,8 @@ example : ¬ Rule68SheriffAccountTaxationTimely
        serviceFeeCharged := False
        necessaryServiceDisbursementsExist := False
        necessaryServiceDisbursementsRecovered := False
+       necessaryServiceDisbursementsIncurredCents := 0
+       necessaryServiceDisbursementsRecoveredCents := 0
        multipleMethodsAvailable := False
        leastExpensiveMethodAdopted := False
        reasonableObjectionToLeastExpensiveMethod := False
@@ -35389,6 +35447,8 @@ example : Rule68SheriffAccountTaxationTimely
        serviceFeeCharged := False
        necessaryServiceDisbursementsExist := False
        necessaryServiceDisbursementsRecovered := False
+       necessaryServiceDisbursementsIncurredCents := 0
+       necessaryServiceDisbursementsRecoveredCents := 0
        multipleMethodsAvailable := False
        leastExpensiveMethodAdopted := False
        reasonableObjectionToLeastExpensiveMethod := False
@@ -35408,6 +35468,8 @@ example : ¬ Rule68SheriffAccountTaxationTimely
        serviceFeeCharged := False
        necessaryServiceDisbursementsExist := False
        necessaryServiceDisbursementsRecovered := False
+       necessaryServiceDisbursementsIncurredCents := 0
+       necessaryServiceDisbursementsRecoveredCents := 0
        multipleMethodsAvailable := False
        leastExpensiveMethodAdopted := False
        reasonableObjectionToLeastExpensiveMethod := False
