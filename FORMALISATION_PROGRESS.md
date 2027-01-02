@@ -1,5 +1,15 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 60(3) alternative grounds separated by regression
+
+Added three executable Rule 60(3) witnesses: (1) the interests-of-justice-not-required plus expense/inconvenience/delay route succeeds independently of sworn-translator unavailability; (2) that route fails without the expense/inconvenience/delay condition; and (3) it fails where the alternative translator is not competent to the court's satisfaction. The existing no-sworn-translator route remains independently tested. Actual court admission and correctness certification remain required; judicial discretion is not converted into a mandatory power.
+
+- Code commit: `7dc1f1e03f930caf665fd31aaadf417faaf993e4`.
+- Provenance line refresh: `f7bac6a8228c10cc1946c2c71a2fcce979f2164f`; inventory remains **4,979 declaration occurrences / 4,977 unique keys**.
+- Rule 58–61 audit, Rule 60 semantic register row and master matrix row updated.
+- Lean and Pages checks for this batch are pending. Rule 60 remains unaccepted at the milestone level until its complete source/version, evidence interaction and independent review gates pass.
+
+
 ## 2 January 2027 — exact all-module provenance reconciliation and integrated acceptance
 
 Reconciled the provenance index by **ordered declaration occurrence**, not a one-name-to-one-line map. This matters for dotted Lean declarations: the source checker recognises multiple occurrences of the same captured identifier, and each must retain its own source line. All eight modules now match the checker exactly: **4,979 declaration occurrences, 4,977 unique module/kind/name keys, zero missing keys, zero extra keys, and zero multiplicity mismatches**. Corrected 4,979 recorded line references. The provenance count is 4,979.
