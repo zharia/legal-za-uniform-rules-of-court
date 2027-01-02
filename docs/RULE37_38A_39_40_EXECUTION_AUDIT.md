@@ -17,7 +17,7 @@ The latest correction makes the Rule 37(8) gates independent and conditional:
 
 Rule 37(10) deviation requires an in-chambers judge order made without hearing the parties. Rule 37(11) amendment requires an existing pre-trial direction and must occur before trial commences. The advocate-fee exception is identified as Rule 37(8)(a), not a nonexistent “8A” subrule.
 
-**Remaining:** positive month-end, cross-year, leap-day and holiday boundaries for all 37 periods; invalid-date rejection is now tested for all six Rule 37 clocks and both Rule 37B clocks, exhaustive agenda/minutes field negatives, all judicial direction and special-costs alternatives, Rule 37A case-management interactions and source/amendment proof.
+**Remaining:** all six Rule 37 and both Rule 37B date functions now have month-end, cross-year, leap-day and Easter/public-holiday positive boundary witnesses plus invalid-date rejection, exhaustive agenda/minutes field negatives, all judicial direction and special-costs alternatives, Rule 37A case-management interactions and source/amendment proof.
 
 ## Rule 38A — referral to referee
 
@@ -51,3 +51,8 @@ The declaration provenance inventory reconciles against all eight Lean modules: 
 ## Rule 37/37B invalid-date rejection — 2 January 2027
 
 Added invalid-date rejection witnesses for all six computed Rule 37 deadlines (post-trial-notice discovery, plaintiff and defendant fallback conference notices, conference latest date, pre-trial documents and minutes) and both Rule 37B deadlines (24-month set-down and registrar's 30-court-day notice). All eight reject 30 February 2027. Positive calendar boundary coverage for every clock remains outstanding. Code commit: `1c00c61fdf34a031a5644803505fdecc75777ffe`; integrated Lean validation pending.
+
+
+## Rule 37/37B complete calendar matrix — 2 January 2027
+
+Added 32 positive date witnesses across all eight computed Rule 37/37B functions. The six Rule 37 clocks (15-day post-trial discovery, 10-day plaintiff notice, 30-day defendant fallback, 30-day conference lead, 10-day pre-trial document delivery and 25-day minutes) and the Rule 37B 24-month set-down / 30-court-day registrar notice functions are each tested from 28 January 2027, 17 December 2026, 28 February 2028 and 17 March 2027. These represent month-end, year rollover, leap-year and Easter/public-holiday crossing cases. Together with the eight invalid-date rejections, all eight computed functions now have 40 targeted calendar examples. Code commit: `94c107afbad967c0e01a237a064dd7f7662ae872`; integrated Lean validation pending.
