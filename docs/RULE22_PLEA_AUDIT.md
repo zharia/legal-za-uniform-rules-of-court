@@ -1,6 +1,6 @@
 # Rule 22 — Plea: clause-by-clause formalisation and source-proof audit
 
-**Status:** Clause-level implementation and adversarial test coverage complete; independent source/version and shared-holiday-source acceptance remain open. The 20-court-day ordinary/combined triggers, pleading content, per-allegation dispositions, reconvention postponement, all court-order gateways and Rule 30 consequence now have explicit positive/negative witnesses.  
+**Status:** 5/5 numbered subrules have a model disposition and the enumerated adversarial/date test matrix is implemented. Rule 22 remains 0/1 accepted as an M2 Rule pending shared-holiday-source verification, primary Gazette/version proof, final integrated CI and independent review. The model does not parse real pleading text or infer the factual truth of an allegation.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 22, lines 1831–1867, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in the supplied transcriptions. No other legal authority is admitted.
 
 ## Source boundary
@@ -55,7 +55,7 @@ The existing Rule 22 model already contained the ordinary/combined summons deadl
 
 Code commit: `0101ed5060f8280eafbfe7184148ea3f5cbce232`. Provenance line-map refresh: `b7ddbdbd8d726e67996b7613aea1f2cdb28bbacd`. Inventory remains 4,952 declarations across eight modules. Final Lean and Pages acceptance for the combined Rule 19/20/22 work is pending.
 
-**Source-proof disposition:** Rule 22 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 22 remains **Partial** pending the listed adversarial, allegation-level, calendar and version-proof work.
+**Source-proof disposition:** Rule 22 and Rule 1 transcriptions and their inline annotations have been reviewed. Implementation coverage is 5/5 numbered subrules; acceptance is 0/1 Rule IDs against the M2 gate. Remaining blockers are the shared-holiday-source audit, primary Gazette/version proof, final CI and independent practitioner review.
 
 
 ## Per-allegation response model — 31 December 2026
