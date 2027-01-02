@@ -1,5 +1,17 @@
 # 2 January 2027 — GN 7648/2026 seat boundaries and transition
 
+## 2 January 2027 — Rule 67 full item-status disposition
+
+The current Rule 67 source has four positions, not three: 67(a) repealed; 67(b) operative; 67(c)(i) operative; and 67(c)(ii) omitted. The model already derived the two operative charges, but did not give item 67(b) an explicit status declaration. Added `rule67ItemBStatus = .operative` and a direct equality witness. The audit and provenance register now enumerate all four positions.
+
+- Rule 67 status witnesses: **4/4**.
+- Rule 67-specific declarations: **11/11**.
+- Existing arithmetic acceptance: positive **3/3**, negative **4/4**, theorems **2/2**.
+- Code: `76e453779f8cf4b00c5ead6b71b710a49c573bdd`.
+- Provenance refresh: `ad353f467eca2abc01ca801a10b06a8f2b8b06e5`; current inventory **5,034 declaration occurrences / 5,032 unique declaration keys**.
+- Lean and Pages validation pending for the exact new code/documentation heads. Rule 67 remains unaccepted until Gazette source/version and independent workflow/review requirements close.
+
+
 - Produced `docs/HIGH_COURT_SEAT_BOUNDARIES_2026.md`: structured Column D jurisdiction summaries for **16/16** gazetted main/local seats across **9/9** Divisions, with printed Gazette page references, principal magisterial districts/sub-districts and express exclusions. Linked the digest from the canonical seat register and local-directive inventory.
 - Added the GN 7648 paragraph 2 trial-roll transition to `lean/LocalDivisionDirectiveModels.lean`: proceedings placed on the trial roll before 1 July 2026 and not concluded before commencement must retain the prior seat allocation. Positive, negative and non-applicable examples added.
 - Code: `57ad9eb5052c6eab7b7ea93a98efe4a15110a4e3`; **Lean #1825 passed** the full eight-module build and unfinished-proof/axiom guard.
