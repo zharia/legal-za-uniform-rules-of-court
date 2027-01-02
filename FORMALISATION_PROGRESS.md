@@ -16,7 +16,7 @@ Code commit: c93c4f489a3d7579b41bcfd0a59bc21545bc9c76. Provenance line-map refre
 
 The supplied Rules transcription has been scanned for pleading-delivery periods. The explicit clocks are now inventoried in the Rule 26 audit: Rule 8(11), Rule 20(1), Rule 22(1), Rule 23(1)(b), Rule 25(1), (4) and (5), with Rule 24(1)'s counterclaim delivered with the plea and therefore inheriting the Rule 22 route. Rule 21 further-particulars periods and Rule 23 notice/cure/set-down periods are distinguished as non-pleading periods. Rule 41A(4)(c)/(5)(b) is recorded as a suspension modifier, not a new deadline.
 
-Added direct Rule 25(5) ten/eleven-court-day boundary tests. Lean #1705 passed; Pages #3256 passed the refreshed 4,915-declaration provenance. The remaining Rule 26 cross-rule gap is date integration of Rule 41A mediation suspension with the affected underlying pleading clocks and the five-day Rule 26 notice; no intra-day conclusion convention is inferred.
+Added direct Rule 25(5) ten/eleven-court-day boundary tests. Lean #1705 passed; Pages #3256 passed the refreshed 4,915-declaration provenance. Rule 26 cross-rule clock integration is now complete: Rule 41A suspension is composed with the underlying pleading clock and five-day notice, and with Rule 25(1)/(4)/(5) automatic-bar clocks. The remaining source gap is original Gazette page-image and complete historical-version proof; no intra-day conclusion convention is inferred.
 
 Code commit: 24624eee74d892e25225f6dec78e4ff2386642f1. Provenance refresh: b7ac72a3b97135a51604361e2c715df04d0f87cc.
 
@@ -62,6 +62,10 @@ Code commits: `00cffc177b4012494be2a61148d25084eb89c809` (deadline boundaries), 
 The existing Rule 22 model already contained the ordinary/combined summons deadline branches, plea/exception alternatives, strike-out-only-with-exception guard, all Rule 22(4) postponement/override/non-extinguished-part/other-order gateways, per-allegation response inventory and detailed Rule 30 consequence theorem. Added the missing direct month-end and invalid-date regressions (28 January–25/26 February 2027; 30 February 2027 rejected), plus direct confessed-and-avoided and non-deemed-admission witnesses. The full test suite now covers each checklist branch; only shared holiday-source verification, primary Gazette/version proof and final independent review remain.
 
 Code commit: `0101ed5060f8280eafbfe7184148ea3f5cbce232`. Provenance line-map refresh: `b7ddbdbd8d726e67996b7613aea1f2cdb28bbacd`. Inventory remains 4,953 declarations across eight modules. Final Lean and Pages acceptance for the combined Rule 19/20/22 work is pending.
+
+## 2 January 2027 — Rule 19 state-notice proposition repair
+
+Lean run #1732 exposed a type-level defect in the new State default-judgment timing witnesses: a computable Bool predicate attempted to decide proposition-valued fields of the notice record. Replaced that representation with the direct Prop implication and conjunction; no classical decision or non-kernel shortcut is used. The five original State/ordinary mediation witnesses remain in place. Code commit: c1da5dd8d7e60b0ca66168e2524a66d91b7e5a29. Provenance now points to the corrected declaration at RuleSpecificModels.lean line 29539 (commit a89c49062245e0e577f66fc336ae1067bb76afe2). Lean #1733 is the acceptance gate; do not count this correction as validated until it passes. Rule 19 remains short of full M2 acceptance for service-method interactions, vacation-crossing/adversarial cases and primary source/version review.
 
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
