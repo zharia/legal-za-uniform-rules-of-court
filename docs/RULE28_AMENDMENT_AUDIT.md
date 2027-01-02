@@ -58,3 +58,8 @@ Added a named Rule 28 amendment fixture with positive witnesses for notice, time
 
 
 **Latest implementation validation:** the integrated Rule 27–29 suite, including the corrected Rule 28 consequential-adjustment boundary, passed the full Lean build and unfinished-proof/axiom guard in [run #52981372798](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52981372798) for `d485dd2ad8842d1567b92ef80318e40997d35b69`. Provenance now includes 4,128 declarations in commit `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`; fresh Pages/source/browser validation is pending.
+
+
+## Rule 28 calendar boundary expansion — 2 January 2027
+
+Added month-end pairs for the four 10-court-day periods and the 15-court-day consequential-adjustment period; cross-year pairs for the 10- and 15-day clocks; leap-day-crossing pairs for both; and public-holiday crossing pairs spanning Human Rights Day, Good Friday and Family Day. Added invalid-date witnesses for all five expiry functions, not merely the objection clock. The tests use the existing shared Rule 1 court-day resolver and do not import Rule 26's seasonal exclusion. The Rule 26/Rule 28 classification remains open as stated above; these tests establish only the Rule 1 court-day calculation. Provenance remains 4,965 declarations.
