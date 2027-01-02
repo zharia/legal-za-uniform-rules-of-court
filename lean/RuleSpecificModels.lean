@@ -45274,7 +45274,7 @@ example : rule37BRegistrarNoticeExpiry { year := 2027, month := 1, day := 28 } =
 example : rule37DiscoveryAfterTrialNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
 example : rule37PlaintiffPretrialNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
 example : rule37DefendantFallbackPretrialNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 2, day := 1 } := by native_decide
-example : rule37ConferenceLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 11, day := 4 } := by native_decide
+example : rule37ConferenceLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 11, day := 3 } := by native_decide
 example : rule37PretrialDocumentsLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 2 } := by native_decide
 example : rule37MinutesLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 11, day := 11 } := by native_decide
 example : rule37BSetDownExpiry { year := 2026, month := 12, day := 17 } = some { year := 2028, month := 12, day := 18 } := by native_decide
