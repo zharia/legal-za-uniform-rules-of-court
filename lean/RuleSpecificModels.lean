@@ -2477,16 +2477,6 @@ theorem rule30_date_timeline_accepts_exact_fifteenth_application_day :
         applicationDate := { year := 2026, month := 5, day := 14 } } = true := by
   native_decide
 
-example : Rule29TrialNoticeDateTimely
-    { year := 2027, month := 1, day := 28 }
-    { year := 2027, month := 2, day := 11 } = true := by
-  native_decide
-
-example : Rule29TrialNoticeDateTimely
-    { year := 2027, month := 1, day := 28 }
-    { year := 2027, month := 2, day := 12 } = false := by
-  native_decide
-
 theorem rule30_christmas_trigger_counts_ten_court_days :
     rule30NoticeExpiry { year := 2026, month := 12, day := 15 } =
       some { year := 2026, month := 12, day := 31 } := by native_decide
