@@ -1,6 +1,6 @@
 # Rule 22 — Plea: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — the 20-court-day plea/exception clock, alternative triggers, pleading-content obligations, reconvention postponement, court-override gateways and Rule 30 irregular-step consequence are represented. Field-level allegation tests and complete adversarial evidence remain open.  
+**Status:** Clause-level implementation and adversarial test coverage complete; independent source/version and shared-holiday-source acceptance remain open. The 20-court-day ordinary/combined triggers, pleading content, per-allegation dispositions, reconvention postponement, all court-order gateways and Rule 30 consequence now have explicit positive/negative witnesses.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 22, lines 1831–1867, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in the supplied transcriptions. No other legal authority is admitted.
 
 ## Source boundary
@@ -39,14 +39,21 @@ Rule 22(1) records inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 
 ## Acceptance evidence still required
 
-- [ ] Add positive/negative witnesses for each Rule 22(1) trigger, both date branches, the plea/exception alternatives and the strike-out-application condition.
-- [ ] Add per-allegation witnesses for admitted, denied, confessed-and-avoided, not-admitted-with-extent, omission/deemed admission, and necessary qualification/explanation.
-- [ ] Add negative witnesses for each Rule 22(4) application/override/non-extinguished-part/other-order condition.
-- [ ] Add an explicit theorem linking each Rule 22(2) or (3) failure to the irregular-step consequence and the other party's Rule 30 route.
-- [ ] Add month-end, cross-year, leap-year, holiday and invalid-date fixtures for the 20-court-day period.
+- [x] Add positive/negative witnesses for each Rule 22(1) trigger, both date branches, the plea/exception alternatives and the strike-out-application condition.
+- [x] Add per-allegation witnesses for admitted, denied, confessed-and-avoided, not-admitted-with-extent, omission/deemed admission, and necessary qualification/explanation; mixed-list completeness and incomplete-evidence countermodels are present.
+- [x] Add negative witnesses for each Rule 22(4) application/override/non-extinguished-part/other-order condition, including missing interested-person application, absent extinguishment, absent postponement, other-defence and missing either-party application.
+- [x] Add explicit aggregate and detailed-predicate theorems linking Rule 22(2)/(3) non-compliance to irregular-step status and the other party's Rule 30 route.
+- [x] Add month-end (28 January–25/26 February), cross-year pleading-season, leap-year, public-holiday and invalid-date fixtures for the 20-court-day period.
 - [ ] Verify shared holiday inputs only against source material already directly indexed in the repository source documentation.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+
+
+## 2 January 2027 — Rule 22 adversarial and date-boundary completion batch
+
+The existing Rule 22 model already contained the ordinary/combined summons deadline branches, plea/exception alternatives, strike-out-only-with-exception guard, all Rule 22(4) postponement/override/non-extinguished-part/other-order gateways, per-allegation response inventory and detailed Rule 30 consequence theorem. Added the missing direct month-end and invalid-date regressions (28 January–25/26 February 2027; 30 February 2027 rejected), plus direct confessed-and-avoided and non-deemed-admission witnesses. The full test suite now covers each checklist branch; only shared holiday-source verification, primary Gazette/version proof and final independent review remain.
+
+Code commit: `0101ed5060f8280eafbfe7184148ea3f5cbce232`. Provenance line-map refresh: `b7ddbdbd8d726e67996b7613aea1f2cdb28bbacd`. Inventory remains 4,952 declarations across eight modules. Final Lean and Pages acceptance for the combined Rule 19/20/22 work is pending.
 
 **Source-proof disposition:** Rule 22 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 22 remains **Partial** pending the listed adversarial, allegation-level, calendar and version-proof work.
 
