@@ -228,14 +228,14 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 | 7 | M7 | 9 Divisions | 0 | **0%** | 0/9 Divisions accepted; circuit districts and per-seat applicability remain open |
 | 8 | M8 | 1 integrated gate | 0 | **0%** | 0/1 integrated gate accepted; blocked by M1–M7 |
 | 9 | M9 | 1 candidate | 0 | **0%** | 0/1 candidate accepted; blocked by M1–M8 |
-| 10 | A1 | 123 instruments | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
-| 11 | A2 | 91 Rule IDs | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
-| 12 | A3 | 1 repository-wide audit | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
-| 13 | A4 | 38 forms | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
-| 14 | A5 | 9 Divisions | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
-| 15 | A6 | 1 whole-product audit | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
-| 16 | A7 | 1 practitioner sign-off | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
-| 17 | A8 | 1 release gate | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 10 | A1 | 123 instruments | 0 | **0%** | 0/123 instruments accepted; blocked until M9 candidate freeze |
+| 11 | A2 | 91 Rule IDs | 0 | **0%** | 0/91 Rule IDs accepted; blocked until M9 candidate freeze |
+| 12 | A3 | 1 repository-wide audit | 0 | **0%** | 0/1 repository-wide audit accepted; blocked until M9 candidate freeze |
+| 13 | A4 | 38 forms | 0 | **0%** | 0/38 forms accepted; blocked until M9 candidate freeze |
+| 14 | A5 | 9 Divisions | 0 | **0%** | 0/9 Divisions accepted; blocked until M9 candidate freeze |
+| 15 | A6 | 1 whole-product audit | 0 | **0%** | 0/1 whole-product audit accepted; blocked until M9 candidate freeze |
+| 16 | A7 | 1 practitioner sign-off | 0 | **0%** | 0/1 practitioner sign-off accepted; blocked until M9 candidate freeze |
+| 17 | A8 | 1 release gate | 0 | **0%** | 0/1 release gate accepted; blocked until A1–A7 pass |
 
 **Status discipline:** use Not started, In progress, Partial, Blocked (with reason), or Complete. Mark Complete only when the exit gate is evidenced by committed artefacts and passing checks. Do not use declaration counts or percentages as proxies for legal completeness.
 
