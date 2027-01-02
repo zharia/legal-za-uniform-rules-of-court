@@ -24526,7 +24526,7 @@ theorem rule65_resident_commissioner_not_appointed_after_substitution
     (hafter : (gregorianOrdinal rule65SubstitutionCommencementDate).getD 0 ≤
       (gregorianOrdinal c.appointmentDate).getD 0) :
     ¬ c.commissionerResidesWithinRepublic := by
-  rcases h with ⟨_, _, _, _, hresidence⟩
+  rcases h with ⟨_, _, _, _, _, hresidence⟩
   exact hresidence.resolve_left (Nat.not_lt.mpr hafter)
 
 /- Rule 66's single canonical model and its opaque Prescription Act gate
