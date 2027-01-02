@@ -45261,6 +45261,41 @@ example : rule37MinutesLatestDate { year := 2027, month := 2, day := 30 } = none
 example : rule37BSetDownExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule37BRegistrarNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rule 37 and 37B positive calendar matrix: month-end, year rollover,
+    leap-day and Easter/public-holiday crossings for all eight date functions. -/
+example : rule37DiscoveryAfterTrialNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule37PlaintiffPretrialNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule37DefendantFallbackPretrialNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 3, day := 11 } := by native_decide
+example : rule37ConferenceLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2026, month := 12, day := 14 } := by native_decide
+example : rule37PretrialDocumentsLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 1, day := 14 } := by native_decide
+example : rule37MinutesLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2026, month := 12, day := 22 } := by native_decide
+example : rule37BSetDownExpiry { year := 2027, month := 1, day := 28 } = some { year := 2029, month := 1, day := 29 } := by native_decide
+example : rule37BRegistrarNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 3, day := 11 } := by native_decide
+example : rule37DiscoveryAfterTrialNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule37PlaintiffPretrialNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule37DefendantFallbackPretrialNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 2, day := 1 } := by native_decide
+example : rule37ConferenceLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 11, day := 4 } := by native_decide
+example : rule37PretrialDocumentsLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 2 } := by native_decide
+example : rule37MinutesLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 11, day := 11 } := by native_decide
+example : rule37BSetDownExpiry { year := 2026, month := 12, day := 17 } = some { year := 2028, month := 12, day := 18 } := by native_decide
+example : rule37BRegistrarNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 2, day := 1 } := by native_decide
+example : rule37DiscoveryAfterTrialNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule37PlaintiffPretrialNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule37DefendantFallbackPretrialNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 4, day := 11 } := by native_decide
+example : rule37ConferenceLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 1, day := 17 } := by native_decide
+example : rule37PretrialDocumentsLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 2, day := 14 } := by native_decide
+example : rule37MinutesLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 1, day := 24 } := by native_decide
+example : rule37BSetDownExpiry { year := 2028, month := 2, day := 28 } = some { year := 2030, month := 2, day := 28 } := by native_decide
+example : rule37BRegistrarNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 4, day := 11 } := by native_decide
+example : rule37DiscoveryAfterTrialNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule37PlaintiffPretrialNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule37DefendantFallbackPretrialNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 5, day := 4 } := by native_decide
+example : rule37ConferenceLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 2, day := 3 } := by native_decide
+example : rule37PretrialDocumentsLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 3 } := by native_decide
+example : rule37MinutesLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 2, day := 10 } := by native_decide
+example : rule37BSetDownExpiry { year := 2027, month := 3, day := 17 } = some { year := 2029, month := 3, day := 19 } := by native_decide
+example : rule37BRegistrarNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 5, day := 4 } := by native_decide
+
 /-! Rule 35–36 complete positive calendar matrix: month-end, year rollover,
     leap-day and Easter/public-holiday crossing for every forward resolver. -/
 example : rule35DiscoveryExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 25 } := by native_decide
