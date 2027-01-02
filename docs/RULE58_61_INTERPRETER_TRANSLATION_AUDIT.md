@@ -22,7 +22,9 @@ Rule60(1)'s sworn route now requires an accompanying translation that has actual
 
 Rule60(3)'s alternative route is deliberately not made dependent on Rule59 admission when no sworn translation is used. It still requires actual judicial admission, the no-sworn-translator or interests-of-justice/expense/inconvenience/delay ground, and a competent person who certifies correctness. The court's power remains discretionary; a qualifying ground does not compel admission.
 
-Remaining work: test both alternative grounds independently and their source phrasing, all translation and admissibility interactions, exact amendment/source version and independent review.
+The alternative grounds are now tested independently. One positive witness admits a competent, correct alternative translator on the interests-of-justice-not-required plus expense/inconvenience/delay route without relying on unavailability of a sworn translator. Negative witnesses reject that route when the expense/inconvenience/delay condition is absent or the alternative translator is not competent. The existing no-sworn-translator route remains independently tested. These are three additional executable witnesses; the source interpretation and evidentiary interaction remain subject to clause-level review.
+
+Remaining work: reconcile the exact phrasing and scope of both alternative grounds against the supplied Rule 60 text, all translation/admissibility interactions, amendment/source version and independent review.
 
 ## Rule 61(1)–(3): interpreter service, inquiry discretion and costs
 
@@ -40,3 +42,8 @@ Remaining work: refine the three distinct understanding actors, pre-employment i
 - Pages, source-consistency and browser checks have not yet been rerun for this documentation head.
 
 Rules58–61 remain **Partial**. Compilation and provenance do not certify legal source completeness or substitute for independent review.
+
+
+## Rule 60(3) independent alternative-ground regression — 2 January 2027
+
+Added three Lean witnesses proving that the no-sworn-translator route is not a prerequisite to the distinct interests-of-justice/expense/inconvenience/delay route, and that the latter fails without its expense/inconvenience/delay condition or a competent alternative translator. The model still requires actual court admission and certification of correctness; it does not turn the court's discretion into a duty. Code commit 7dc1f1e03f930caf665fd31aaadf417faaf993e4; provenance line refresh f7bac6a8228c10cc1946c2c71a2fcce979f2164f. Lean and Pages validation pending.
