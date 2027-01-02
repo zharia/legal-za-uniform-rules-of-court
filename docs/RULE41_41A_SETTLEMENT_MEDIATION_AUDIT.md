@@ -33,4 +33,9 @@ The code head \`96132473621ed53f476959245ca775931b9b48ce\` passed the full eight
 
 ## Rule 41A and Rule 45 invalid-date coverage — 2 January 2027
 
-Added invalid trigger-date rejection for all three Rule 41A date functions (mediation completion, post-mediation joint minute and extension notice) and all three Rule 45 movable-execution date functions (earliest sale, ordinary sheriff notice and second-sale notice). Each rejects 30 February 2027. Positive boundary matrices and full source/version and independent review remain open. Code commit: `3d3e1615e8c8e5a633e85eedc36770e113c261c9`; integrated Lean validation pending.
+Added invalid trigger-date rejection for all three Rule 41A date functions (mediation completion, post-mediation joint minute and extension notice) and all three Rule 45 movable-execution date functions (earliest sale, ordinary sheriff notice and second-sale notice). Each rejects 30 February 2027. All three Rule41A and all three Rule45 date functions now have month-end, cross-year, leap-day and Easter/public-holiday positive boundary tests in addition to invalid-date rejection. Full source/version and independent review remain open. Code commit: `3d3e1615e8c8e5a633e85eedc36770e113c261c9`; integrated Lean validation pending.
+
+
+## Rule 41A and Rule 45 complete date matrix — 2 January 2027
+
+Added 24 positive calendar examples across the three Rule 41A functions (30-day mediation completion and both five-day post-mediation/extension notices) and three Rule 45 functions (15-day minimum before movable sale, 15-day sheriff notice and 10-day second-sale notice). Each resolver is tested at month-end, year rollover, leap-day and Easter/public-holiday boundaries. Six invalid-date rejections remain alongside these tests. Code commit: `515eee8b91028871f8db01575d3146bcfde1629a`; integrated Lean validation pending.
