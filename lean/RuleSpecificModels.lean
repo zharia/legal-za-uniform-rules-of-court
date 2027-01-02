@@ -14365,6 +14365,16 @@ def Rule29TrialNoticeDateTimely
   | some deadline => gregorianDateOnOrBefore noticeDeliveryDate deadline
   | none => false
 
+example : Rule29TrialNoticeDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 11 } = true := by
+  native_decide
+
+example : Rule29TrialNoticeDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 12 } = false := by
+  native_decide
+
 structure Rule29PleadingsClosureFacts where
   partiesJoinedIssue : Prop
   noNewMatterAlleged : Prop
