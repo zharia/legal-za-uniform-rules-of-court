@@ -11638,7 +11638,8 @@ theorem rule24_joining_other_persons_leave_is_discretionary :
 
 structure Rule24ReconventionClaim where
   defendantCounterclaims : Prop
-  claimMaterialFactsComplyWithRules18And20 : Prop
+  rule18ParticularsCompliant : Prop
+  rule20ParticularsCompliant : Prop
   deliveredWithPlea : Prop
   plaintiffAgreesToLaterDelivery : Prop
   plaintiffRefusesLaterDelivery : Prop
@@ -11673,7 +11674,8 @@ def Rule24TitleCompliant (r : Rule24ReconventionClaim) : Prop :=
 
 def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
   r.defendantCounterclaims ∧
-    r.claimMaterialFactsComplyWithRules18And20 ∧
+    r.rule18ParticularsCompliant ∧
+    r.rule20ParticularsCompliant ∧
     Rule24DeliveryPermitted r ∧
     Rule24DocumentFormatCompliant r ∧
     Rule24TitleCompliant r ∧
@@ -11683,7 +11685,8 @@ def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
 
 def rule24ReconventionFixture : Rule24ReconventionClaim where
   defendantCounterclaims := True
-  claimMaterialFactsComplyWithRules18And20 := True
+  rule18ParticularsCompliant := True
+  rule20ParticularsCompliant := True
   deliveredWithPlea := True
   plaintiffAgreesToLaterDelivery := False
   plaintiffRefusesLaterDelivery := False
@@ -11798,13 +11801,31 @@ example : ¬ Rule24ReconventionCompliant
 
 example : ¬ Rule24ReconventionCompliant
     { rule24ReconventionFixture with
-      claimMaterialFactsComplyWithRules18And20 := False } := by
+      rule18ParticularsCompliant := False } := by
   simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
     Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
 
 example : ¬ Rule24ReconventionCompliant
     { rule24ReconventionFixture with
       separatelyDocumentedOrClearlyHeaded := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      rule18ParticularsCompliant := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      rule20ParticularsCompliant := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      partyNamesOrDescriptionsRepeated := False } := by
   simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
     Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
 
