@@ -5500,3 +5500,10 @@ The Rule 65 model has been corrected at the semantic level, not merely renamed. 
 **Measured implementation:** 5/5 textual requirements represented; 6/6 appointment/date examples; 4/4 registrar-duty examples; 2/2 derived-consequence examples; 2/2 integrated examples; 3/3 theorems. Total direct examples across two modules: 14/14. Rule-specific declarations: 10, indexed in the 50-declaration Rule 63–67A provenance group. Full Rule acceptance remains 0/1 until source/version proof, appointment-record authentication, operational registry evidence and independent review are complete.
 
 **Validation:** the full eight-module Lean build passed in run #1808 on code head d082e36a397885dde403ac352bf7e041c115a90a. Provenance at 8d9a8c46794bb6fa7b8e79073dcca0044309d1c3 reconciles 4,996 declaration occurrences / 4,994 unique keys. Pages validation for the new semantic model and refreshed documentation is pending.
+
+
+## Rule 67 current court-fee model — 2 January 2027
+
+Added a typed claim model for the operative fee items in the supplied Rule 67 transcription: R2.00 per registrar certificate on certified copies (item 67(b)) and R2.20 per A4 photocopy page or part of a registrar-made order (item 67(c)(i)). Item 67(a) is explicitly marked repealed; item 67(c)(ii) is explicitly marked omitted. Claimed amounts are derived from integer counts of chargeable units rather than caller-selected rates. Added three item-status witnesses, three positive quantity examples, four negative under-/overcharge examples and two arithmetic theorems. Rule 67 audit: 10/10 declarations indexed; 10/10 examples and proofs represented in the formalisation; full Rule acceptance remains 0/1 pending Gazette page-image/version proof, full clause audit, registrar workflow evidence and independent review.
+
+Implementation: 90704af887c160f1c360378b2988b915d51030f1. Provenance: 5a89b444908d5ba58a6a33e4e9405c9d4788e61f; exact current inventory 5,006 declaration occurrences / 5,004 unique keys across eight modules. Lean run #1809 and Pages run after the latest provenance/documentation commits are the acceptance gates; no success is claimed until they complete.
