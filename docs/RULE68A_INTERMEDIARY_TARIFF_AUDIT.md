@@ -8,7 +8,7 @@
 
 | Clause | Required condition | Model disposition |
 |---|---|---|
-| Opening scope | Intermediary appointed under section 37A(1), appearing in non-criminal proceedings, not in full-time State employment | Appointment and non-full-time State-employment gates are required by the appearance-fee predicate; separate rate predicates remain opaque |
+| Opening scope | Intermediary appointed under section 37A(1), appearing in non-criminal proceedings, not in full-time State employment | All three scope conditions are explicit in the appearance-fee predicate; a negative witness rejects criminal proceedings; Public Service rates remain opaque |
 | 68A(1)(a) | R210 per hour or part, capped at R1,680 per day | Exact integer-cent daily fee is calculated and capped |
 | 68A(1)(b) | Count from the beginning of the required appearance hour to the end of the hour in which excused | Replaced caller-supplied hour count with a derived clock-hour block calculation |
 | 68A(2)(a)(i) | Public transport: least expensive fare along shortest route for each actually and necessarily taken journey | Positive/negative route and journey tests |
@@ -42,10 +42,10 @@ It rejects reversed times and values outside the same-day minute range. The per-
 ## Quantitative disposition
 
 - Textual clause markers: **12/12 represented (100%)**.
-- New clock-hour edge cases: **5/5 direct witnesses**, plus **2/2 exact boundary function examples**.
+- New clock-hour edge cases: **5/5 direct clock-hour witnesses**, plus **2/2 exact boundary function examples**; scope: **1/1 negative criminal-proceedings witness**.
 - Rule 68A acceptance milestone: **not accepted**. Gazette page-image/version proof, rate evidence where it exists in the permitted corpus, exhaustive independent review and practitioner review remain open.
 
 ## Change record
 
-Code: `ece64e3d3ae2093e1da74759f1626c1e789efa85` (clock-hour calculation), `7683a71028b3f15deb2c6f44facca6a175154166` (declaration scanner alignment), `5c4763b97b46ec9013aff4bf00df203a08909c76` (exact-boundary witnesses).  
-Provenance refresh and integrated Lean/Pages validation pending.
+Code: `ece64e3d3ae2093e1da74759f1626c1e789efa85` (clock-hour calculation), `7683a71028b3f15deb2c6f44facca6a175154166` (declaration scanner alignment), `5c4763b97b46ec9013aff4bf00df203a08909c76` (exact-boundary witnesses), `7e21b267608fe8bb30c90f890775b298039a3f76` (non-criminal scope gate) and `1ae4b6cd948109c266e363da6b0ef521cf09ddbe` (theorem projection repair).  
+Latest provenance group reconciliation: `c65cc0c1cf29354ddf2ce9eeeaff67403fbe9d55`. Full Lean and Pages validation of the current code/documentation heads remains pending.
