@@ -1,5 +1,17 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 24 particulars separation and Rule 27 remedy alternatives
+
+- **Rule 24 implementation:** split the combined Rules 18/20 particulars proposition into two independently testable predicates; added independent negative witnesses for each, and a positive witness confirming that repeating party names/descriptions is permitted just as omitting them is. Existing negative witnesses continue to cover no permitted delivery route, plaintiff refusal without court permission, defective heading, missing title and omitted subsequent title.
+- **Rule 27 implementation:** replaced the combined variation/cancellation outcome with separate recall, variation and cancellation branches. Court terms are optional; where imposed, compliance is required. Added witnesses for variation alone, cancellation alone, recall with complied-with terms, and cancellation with uncomplied-with terms.
+- **Rule 24 proof repair:** the first build (#1742) failed because the old Rule 24 theorem projections still referred to the former combined Rules 18/20 field and the old conjunction shape. Corrected the theorem return type and all affected tuple projections in commit bc6e89afbf8ddb375a0d8e371f56496bdebf7c40.
+- **Code commits:** Rule 24 field split a5bbbdccd96facce23b0346ed41fc7f684ca5b72; Rule 27 remedy alternatives 3e080932c5fbd16f3a4858f38713a46a5c3f255d; Rule 24 proof repair bc6e89afbf8ddb375a0d8e371f56496bdebf7c40.
+- **Provenance:** RuleSpecificModels declaration line references refreshed in e9e5a74703ddc280ad98a3e181c5ca6771d0cf93. Declaration count is unchanged; the changes add anonymous test examples and modify existing structures/predicates.
+- **Validation:** #1742 failed on the stale Rule 24 projections; this failure is recorded, not hidden. #1743 is validating the Rule 27 change. #1744 is queued for the corrected Rule 24 proof head. Pages #3359 and #3360 passed provenance/source/browser checks; #3361 passed the Rule 24 audit update. Pages #3362 is running for the Rule 27 audit update.
+- **Remaining Rule 24 work:** compositional link from a non-compliant reconvention claim to the Rule 30 notice/cure/application admissibility model.
+- **Remaining Rule 27 work:** explicit typed coverage of the three time-limit origins (Rules, court order, extension/abridgement order), then source/version and independent review.
+
+
 ## 2 January 2027 — Rule 69 quarter-hour tariff arithmetic
 
 Added a typed charge-kind vocabulary and a typed quarter-hour charge record for subsequent opposed-application days, unopposed applications and each of the six Rule 69(8)(3) work categories. The calculator rounds any positive number of elapsed minutes upward to complete 15-minute units. Unopposed applications apply the tariff's one-hour minimum as at least four units, without inventing a monetary rate for item 3. Regressions cover 1, 15, 16, 30, 31, 60 and 61 minutes, correct and underclaimed units, and the unopposed minimum. Five declarations were added to the Rule 69 semantic group; provenance is refreshed to 4,952 declarations.
