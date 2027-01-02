@@ -12829,6 +12829,21 @@ example : Rule25CourtDaysElapsed 5 10
   native_decide
 
 example : Rule25CourtDaysElapsed 1 15
+    { year := 2027, month := 2, day := 30 }
+    { year := 2027, month := 3, day := 23 } = false := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 4 10
+    { year := 2027, month := 2, day := 30 }
+    { year := 2027, month := 3, day := 15 } = false := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 5 10
+    { year := 2027, month := 2, day := 30 }
+    { year := 2027, month := 3, day := 15 } = false := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 1 15
     { year := 2026, month := 12, day := 10 }
     { year := 2027, month := 2, day := 1 } = false := by
   native_decide
