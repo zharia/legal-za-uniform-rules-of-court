@@ -45261,6 +45261,18 @@ example : rule37MinutesLatestDate { year := 2027, month := 2, day := 30 } = none
 example : rule37BSetDownExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule37BRegistrarNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rule 43 respondent-reply and hearing-notice boundary matrix. -/
+example : rule43RespondentReplyExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule43RespondentReplyExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule43RespondentReplyExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule43RespondentReplyExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule43HearingNoticeLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 1, day := 14 } := by native_decide
+example : rule43HearingNoticeLatestDate { year := 2026, month := 12, day := 17 } = some { year := 2026, month := 12, day := 2 } := by native_decide
+example : rule43HearingNoticeLatestDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 2, day := 14 } := by native_decide
+example : rule43HearingNoticeLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 3 } := by native_decide
+example : rule43RespondentReplyExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule43HearingNoticeLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+
 /-! Rule 37 and 37B positive calendar matrix: month-end, year rollover,
     leap-day and Easter/public-holiday crossings for all eight date functions. -/
 example : rule37DiscoveryAfterTrialNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
