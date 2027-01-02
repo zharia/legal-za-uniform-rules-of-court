@@ -21500,6 +21500,61 @@ example : ¬ Rule60TranslationCompliant
   simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
     Rule60AlternativeTranslationPermitted]
 
+/-! Rule 60(3) independent alternative-ground regression. The no-sworn-
+    translator route and the interests-of-justice plus expense/inconvenience/
+    delay route are alternatives, not cumulative requirements. -/
+
+example : Rule60TranslationCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := False
+      swornTranslatorCertifiesCorrectness := False
+      swornTranslationProduced := False
+      swornTranslationPrimaFacieCorrect := False
+      swornTranslationAdmissibleUponProduction := False
+      noSwornTranslatorAvailable := False
+      interestsOfJusticeDoNotRequireSwornTranslation := True
+      expenseInconvenienceOrDelayGround := True
+      alternativeTranslatorCompetentToCourtSatisfaction := True
+      alternativeTranslatorCertifiesCorrectness := True
+      courtAdmitsAlternativeTranslation := True } := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
+
+example : ¬ Rule60TranslationCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := False
+      swornTranslatorCertifiesCorrectness := False
+      swornTranslationProduced := False
+      swornTranslationPrimaFacieCorrect := False
+      swornTranslationAdmissibleUponProduction := False
+      noSwornTranslatorAvailable := False
+      interestsOfJusticeDoNotRequireSwornTranslation := True
+      expenseInconvenienceOrDelayGround := False
+      alternativeTranslatorCompetentToCourtSatisfaction := True
+      alternativeTranslatorCertifiesCorrectness := True
+      courtAdmitsAlternativeTranslation := True } := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
+
+example : ¬ Rule60TranslationCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := False
+      swornTranslatorCertifiesCorrectness := False
+      swornTranslationProduced := False
+      swornTranslationPrimaFacieCorrect := False
+      swornTranslationAdmissibleUponProduction := False
+      noSwornTranslatorAvailable := False
+      interestsOfJusticeDoNotRequireSwornTranslation := True
+      expenseInconvenienceOrDelayGround := True
+      alternativeTranslatorCompetentToCourtSatisfaction := False
+      alternativeTranslatorCertifiesCorrectness := True
+      courtAdmitsAlternativeTranslation := True } := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
+
 structure Rule61InterpreterUse where
   evidenceGivenInLanguageNotSufficientlyUnderstood : Prop
   interpreterCompetentInLanguagesConcerned : Prop
