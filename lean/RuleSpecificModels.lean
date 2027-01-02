@@ -13278,7 +13278,15 @@ theorem rule27_court_extension_order_requires_notice_and_good_cause
     (hextension : a.courtGrantsExtensionOrAbridgement) :
     ¬ a.partiesAgreeToTimeRelief ∧ Rule27TimeLimitSourceInScope a.timeLimitSource ∧
       a.noticeOfApplication ∧ a.goodCauseShown :=
-  h hextension
+  (h hextension).1
+
+theorem rule27_extension_order_enforces_terms_only_when_imposed
+    (a : Rule27ExtensionApplication)
+    (h : Rule27TimeReliefOrderCompliant a)
+    (hextension : a.courtGrantsExtensionOrAbridgement)
+    (hterms : a.courtImposesTerms) :
+    a.courtTermsComplied :=
+  (h hextension).2 hterms
 
 def Rule27TimeReliefNormativeForce : NormativeForce := .discretionary
 
