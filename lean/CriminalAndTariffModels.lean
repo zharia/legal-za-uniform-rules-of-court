@@ -1550,7 +1550,6 @@ def rule70TariffCatalogue : List Rule70TariffEntry :=
   , { code := "D4", tariffSection := .D, description := "Historical Section D item 4; deleted by GN R.1157/2020 with effect from 1 December 2020 (not a current tariff entry)", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .deletedByAmendment, sourceTextOmitted := false }
   , { code := "D5", tariffSection := .D, description := "Reasonable testimony procurement and witness attendance expenses, subject to stated proviso", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .actualOrDiscretionary, sourceTextOmitted := false }
   , { code := "D6", tariffSection := .D, description := "15 percent increase where a Rule 67A(4)(a) costs order applies and is allowed at taxation", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .percentageIncreaseByCostsOrder, sourceTextOmitted := false }
-  , { code := "D7", tariffSection := .D, description := "Uploading documents onto an online portal, per page", attorneyFeeCents := some 200, candidateAttorneyFeeCents := none, feeUnit := .page, sourceTextOmitted := false }
   , { code := "E1", tariffSection := .E, description := "Drawing bill of costs, necessary copies and attending settlement", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .percentageOfAttorneyFees, sourceTextOmitted := false }
   , { code := "E2", tariffSection := .E, description := "Arranging/attending taxation and obtaining consent: 11 percent first R10,000; 6 percent next R10,000; 3 percent balance", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .progressivePercentageTiers, sourceTextOmitted := false }
   , { code := "E3", tariffSection := .E, description := "External bill drafting certificate and taxing-officer refusal/remuneration-denial powers", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .actualOrDiscretionary, sourceTextOmitted := false }
@@ -1756,7 +1755,7 @@ theorem rule70_taxation_tiers_each_cover_ten_thousand_rand :
       rule70TaxationSecondThresholdCents) = (1000000, 1000000) := rfl
 
 theorem rule70_tariff_catalogue_has_twenty_eight_entries :
-    rule70TariffCatalogue.length = 28 := by decide
+    rule70TariffCatalogue.length = 27 := by decide
 
 theorem rule70_tariff_catalogue_has_no_unresolved_source_omissions :
     (rule70TariffCatalogue.filter (fun entry => entry.sourceTextOmitted)).map
@@ -1822,12 +1821,29 @@ def updateRule70TariffEntry2025 (entry : Rule70TariffEntry) : Rule70TariffEntry 
     sourceTextOmitted := entry.sourceTextOmitted }
 
 def rule70TariffCatalogueEffective2025 : List Rule70TariffEntry :=
-  rule70TariffCatalogue.map updateRule70TariffEntry2025
+  (rule70TariffCatalogue.map updateRule70TariffEntry2025) ++
+    [ { code := "D7"
+        tariffSection := .D
+        description := "Uploading documents onto an online portal, per page"
+        attorneyFeeCents := some 200
+        candidateAttorneyFeeCents := none
+        feeUnit := .page
+        sourceTextOmitted := false } ]
 
 theorem rule70_effective_2025_tariff_preserves_catalogue_size :
     rule70TariffCatalogueEffective2025.length = 28 := by
   simp [rule70TariffCatalogueEffective2025,
     rule70_tariff_catalogue_has_twenty_eight_entries]
+
+/-- GN R.6753/2025 introduces the portal-upload item; it is not part of the
+    4 July 2025 base catalogue. -/
+theorem rule70_july_2025_base_has_no_portal_upload_entry :
+    (rule70TariffCatalogue.filter (fun entry => entry.code == "D7")).length = 0 := by
+  decide
+
+theorem rule70_november_2025_catalogue_adds_exactly_one_portal_upload_item :
+    (rule70TariffCatalogueEffective2025.filter
+      (fun entry => entry.code == "D7")).length = 1 := by decide
 
 
 
