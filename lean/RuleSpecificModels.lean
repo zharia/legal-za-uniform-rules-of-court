@@ -13227,9 +13227,21 @@ example : ¬ Rule26OtherPleadingAutomaticBar
     Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
     Rule26PleadingDeadlineExceeded, rule26Rule20OtherPleadingFixture] <;> native_decide
 
+inductive Rule27TimeLimitSource where
+  | prescribedByTheseRules
+  | fixedByCourtOrder
+  | fixedByExtensionOrAbridgementOrder
+  | outsideScope
+  deriving DecidableEq, Repr
+
+def Rule27TimeLimitSourceInScope (source : Rule27TimeLimitSource) : Prop :=
+  match source with
+  | .outsideScope => False
+  | _ => True
+
 structure Rule27ExtensionApplication where
   partiesAgreeToTimeRelief : Prop
-  timeLimitWithinRuleOrCourtOrderScope : Prop
+  timeLimitSource : Rule27TimeLimitSource
   noticeOfApplication : Prop
   goodCauseShown : Prop
   applicationAfterOriginalExpiry : Prop
@@ -13246,7 +13258,7 @@ structure Rule27ExtensionApplication where
   courtOrJudgeDirectsRuleNeedNotBeServedAgain : Prop
 
 def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
-  ¬ a.partiesAgreeToTimeRelief ∧ a.timeLimitWithinRuleOrCourtOrderScope ∧
+  ¬ a.partiesAgreeToTimeRelief ∧ Rule27TimeLimitSourceInScope a.timeLimitSource ∧
     a.noticeOfApplication ∧ a.goodCauseShown
 
 theorem rule27_party_agreement_excludes_rule27_one_court_route
@@ -13262,7 +13274,7 @@ theorem rule27_court_extension_order_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
     (h : Rule27TimeReliefOrderCompliant a)
     (hextension : a.courtGrantsExtensionOrAbridgement) :
-    ¬ a.partiesAgreeToTimeRelief ∧ a.timeLimitWithinRuleOrCourtOrderScope ∧
+    ¬ a.partiesAgreeToTimeRelief ∧ Rule27TimeLimitSourceInScope a.timeLimitSource ∧
       a.noticeOfApplication ∧ a.goodCauseShown :=
   h hextension
 
@@ -13355,7 +13367,7 @@ theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
 
 example : Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := True
@@ -13376,7 +13388,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
 
 example : Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := True
@@ -13397,7 +13409,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
 
 example : Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := True
@@ -13418,7 +13430,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
 
 example : ¬ Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := True
@@ -13437,13 +13449,51 @@ example : ¬ Rule27ExpiryConsequencesAdjustmentCompliant
     Rule27ExpiryConsequencesAdjustmentAvailable,
     Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
 
+example : Rule27TimeReliefPermitted
+    { partiesAgreeToTimeRelief := False
+      timeLimitSource := .fixedByCourtOrder
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+      courtCancelsExpiryConsequences := False
+      courtImposesTerms := False
+      courtTermsComplied := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
+
+example : Rule27TimeReliefPermitted
+    { partiesAgreeToTimeRelief := False
+      timeLimitSource := .fixedByExtensionOrAbridgementOrder
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesExpiryConsequences := False
+      courtCancelsExpiryConsequences := False
+      courtImposesTerms := False
+      courtTermsComplied := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefPermitted, Rule27TimeLimitSourceInScope]
+
 /-! Rule 27 adversarial witnesses: the court route is not available where
     agreement exists, or where any statutory gateway condition is absent. -/
 
 example :
     ¬ Rule27TimeReliefPermitted
       { partiesAgreeToTimeRelief := True
-        timeLimitWithinRuleOrCourtOrderScope := True
+        timeLimitSource := .prescribedByTheseRules
         noticeOfApplication := True
         goodCauseShown := True
         applicationAfterOriginalExpiry := False
@@ -13463,7 +13513,7 @@ example :
 example :
     ¬ Rule27TimeReliefPermitted
       { partiesAgreeToTimeRelief := False
-        timeLimitWithinRuleOrCourtOrderScope := False
+        timeLimitSource := .outsideScope
         noticeOfApplication := True
         goodCauseShown := True
         applicationAfterOriginalExpiry := False
@@ -13483,7 +13533,7 @@ example :
 example :
     ¬ Rule27TimeReliefPermitted
       { partiesAgreeToTimeRelief := False
-        timeLimitWithinRuleOrCourtOrderScope := True
+        timeLimitSource := .prescribedByTheseRules
         noticeOfApplication := False
         goodCauseShown := True
         applicationAfterOriginalExpiry := False
@@ -13503,7 +13553,7 @@ example :
 example :
     ¬ Rule27TimeReliefPermitted
       { partiesAgreeToTimeRelief := False
-        timeLimitWithinRuleOrCourtOrderScope := True
+        timeLimitSource := .prescribedByTheseRules
         noticeOfApplication := True
         goodCauseShown := False
         applicationAfterOriginalExpiry := False
@@ -13523,7 +13573,7 @@ example :
 example :
     ¬ Rule27CondonationPermitted
       { partiesAgreeToTimeRelief := False
-        timeLimitWithinRuleOrCourtOrderScope := True
+        timeLimitSource := .prescribedByTheseRules
         noticeOfApplication := True
         goodCauseShown := True
         applicationAfterOriginalExpiry := False
@@ -13545,7 +13595,7 @@ example :
 
 example : Rule27TimeReliefPermitted
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := False
@@ -13564,7 +13614,7 @@ example : Rule27TimeReliefPermitted
 
 example : Rule27ExpiryConsequencesAdjustmentCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := True
@@ -13585,7 +13635,7 @@ example : Rule27ExpiryConsequencesAdjustmentCompliant
 
 example : Rule27CondonationOrderCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := False
@@ -13604,7 +13654,7 @@ example : Rule27CondonationOrderCompliant
 
 example : Rule27RuleNisiRevivalOrderCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := False
@@ -13623,7 +13673,7 @@ example : Rule27RuleNisiRevivalOrderCompliant
 
 example : ¬ Rule27RuleNisiRevivalOrderCompliant
     { partiesAgreeToTimeRelief := False
-      timeLimitWithinRuleOrCourtOrderScope := True
+      timeLimitSource := .prescribedByTheseRules
       noticeOfApplication := True
       goodCauseShown := True
       applicationAfterOriginalExpiry := False
