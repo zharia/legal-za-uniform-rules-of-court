@@ -25291,15 +25291,15 @@ structure Rule68Item12FeeClaim where
 def Rule68Item12FeeClaimCompliant (c : Rule68Item12FeeClaim) : Prop :=
   c.units > 0 ∧
     match c.kind with
-    | .registration => c.amountCents = c.units * 1600
-    | .service => c.amountCents = c.units * 9900
+    | .registration => c.amountCents = c.units * 1700
+    | .service => c.amountCents = c.units * 10500
     | .separateDocument =>
         (¬ c.documentMentionedOrAnnexed) ∧
         (¬ c.criminalProcess) ∧
-        c.amountCents = c.units * 1600
+        c.amountCents = c.units * 1700
     | .attemptedService =>
-        (c.multipleDocumentsSamePerson ∧ c.amountCents = 7400) ∨
-          (¬ c.multipleDocumentsSamePerson ∧ c.amountCents = c.units * 7400)
+        (c.multipleDocumentsSamePerson ∧ c.amountCents = 7800) ∨
+          (¬ c.multipleDocumentsSamePerson ∧ c.amountCents = c.units * 7800)
 
 theorem rule68_sheriff_account_taxation_request_within_ninety_days
     (t : Rule68SheriffTariffApplication)
@@ -26821,49 +26821,49 @@ theorem rule14_entity_kind_matches_partnership_or_firm_flag
 example : Rule68Item12FeeClaimCompliant
     { kind := .registration, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
-      amountCents := 3200 } := by
+      amountCents := 3400 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .registration, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
-      amountCents := 3100 } := by
+      amountCents := 3300 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .service, units := 3, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
-      amountCents := 29700 } := by
+      amountCents := 31500 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
-      amountCents := 3200 } := by
+      amountCents := 3400 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 1, criminalProcess := False,
       documentMentionedOrAnnexed := True, multipleDocumentsSamePerson := False,
-      amountCents := 1600 } := by
+      amountCents := 1700 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 1, criminalProcess := True,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
-      amountCents := 1600 } := by
+      amountCents := 1700 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .attemptedService, units := 4, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
-      amountCents := 7400 } := by
+      amountCents := 7800 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .attemptedService, units := 4, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
-      amountCents := 29600 } := by
+      amountCents := 31200 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
 
@@ -26888,7 +26888,7 @@ def Rule68Item3TravelClaimCompliant (t : Rule68Item3TravelClaim) : Prop :=
           t.forwardAndReturnClosestCourthouseDistanceKmOrPart) →
       t.billableDistanceKmOrPart =
         t.forwardAndReturnClosestCourthouseDistanceKmOrPart) ∧
-    t.amountCents = t.billableDistanceKmOrPart * 750
+    t.amountCents = t.billableDistanceKmOrPart * 800
 
 structure Rule68Item3SharedJourneyAllocation where
   multipleProcessesCapableOfServiceOnSameJourney : Prop
@@ -27038,16 +27038,16 @@ structure Rule68Item5aFeeClaim where
 def Rule68Item5aFeeClaimCompliant (c : Rule68Item5aFeeClaim) : Prop :=
   match c.kind with
   | .personalArrest =>
-      c.personsArrested > 0 ∧ c.amountCents = c.personsArrested * 12400
+      c.personsArrested > 0 ∧ c.amountCents = c.personsArrested * 13200
   | .subsequentCustodyConveyance =>
       c.subsequentCustodyHoursOrParts > 0 ∧
-        c.amountCents = c.subsequentCustodyHoursOrParts * 14800
+        c.amountCents = c.subsequentCustodyHoursOrParts * 15700
   | .attachment =>
-      c.attachmentsMade > 0 ∧ c.amountCents = c.attachmentsMade * 12400
+      c.attachmentsMade > 0 ∧ c.amountCents = c.attachmentsMade * 13200
   | .attachmentWithdrawalOrSuspension =>
       c.attachmentsWithdrawnOrSuspended > 0 ∧
         c.attachmentsWithdrawnOrSuspended ≤ c.attachmentsMade ∧
-        c.amountCents = c.attachmentsWithdrawnOrSuspended * 3500
+        c.amountCents = c.attachmentsWithdrawnOrSuspended * 3700
 
 /-! ## Rule 68 tariff item 5(b) — ejectment time and expenses -/
 
@@ -27062,71 +27062,71 @@ def Rule68Item5bEjectmentFeeClaimCompliant
   (c.reasonableNecessaryExpensesCents = 0 ∨
     c.expensesAreReasonableAndNecessary) ∧
     c.amountCents =
-      34200 + c.additionalHalfHourOrPartUnits * 15800 +
+      36200 + c.additionalHalfHourOrPartUnits * 16700 +
         c.reasonableNecessaryExpensesCents
 
 example : Rule68Item5aFeeClaimCompliant
     { kind := .personalArrest, personsArrested := 2,
       subsequentCustodyHoursOrParts := 0, attachmentsMade := 0,
-      attachmentsWithdrawnOrSuspended := 0, amountCents := 24800 } := by
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 26400 } := by
   simp [Rule68Item5aFeeClaimCompliant]
 
 example : ¬ Rule68Item5aFeeClaimCompliant
     { kind := .personalArrest, personsArrested := 2,
       subsequentCustodyHoursOrParts := 0, attachmentsMade := 0,
-      attachmentsWithdrawnOrSuspended := 0, amountCents := 24700 } := by
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 26300 } := by
   simp [Rule68Item5aFeeClaimCompliant]
 
 example : Rule68Item5aFeeClaimCompliant
     { kind := .subsequentCustodyConveyance, personsArrested := 0,
       subsequentCustodyHoursOrParts := 2, attachmentsMade := 0,
-      attachmentsWithdrawnOrSuspended := 0, amountCents := 29600 } := by
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 31400 } := by
   simp [Rule68Item5aFeeClaimCompliant]
 
 example : Rule68Item5aFeeClaimCompliant
     { kind := .attachment, personsArrested := 0,
       subsequentCustodyHoursOrParts := 0, attachmentsMade := 3,
-      attachmentsWithdrawnOrSuspended := 0, amountCents := 37200 } := by
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 39600 } := by
   simp [Rule68Item5aFeeClaimCompliant]
 
 example : Rule68Item5aFeeClaimCompliant
     { kind := .attachmentWithdrawalOrSuspension, personsArrested := 0,
       subsequentCustodyHoursOrParts := 0, attachmentsMade := 2,
-      attachmentsWithdrawnOrSuspended := 1, amountCents := 3500 } := by
+      attachmentsWithdrawnOrSuspended := 1, amountCents := 3700 } := by
   simp [Rule68Item5aFeeClaimCompliant]
 
 example : ¬ Rule68Item5aFeeClaimCompliant
     { kind := .attachmentWithdrawalOrSuspension, personsArrested := 0,
       subsequentCustodyHoursOrParts := 0, attachmentsMade := 0,
-      attachmentsWithdrawnOrSuspended := 1, amountCents := 3500 } := by
+      attachmentsWithdrawnOrSuspended := 1, amountCents := 3700 } := by
   simp [Rule68Item5aFeeClaimCompliant]
 
 example : Rule68Item5bEjectmentFeeClaimCompliant
     { additionalHalfHourOrPartUnits := 0,
       reasonableNecessaryExpensesCents := 0,
       expensesAreReasonableAndNecessary := False,
-      amountCents := 34200 } := by
+      amountCents := 36200 } := by
   simp [Rule68Item5bEjectmentFeeClaimCompliant]
 
 example : Rule68Item5bEjectmentFeeClaimCompliant
     { additionalHalfHourOrPartUnits := 2,
       reasonableNecessaryExpensesCents := 5000,
       expensesAreReasonableAndNecessary := True,
-      amountCents := 70800 } := by
+      amountCents := 74600 } := by
   simp [Rule68Item5bEjectmentFeeClaimCompliant]
 
 example : ¬ Rule68Item5bEjectmentFeeClaimCompliant
     { additionalHalfHourOrPartUnits := 2,
       reasonableNecessaryExpensesCents := 5000,
       expensesAreReasonableAndNecessary := False,
-      amountCents := 70800 } := by
+      amountCents := 74600 } := by
   simp [Rule68Item5bEjectmentFeeClaimCompliant]
 
 example : ¬ Rule68Item5bEjectmentFeeClaimCompliant
     { additionalHalfHourOrPartUnits := 2,
       reasonableNecessaryExpensesCents := 5000,
       expensesAreReasonableAndNecessary := True,
-      amountCents := 70000 } := by
+      amountCents := 74500 } := by
   simp [Rule68Item5bEjectmentFeeClaimCompliant]
 
 
@@ -27154,55 +27154,55 @@ def Rule68Item5cFirstFeeClaimCompliant
   | .executionIncludingRequiredNotices =>
       c.units > 0 ∧ c.ownerAndRegistrarNotified ∧
         (¬ c.propertyOccupiedByNonOwner ∨ c.nonOwnerOccupierNotified) ∧
-        c.amountCents = c.units * 29300
+        c.amountCents = c.units * 31000
   | .singleLesseeOrOccupierNotice =>
-      c.units > 0 ∧ c.amountCents = c.units * 2700
+      c.units > 0 ∧ c.amountCents = c.units * 2900
   | .additionalIdenticalRecipientNotice =>
-      c.units > 0 ∧ c.amountCents = c.units * 1050
+      c.units > 0 ∧ c.amountCents = c.units * 1100
   | .valuationReportHalfHour =>
       c.halfHourOrPartUnits > 0 ∧
-        c.amountCents = c.halfHourOrPartUnits * 7400
+        c.amountCents = c.halfHourOrPartUnits * 7800
 
 example : Rule68Item5cFirstFeeClaimCompliant
     { kind := .executionIncludingRequiredNotices, units := 1,
       propertyOccupiedByNonOwner := True, ownerAndRegistrarNotified := True,
       nonOwnerOccupierNotified := True, halfHourOrPartUnits := 0,
-      amountCents := 29300 } := by
+      amountCents := 31000 } := by
   simp [Rule68Item5cFirstFeeClaimCompliant]
 
 example : ¬ Rule68Item5cFirstFeeClaimCompliant
     { kind := .executionIncludingRequiredNotices, units := 1,
       propertyOccupiedByNonOwner := True, ownerAndRegistrarNotified := True,
       nonOwnerOccupierNotified := False, halfHourOrPartUnits := 0,
-      amountCents := 29300 } := by
+      amountCents := 31000 } := by
   simp [Rule68Item5cFirstFeeClaimCompliant]
 
 example : Rule68Item5cFirstFeeClaimCompliant
     { kind := .singleLesseeOrOccupierNotice, units := 1,
       propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
       nonOwnerOccupierNotified := False, halfHourOrPartUnits := 0,
-      amountCents := 2700 } := by
+      amountCents := 2900 } := by
   simp [Rule68Item5cFirstFeeClaimCompliant]
 
 example : Rule68Item5cFirstFeeClaimCompliant
     { kind := .additionalIdenticalRecipientNotice, units := 3,
       propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
       nonOwnerOccupierNotified := False, halfHourOrPartUnits := 0,
-      amountCents := 3150 } := by
+      amountCents := 3300 } := by
   simp [Rule68Item5cFirstFeeClaimCompliant]
 
 example : Rule68Item5cFirstFeeClaimCompliant
     { kind := .valuationReportHalfHour, units := 0,
       propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
       nonOwnerOccupierNotified := False, halfHourOrPartUnits := 3,
-      amountCents := 22200 } := by
+      amountCents := 23400 } := by
   simp [Rule68Item5cFirstFeeClaimCompliant]
 
 example : ¬ Rule68Item5cFirstFeeClaimCompliant
     { kind := .valuationReportHalfHour, units := 0,
       propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
       nonOwnerOccupierNotified := False, halfHourOrPartUnits := 3,
-      amountCents := 22000 } := by
+      amountCents := 23300 } := by
   simp [Rule68Item5cFirstFeeClaimCompliant]
 
 
@@ -27233,27 +27233,27 @@ def Rule68Item5cMiddleFeeClaimCompliant
   | .authorisedSaleWithdrawalOrStayNotice =>
       c.units > 0 ∧ c.sheriffAuthorisedToSell ∧
         c.saleNotHeldBecauseAttachmentWithdrawnOrStayed ∧
-        c.amountCents = c.units * 29300
+        c.amountCents = c.units * 31000
   | .judicialAttachmentUpliftment =>
       c.units > 0 ∧ c.judicialAttachmentUplifted ∧
-        c.amountCents = c.units * 29300
+        c.amountCents = c.units * 31000
   | .ascertainAndRecordBondsOrEncumbrances =>
       c.units > 0 ∧
         (c.reasonableExpensesCents = 0 ∨ c.expensesAreReasonableAndNecessary) ∧
-        c.amountCents = c.units * 14800 + c.reasonableExpensesCents
+        c.amountCents = c.units * 15700 + c.reasonableExpensesCents
   | .notifyExecutionCreditorOfEncumbrances =>
-      c.units > 0 ∧ c.amountCents = c.units * 2700
+      c.units > 0 ∧ c.amountCents = c.units * 2900
   | .considerPreferentCreditorProof =>
-      c.units > 0 ∧ c.amountCents = c.units * 1600
+      c.units > 0 ∧ c.amountCents = c.units * 1700
   | .rule46Subrule6Notice =>
-      c.units > 0 ∧ c.amountCents = c.units * 2700
+      c.units > 0 ∧ c.amountCents = c.units * 2900
 
 example : Rule68Item5cMiddleFeeClaimCompliant
     { kind := .authorisedSaleWithdrawalOrStayNotice, units := 1,
       sheriffAuthorisedToSell := True,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := True,
       judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
-      expensesAreReasonableAndNecessary := False, amountCents := 29300 } := by
+      expensesAreReasonableAndNecessary := False, amountCents := 31000 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 example : ¬ Rule68Item5cMiddleFeeClaimCompliant
@@ -27261,7 +27261,7 @@ example : ¬ Rule68Item5cMiddleFeeClaimCompliant
       sheriffAuthorisedToSell := False,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := True,
       judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
-      expensesAreReasonableAndNecessary := False, amountCents := 29300 } := by
+      expensesAreReasonableAndNecessary := False, amountCents := 31000 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 example : Rule68Item5cMiddleFeeClaimCompliant
@@ -27269,7 +27269,7 @@ example : Rule68Item5cMiddleFeeClaimCompliant
       sheriffAuthorisedToSell := False,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
       judicialAttachmentUplifted := True, reasonableExpensesCents := 0,
-      expensesAreReasonableAndNecessary := False, amountCents := 29300 } := by
+      expensesAreReasonableAndNecessary := False, amountCents := 31000 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 example : Rule68Item5cMiddleFeeClaimCompliant
@@ -27277,7 +27277,7 @@ example : Rule68Item5cMiddleFeeClaimCompliant
       sheriffAuthorisedToSell := False,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
       judicialAttachmentUplifted := False, reasonableExpensesCents := 1250,
-      expensesAreReasonableAndNecessary := True, amountCents := 16050 } := by
+      expensesAreReasonableAndNecessary := True, amountCents := 16950 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 example : ¬ Rule68Item5cMiddleFeeClaimCompliant
@@ -27285,7 +27285,7 @@ example : ¬ Rule68Item5cMiddleFeeClaimCompliant
       sheriffAuthorisedToSell := False,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
       judicialAttachmentUplifted := False, reasonableExpensesCents := 1250,
-      expensesAreReasonableAndNecessary := False, amountCents := 16050 } := by
+      expensesAreReasonableAndNecessary := False, amountCents := 16950 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 example : Rule68Item5cMiddleFeeClaimCompliant
@@ -27293,7 +27293,7 @@ example : Rule68Item5cMiddleFeeClaimCompliant
       sheriffAuthorisedToSell := False,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
       judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
-      expensesAreReasonableAndNecessary := False, amountCents := 5400 } := by
+      expensesAreReasonableAndNecessary := False, amountCents := 5800 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 example : Rule68Item5cMiddleFeeClaimCompliant
@@ -27301,7 +27301,7 @@ example : Rule68Item5cMiddleFeeClaimCompliant
       sheriffAuthorisedToSell := False,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
       judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
-      expensesAreReasonableAndNecessary := False, amountCents := 1600 } := by
+      expensesAreReasonableAndNecessary := False, amountCents := 1700 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 example : Rule68Item5cMiddleFeeClaimCompliant
@@ -27309,7 +27309,7 @@ example : Rule68Item5cMiddleFeeClaimCompliant
       sheriffAuthorisedToSell := False,
       saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
       judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
-      expensesAreReasonableAndNecessary := False, amountCents := 8100 } := by
+      expensesAreReasonableAndNecessary := False, amountCents := 8700 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
 
@@ -27341,16 +27341,16 @@ def Rule68Item5cSaleNoticeFeeClaimCompliant
       c.noticePreparedByExecutionCreditor ∧
         c.noticePreparedInConsultationWithSheriff ∧
         c.publicationVerifiedInNewspapersAndGazette ∧
-        c.amountCents = 14800
+        c.amountCents = 15700
   | .forwardSaleNoticeCopies =>
       c.requiredKnownCopyRecipients > 0 ∧
         c.copiesForwarded = c.requiredKnownCopyRecipients ∧
-        c.amountCents = c.copiesForwarded * 2700
+        c.amountCents = c.copiesForwarded * 2900
   | .affixSaleNoticeCopies =>
       c.noticeAffixedToMagistratesCourtBoard ∧
         c.noticeAffixedAtOrNearSalePlace ∧
         (c.travelCostsCents = 0 ∨ c.travelCostsComplyWithItem3) ∧
-        c.amountCents = 6200 + c.travelCostsCents
+        c.amountCents = 6600 + c.travelCostsCents
 
 example : Rule68Item5cSaleNoticeFeeClaimCompliant
     { kind := .considerAndVerifySaleNotice,
@@ -27360,7 +27360,7 @@ example : Rule68Item5cSaleNoticeFeeClaimCompliant
       requiredKnownCopyRecipients := 0, copiesForwarded := 0,
       noticeAffixedToMagistratesCourtBoard := False,
       noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
-      travelCostsComplyWithItem3 := False, amountCents := 14800 } := by
+      travelCostsComplyWithItem3 := False, amountCents := 15700 } := by
   simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
 
 example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
@@ -27371,7 +27371,7 @@ example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
       requiredKnownCopyRecipients := 0, copiesForwarded := 0,
       noticeAffixedToMagistratesCourtBoard := False,
       noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
-      travelCostsComplyWithItem3 := False, amountCents := 14800 } := by
+      travelCostsComplyWithItem3 := False, amountCents := 15700 } := by
   simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
 
 example : Rule68Item5cSaleNoticeFeeClaimCompliant
@@ -27382,7 +27382,7 @@ example : Rule68Item5cSaleNoticeFeeClaimCompliant
       requiredKnownCopyRecipients := 4, copiesForwarded := 4,
       noticeAffixedToMagistratesCourtBoard := False,
       noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
-      travelCostsComplyWithItem3 := False, amountCents := 10800 } := by
+      travelCostsComplyWithItem3 := False, amountCents := 11600 } := by
   simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
 
 example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
@@ -27393,7 +27393,7 @@ example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
       requiredKnownCopyRecipients := 4, copiesForwarded := 3,
       noticeAffixedToMagistratesCourtBoard := False,
       noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
-      travelCostsComplyWithItem3 := False, amountCents := 8100 } := by
+      travelCostsComplyWithItem3 := False, amountCents := 8700 } := by
   simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
 
 example : Rule68Item5cSaleNoticeFeeClaimCompliant
@@ -27404,7 +27404,7 @@ example : Rule68Item5cSaleNoticeFeeClaimCompliant
       requiredKnownCopyRecipients := 0, copiesForwarded := 0,
       noticeAffixedToMagistratesCourtBoard := True,
       noticeAffixedAtOrNearSalePlace := True, travelCostsCents := 1500,
-      travelCostsComplyWithItem3 := True, amountCents := 7700 } := by
+      travelCostsComplyWithItem3 := True, amountCents := 8100 } := by
   simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
 
 example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
@@ -27415,7 +27415,7 @@ example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
       requiredKnownCopyRecipients := 0, copiesForwarded := 0,
       noticeAffixedToMagistratesCourtBoard := True,
       noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
-      travelCostsComplyWithItem3 := False, amountCents := 6200 } := by
+      travelCostsComplyWithItem3 := False, amountCents := 6600 } := by
   simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
 
 
@@ -27439,16 +27439,16 @@ def Rule68Item5cAuctionServiceFeeClaimCompliant
     (c : Rule68Item5cAuctionServiceFeeClaim) : Prop :=
   match c.kind with
   | .considerOriginalConditionsOfSale =>
-      c.units > 0 ∧ c.amountCents = c.units * 14800
+      c.units > 0 ∧ c.amountCents = c.units * 15700
   | .considerFurtherOrAmendedConditionsOfSale =>
-      c.units > 0 ∧ c.amountCents = c.units * 14800
+      c.units > 0 ∧ c.amountCents = c.units * 15700
   | .settleConditionsOfSale =>
-      c.units > 0 ∧ c.amountCents = c.units * 14800
+      c.units > 0 ∧ c.amountCents = c.units * 15700
   | .legallyRequiredAuctionAttendance =>
-      c.units > 0 ∧ c.amountCents = c.units * 44500
+      c.units > 0 ∧ c.amountCents = c.units * 47100
   | .conductAuction =>
       c.units > 0 ∧ ¬ c.commissionClaimedUnderItemXiv ∧
-        c.amountCents = c.units * 29300
+        c.amountCents = c.units * 31000
 
 structure Rule68Item5cImmovableSaleCommission where
   saleProceedsCents : Nat
@@ -27473,32 +27473,32 @@ def Rule68Item5cImmovableSaleCommissionCompliant
 
 example : Rule68Item5cAuctionServiceFeeClaimCompliant
     { kind := .considerOriginalConditionsOfSale, units := 1,
-      commissionClaimedUnderItemXiv := False, amountCents := 14800 } := by
+      commissionClaimedUnderItemXiv := False, amountCents := 15700 } := by
   simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
 
 example : Rule68Item5cAuctionServiceFeeClaimCompliant
     { kind := .considerFurtherOrAmendedConditionsOfSale, units := 2,
-      commissionClaimedUnderItemXiv := False, amountCents := 29600 } := by
+      commissionClaimedUnderItemXiv := False, amountCents := 31400 } := by
   simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
 
 example : Rule68Item5cAuctionServiceFeeClaimCompliant
     { kind := .settleConditionsOfSale, units := 1,
-      commissionClaimedUnderItemXiv := False, amountCents := 14800 } := by
+      commissionClaimedUnderItemXiv := False, amountCents := 15700 } := by
   simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
 
 example : Rule68Item5cAuctionServiceFeeClaimCompliant
     { kind := .legallyRequiredAuctionAttendance, units := 1,
-      commissionClaimedUnderItemXiv := False, amountCents := 44500 } := by
+      commissionClaimedUnderItemXiv := False, amountCents := 47100 } := by
   simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
 
 example : Rule68Item5cAuctionServiceFeeClaimCompliant
     { kind := .conductAuction, units := 1,
-      commissionClaimedUnderItemXiv := False, amountCents := 29300 } := by
+      commissionClaimedUnderItemXiv := False, amountCents := 31000 } := by
   simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
 
 example : ¬ Rule68Item5cAuctionServiceFeeClaimCompliant
     { kind := .conductAuction, units := 1,
-      commissionClaimedUnderItemXiv := True, amountCents := 29300 } := by
+      commissionClaimedUnderItemXiv := True, amountCents := 31000 } := by
   simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
 
 example : Rule68Item5cImmovableSaleCommissionCompliant
@@ -27577,25 +27577,25 @@ def Rule68Item5cPostSaleFeeClaimCompliant
     match c.kind with
     | .purchaserDefaultNotice =>
         c.purchaserFailedToComplyWithSaleConditions ∧
-          c.amountCents = c.units * 7400
+          c.amountCents = c.units * 7800
     | .rule46Subrule11Report =>
-        c.rule46Subrule11ReportMade ∧ c.amountCents = c.units * 7400
+        c.rule46Subrule11ReportMade ∧ c.amountCents = c.units * 7800
     | .notifyDebtorOfRule46Subrule11Cancellation =>
-        c.cancellationUnderRule46Subrule11aIII ∧ c.amountCents = c.units * 2700
+        c.cancellationUnderRule46Subrule11aIII ∧ c.amountCents = c.units * 2900
     | .rule46Subrule11cNotice =>
-        c.rule46Subrule11cNoticeRequired ∧ c.amountCents = c.units * 2700
+        c.rule46Subrule11cNoticeRequired ∧ c.amountCents = c.units * 2900
     | .transferToPurchaser =>
-        c.transferGivenToPurchaser ∧ c.amountCents = c.units * 3500
+        c.transferGivenToPurchaser ∧ c.amountCents = c.units * 3700
     | .receiveRule46Subrule14aCertificate =>
-        c.rule46Subrule14aCertificateReceived ∧ c.amountCents = c.units * 2700
+        c.rule46Subrule14aCertificateReceived ∧ c.amountCents = c.units * 2900
     | .prepareAndForwardDistributionPlan =>
         c.distributionPlanPreparedIncludingNecessaryCopies ∧
-          c.distributionPlanForwardedToRegistrar ∧ c.amountCents = c.units * 14800
+          c.distributionPlanForwardedToRegistrar ∧ c.amountCents = c.units * 15700
     | .notifyPlanInspection =>
         c.partiesWhoLodgedWritsAndExecutionDebtorNotified ∧
-          c.amountCents = c.units * 2700
+          c.amountCents = c.units * 2900
     | .rule46ASubrule9dReport =>
-        c.rule46ASubrule9dReportMade ∧ c.amountCents = c.units * 7400
+        c.rule46ASubrule9dReportMade ∧ c.amountCents = c.units * 7800
 
 example : Rule68Item5cPostSaleFeeClaimCompliant
     { kind := .purchaserDefaultNotice, units := 1,
@@ -27608,7 +27608,7 @@ example : Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := False,
       distributionPlanForwardedToRegistrar := False,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
-      rule46ASubrule9dReportMade := False, amountCents := 7400 } := by
+      rule46ASubrule9dReportMade := False, amountCents := 7800 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 example : ¬ Rule68Item5cPostSaleFeeClaimCompliant
@@ -27622,7 +27622,7 @@ example : ¬ Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := False,
       distributionPlanForwardedToRegistrar := False,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
-      rule46ASubrule9dReportMade := False, amountCents := 7400 } := by
+      rule46ASubrule9dReportMade := False, amountCents := 7800 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 example : Rule68Item5cPostSaleFeeClaimCompliant
@@ -27636,7 +27636,7 @@ example : Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := False,
       distributionPlanForwardedToRegistrar := False,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
-      rule46ASubrule9dReportMade := False, amountCents := 5400 } := by
+      rule46ASubrule9dReportMade := False, amountCents := 5800 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 example : Rule68Item5cPostSaleFeeClaimCompliant
@@ -27650,7 +27650,7 @@ example : Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := False,
       distributionPlanForwardedToRegistrar := False,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
-      rule46ASubrule9dReportMade := False, amountCents := 3500 } := by
+      rule46ASubrule9dReportMade := False, amountCents := 3700 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 example : Rule68Item5cPostSaleFeeClaimCompliant
@@ -27664,7 +27664,7 @@ example : Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := True,
       distributionPlanForwardedToRegistrar := True,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
-      rule46ASubrule9dReportMade := False, amountCents := 14800 } := by
+      rule46ASubrule9dReportMade := False, amountCents := 15700 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 example : ¬ Rule68Item5cPostSaleFeeClaimCompliant
@@ -27678,7 +27678,7 @@ example : ¬ Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := True,
       distributionPlanForwardedToRegistrar := False,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
-      rule46ASubrule9dReportMade := False, amountCents := 14800 } := by
+      rule46ASubrule9dReportMade := False, amountCents := 15700 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 example : Rule68Item5cPostSaleFeeClaimCompliant
@@ -27692,7 +27692,7 @@ example : Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := False,
       distributionPlanForwardedToRegistrar := False,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := True,
-      rule46ASubrule9dReportMade := False, amountCents := 10800 } := by
+      rule46ASubrule9dReportMade := False, amountCents := 11600 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 example : Rule68Item5cPostSaleFeeClaimCompliant
@@ -27706,7 +27706,7 @@ example : Rule68Item5cPostSaleFeeClaimCompliant
       distributionPlanPreparedIncludingNecessaryCopies := False,
       distributionPlanForwardedToRegistrar := False,
       partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
-      rule46ASubrule9dReportMade := True, amountCents := 7400 } := by
+      rule46ASubrule9dReportMade := True, amountCents := 7800 } := by
   simp [Rule68Item5cPostSaleFeeClaimCompliant]
 
 end SouthAfricanUniformRules
@@ -41910,7 +41910,7 @@ def rule68MovablePercentageFeeHundredths (amountCents percentage : Nat) : Nat :=
   amountCents * percentage
 
 def rule68MovableWritSaleCommissionHundredths (proceedsCents : Nat) : Nat :=
-  min 6340000
+  min 144440000
     (if proceedsCents ≤ 1500000 then proceedsCents * 9
      else 1500000 * 9 + (proceedsCents - 1500000) * 6)
 
@@ -41990,29 +41990,29 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
   (t.item5dIClaimed →
     (t.writPaidOnPresentation ∧
       t.item5dIFeeHundredthsOfCent =
-        min 9740000 (max 1000000
+        min 10320000 (max 1060000
           (rule68MovablePercentageFeeHundredths
             t.amountPaidOnPresentationCents 9)))) ∧
   (t.item5dIIClaimed →
-    (t.abortiveAttachmentAttempt ∧ t.item5dIIFeeCents = 10000)) ∧
+    (t.abortiveAttachmentAttempt ∧ t.item5dIIFeeCents = 10600)) ∧
   (t.item5dIIIClaimed →
-    (t.writWithdrawnOrStayedBeforeAttachment ∧ t.item5dIIIFeeCents = 3200)) ∧
+    (t.writWithdrawnOrStayedBeforeAttachment ∧ t.item5dIIIFeeCents = 3400)) ∧
   (t.item5dIVClaimed →
-    (t.propertyAttached ∧ t.item5dIVFeeCents = 22300)) ∧
+    (t.propertyAttached ∧ t.item5dIVFeeCents = 23600)) ∧
   (t.item5dVClaimed →
     (t.personsRequiringAttachmentNotice > 0 ∧
       t.attachmentNoticesGiven = t.personsRequiringAttachmentNotice ∧
       t.item5dVFeeHundredthsOfCent =
-        260000 + (t.personsRequiringAttachmentNotice - 1) * 160000)) ∧
+        280000 + (t.personsRequiringAttachmentNotice - 1) * 170000)) ∧
   (t.item5dVIClaimed →
     (t.attachmentWithdrawnByCreditorOrStayedBeforeSale ∧
       t.item5dVIFeeHundredthsOfCent =
-        min 6720000
+        min 7120000
           (min t.attachedPropertyValueCents t.writAmountCents * 3))) ∧
   (t.item5dVIIClaimed →
     (t.writPaidByDebtorAfterAttachmentBeforeSale ∧
       t.item5dVIIFeeHundredthsOfCent =
-        min 9740000 (max 1000000
+        min 10320000 (max 1060000
           (rule68MovablePercentageFeeHundredths
             t.amountPaidAfterAttachmentCents 9)))) ∧
   (t.item5dVIIIClaimed →
@@ -42022,7 +42022,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
           (rule68MovablePercentageFeeHundredths
             t.moneyTakenInExecutionCents 9))) ∧
   (t.item5dIXClaimed →
-    (t.saleAdvertisementsDrawn ∧ t.item5dIXFeeCents = 10000)) ∧
+    (t.saleAdvertisementsDrawn ∧ t.item5dIXFeeCents = 10600)) ∧
   (t.item5dXClaimed →
     (t.movablePropertySoldInExecution ∧
       t.item5dXFeeHundredthsOfCent =
@@ -42038,7 +42038,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
     t.commissionChargedToJudgmentCreditorOnClaimedProperty) ∧
   (t.item5dXIIIClaimed →
     (t.insuranceNecessary ∧ t.creditorDirectedInsuranceInWriting ∧
-      t.item5dXIIIFeeCents = 5300 ∧
+      t.item5dXIIIFeeCents = 5600 ∧
       t.insurancePremiumReimbursedCents = t.insurancePremiumPaidCents)) ∧
   (t.item5eIClaimed →
     (t.officersNecessarilyLeftInPossession > 0 ∧ t.possessionDays > 0 ∧
@@ -42046,7 +42046,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
       t.officerEmployedAndPaidBySheriff ∧ t.officerSolelyRetainsPossession ∧
       t.officerFeeReasonable ∧
       t.item5eIFeeCents ≤
-        t.officersNecessarilyLeftInPossession * t.possessionDays * 18500)) ∧
+        t.officersNecessarilyLeftInPossession * t.possessionDays * 19600)) ∧
   (t.removalOrStorageClaimed →
     (t.removalOrStorageExpensesCents > 0 ∧
       t.removalOrStorageExpensesReasonableAndNecessary)) ∧
@@ -42059,7 +42059,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
     (t.noOfficerLeftInPossession ∧ t.noSecurityBondTaken ∧
       t.attachedMovablePropertyRemainsUnderSheriffSupervision ∧
       t.item5eIVDays > 0 ∧
-      t.item5eIVFeeCents = t.item5eIVDays * 800))
+      t.item5eIVFeeCents = t.item5eIVDays * 900))
 
 def rule68MovablePropertyAndPossessionFixture :
     Rule68MovablePropertyAndPossessionTariff :=
@@ -42142,7 +42142,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dIClaimed := True
       writPaidOnPresentation := True
-      amountPaidOnPresentationCents := 100000
+      amountPaidOnPresentationCents := 106000
       item5dIFeeHundredthsOfCent := 999999 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
@@ -42152,8 +42152,8 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dIClaimed := True
       writPaidOnPresentation := True
-      amountPaidOnPresentationCents := 100000
-      item5dIFeeHundredthsOfCent := 1000000 } := by
+      amountPaidOnPresentationCents := 106000
+      item5dIFeeHundredthsOfCent := 1060000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
     rule68MovablePercentageFeeHundredths]
@@ -42163,7 +42163,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       item5dVClaimed := True
       personsRequiringAttachmentNotice := 3
       attachmentNoticesGiven := 2
-      item5dVFeeHundredthsOfCent := 580000 } := by
+      item5dVFeeHundredthsOfCent := 620000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42172,7 +42172,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       item5dVClaimed := True
       personsRequiringAttachmentNotice := 3
       attachmentNoticesGiven := 3
-      item5dVFeeHundredthsOfCent := 580000 } := by
+      item5dVFeeHundredthsOfCent := 620000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42205,7 +42205,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       officerEmployedAndPaidBySheriff := True
       officerSolelyRetainsPossession := True
       officerFeeReasonable := True
-      item5eIFeeCents := 111000 } := by
+      item5eIFeeCents := 117600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42229,7 +42229,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       noSecurityBondTaken := True
       attachedMovablePropertyRemainsUnderSheriffSupervision := True
       item5eIVDays := 4
-      item5eIVFeeCents := 3200 } := by
+      item5eIVFeeCents := 3400 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42240,7 +42240,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       noSecurityBondTaken := False
       attachedMovablePropertyRemainsUnderSheriffSupervision := True
       item5eIVDays := 4
-      item5eIVFeeCents := 3200 } := by
+      item5eIVFeeCents := 3400 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42252,7 +42252,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       creditorDirectedInsuranceInWriting := True
       insurancePremiumPaidCents := 12500
       insurancePremiumReimbursedCents := 12500
-      item5dXIIIFeeCents := 5300 } := by
+      item5dXIIIFeeCents := 5600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42263,7 +42263,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       creditorDirectedInsuranceInWriting := True
       insurancePremiumPaidCents := 12500
       insurancePremiumReimbursedCents := 12000
-      item5dXIIIFeeCents := 5300 } := by
+      item5dXIIIFeeCents := 5600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42276,7 +42276,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dIIClaimed := True
       abortiveAttachmentAttempt := True
-      item5dIIFeeCents := 10000 } := by
+      item5dIIFeeCents := 10600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42284,7 +42284,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dIIIClaimed := True
       writWithdrawnOrStayedBeforeAttachment := False
-      item5dIIIFeeCents := 3200 } := by
+      item5dIIIFeeCents := 3400 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42292,7 +42292,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dIVClaimed := True
       propertyAttached := True
-      item5dIVFeeCents := 22300 } := by
+      item5dIVFeeCents := 23600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42310,7 +42310,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dVIIIClaimed := True
       moneyTakenInExecutionCents := 2000000
-      item5dVIIIFeeHundredthsOfCent := 9740000 } := by
+      item5dVIIIFeeHundredthsOfCent := 10320000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
     rule68MovablePercentageFeeHundredths]
@@ -42319,7 +42319,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dIXClaimed := True
       saleAdvertisementsDrawn := True
-      item5dIXFeeCents := 10000 } := by
+      item5dIXFeeCents := 10600 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42327,7 +42327,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
       item5dXClaimed := True
       movablePropertySoldInExecution := True
-      movableSaleProceedsCents := 100000
+      movableSaleProceedsCents := 106000
       item5dXFeeHundredthsOfCent := 900000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
@@ -42338,7 +42338,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       item5dXClaimed := True
       movablePropertySoldInExecution := True
       movableSaleProceedsCents := 2000000
-      item5dXFeeHundredthsOfCent := 6340000 } := by
+      item5dXFeeHundredthsOfCent := 16500000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
     rule68MovableWritSaleCommissionHundredths]
@@ -42369,7 +42369,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       officerEmployedAndPaidBySheriff := True
       officerSolelyRetainsPossession := True
       officerFeeReasonable := True
-      item5eIFeeCents := 18501 } := by
+      item5eIFeeCents := 19601 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -42457,41 +42457,41 @@ def Rule68RemainingTariffItemsCompliant
     (t : Rule68RemainingTariffItems) : Prop :=
   (t.item6aClaimed →
     (t.inventoryHoursOrParts > 0 ∧
-      t.item6aFeeCents = t.inventoryHoursOrParts * 18500)) ∧
+      t.item6aFeeCents = t.inventoryHoursOrParts * 19600)) ∧
   (t.item6bClaimed →
     (t.inventoryAssistanceNecessary ∧
       t.inventoryAssistanceDays > 0 ∧
       t.inventoryAssistanceFeeReasonable ∧
-      t.item6bFeeCents ≤ t.inventoryAssistanceDays * 18500)) ∧
+      t.item6bFeeCents ≤ t.inventoryAssistanceDays * 19600)) ∧
   (t.item7Claimed →
     (t.returnMadeAndTypedForCourt ∧
       t.originalProcessesReturned > 0 ∧
       t.personsInReturns ≤ t.originalProcessesReturned ∧
       (t.copyRequestedByParty → t.returnCopyProvided) ∧
-      t.item7FeeCents = t.originalProcessesReturned * 6100)) ∧
+      t.item7FeeCents = t.originalProcessesReturned * 6400)) ∧
   (t.item8Claimed →
     (t.bailBondOrSuretyshipInstruments > 0 ∧
-      t.item8FeeCents = t.bailBondOrSuretyshipInstruments * 3600)) ∧
-  (t.item9Claimed → t.necessaryA4CopyPages > 0) ∧
+      t.item8FeeCents = t.bailBondOrSuretyshipInstruments * 3800)) ∧
+  (t.item9Claimed → (t.necessaryA4CopyPages > 0 ∧ t.item9FeeCents = t.necessaryA4CopyPages * 900)) ∧
   (t.item11Claimed →
     (t.criminalSessionHoursOrParts > 0 ∧
       t.item11FeeCents =
-        min 67200 (t.criminalSessionHoursOrParts * 14800))) ∧
+        min 71200 (t.criminalSessionHoursOrParts * 15700))) ∧
   (t.item12Claimed →
     (t.necessaryNonFormalLettersOrMessages > 0 ∧
       ¬ t.formalLetterAccompaniesProcessOrReturn ∧
-      t.item12FeeCents = t.necessaryNonFormalLettersOrMessages * 2700)) ∧
+      t.item12FeeCents = t.necessaryNonFormalLettersOrMessages * 2900)) ∧
   (t.item13Claimed →
     (t.necessaryTelephoneAttendances > 0 ∧
-      t.item13FeeCents = t.necessaryTelephoneAttendances * 2400)) ∧
+      t.item13FeeCents = t.necessaryTelephoneAttendances * 2500)) ∧
   (t.item14Claimed →
     (t.necessaryFaxOrEmailPages > 0 ∧
-      t.item14FeeCents = t.necessaryFaxOrEmailPages * 1000)) ∧
+      t.item14FeeCents = t.necessaryFaxOrEmailPages * 1100)) ∧
   (t.item15Claimed →
     (t.bankChargesActuallyIncurredCents > 0 ∧
       t.item15FeeCents = t.bankChargesActuallyIncurredCents)) ∧
   (t.item16Claimed →
-    (t.interpleaderReferredToRule58 ∧ t.item16FeeCents = 93700)) ∧
+    (t.interpleaderReferredToRule58 ∧ t.item16FeeCents = 99300)) ∧
   (t.item17Claimed →
     (t.writtenMandatorInstruction ∧
       t.underlyingServiceOrExecutionIsItem2Or5 ∧
@@ -42501,7 +42501,7 @@ def Rule68RemainingTariffItemsCompliant
         (t.item17AfterHoursRequested ∧
           ((t.weekdayMondayToFriday ∧ t.beforeSevenOrAfterNineteen) ∨
             t.saturdaySundayOrPublicHoliday))) ∧
-      t.item17FeeCents = 33000 ∧
+      t.item17FeeCents = 35000 ∧
       (t.courtOrdersDifferentPayer ∨
         t.mandatorPaysUrgentOrAfterHoursFee)))
 
@@ -42569,7 +42569,7 @@ example : Rule68RemainingTariffItemsCompliant
     { rule68RemainingTariffItemsFixture with
       item6aClaimed := True
       inventoryHoursOrParts := 3
-      item6aFeeCents := 55500
+      item6aFeeCents := 58800
       item6bClaimed := True
       inventoryAssistanceNecessary := True
       inventoryAssistanceDays := 2
@@ -42583,7 +42583,7 @@ example : ¬ Rule68RemainingTariffItemsCompliant
       inventoryAssistanceNecessary := True
       inventoryAssistanceDays := 1
       inventoryAssistanceFeeReasonable := True
-      item6bFeeCents := 18501 } := by
+      item6bFeeCents := 19601 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
@@ -42594,7 +42594,7 @@ example : Rule68RemainingTariffItemsCompliant
       returnMadeAndTypedForCourt := True
       copyRequestedByParty := True
       returnCopyProvided := True
-      item7FeeCents := 12200 } := by
+      item7FeeCents := 12800 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : ¬ Rule68RemainingTariffItemsCompliant
@@ -42603,44 +42603,51 @@ example : ¬ Rule68RemainingTariffItemsCompliant
       originalProcessesReturned := 1
       personsInReturns := 2
       returnMadeAndTypedForCourt := True
-      item7FeeCents := 6100 } := by
+      item7FeeCents := 6400 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
     { rule68RemainingTariffItemsFixture with
       item8Claimed := True
       bailBondOrSuretyshipInstruments := 2
-      item8FeeCents := 7200
+      item8FeeCents := 7600
       item9Claimed := True
       necessaryA4CopyPages := 5
-      item9FeeCents := 4000 } := by
+      item9FeeCents := 4500 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : ¬ Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item9Claimed := True
+      necessaryA4CopyPages := 5
+      item9FeeCents := 4499 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
     { rule68RemainingTariffItemsFixture with
       item11Claimed := True
       criminalSessionHoursOrParts := 3
-      item11FeeCents := 44400 } := by
+      item11FeeCents := 47100 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
     { rule68RemainingTariffItemsFixture with
       item11Claimed := True
       criminalSessionHoursOrParts := 10
-      item11FeeCents := 67200 } := by
+      item11FeeCents := 71200 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
     { rule68RemainingTariffItemsFixture with
       item12Claimed := True
       necessaryNonFormalLettersOrMessages := 3
-      item12FeeCents := 8100
+      item12FeeCents := 8700
       item13Claimed := True
       necessaryTelephoneAttendances := 2
-      item13FeeCents := 4800
+      item13FeeCents := 5000
       item14Claimed := True
       necessaryFaxOrEmailPages := 4
-      item14FeeCents := 4000 } := by
+      item14FeeCents := 4400 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : ¬ Rule68RemainingTariffItemsCompliant
@@ -42648,7 +42655,7 @@ example : ¬ Rule68RemainingTariffItemsCompliant
       item12Claimed := True
       necessaryNonFormalLettersOrMessages := 1
       formalLetterAccompaniesProcessOrReturn := True
-      item12FeeCents := 2700 } := by
+      item12FeeCents := 2900 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
@@ -42658,7 +42665,7 @@ example : Rule68RemainingTariffItemsCompliant
       item15FeeCents := 1234
       item16Claimed := True
       interpleaderReferredToRule58 := True
-      item16FeeCents := 93700 } := by
+      item16FeeCents := 99300 } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
@@ -42669,7 +42676,7 @@ example : Rule68RemainingTariffItemsCompliant
       item17UrgentRequested := True
       urgentInstructionSameDay := False
       hoursFromWrittenInstructionToUrgentService := 24
-      item17FeeCents := 33000
+      item17FeeCents := 35000
       mandatorPaysUrgentOrAfterHoursFee := True
       serviceOrExecutionSuccessful := False } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
@@ -42682,7 +42689,7 @@ example : Rule68RemainingTariffItemsCompliant
       item17AfterHoursRequested := True
       weekdayMondayToFriday := True
       beforeSevenOrAfterNineteen := True
-      item17FeeCents := 33000
+      item17FeeCents := 35000
       courtOrdersDifferentPayer := True } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
@@ -42694,7 +42701,7 @@ example : ¬ Rule68RemainingTariffItemsCompliant
       item17UrgentRequested := True
       urgentInstructionSameDay := False
       hoursFromWrittenInstructionToUrgentService := 25
-      item17FeeCents := 33000
+      item17FeeCents := 35000
       mandatorPaysUrgentOrAfterHoursFee := True } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
