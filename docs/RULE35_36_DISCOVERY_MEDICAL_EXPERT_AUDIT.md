@@ -27,7 +27,7 @@ The new Rule 36 witnesses exercise copy-on-request, ability-conditioned medical 
 
 The Rule 35–36 batch is committed in lean/RuleSpecificModels.lean and is awaiting integrated Lean build. The Rule 36 semantic corrections are in the same batch. Rules 35–36 remain Partial.
 
-Remaining work includes exhaustive clause-by-clause negative witnesses for every Rule 35/36 route, complete Rule 35(5) RAF/cessionary route coverage, Rule 36 expense/treatment and single-joint-expert exceptions, month-end, cross-year and leap-day calendar cases for every Rule 35/36 clock; source/version proof and independent review. Invalid trigger-date rejection is now tested for all 16 computed Rule 35/36 expiry and backward-cutoff functions. No Rule is promoted to Complete.
+Remaining work includes exhaustive clause-by-clause negative witnesses for every Rule 35/36 route, complete Rule 35(5) RAF/cessionary route coverage, Rule 36 expense/treatment and single-joint-expert exceptions, source/version proof and independent review. Invalid trigger-date rejection is tested for all 16 computed Rule 35/36 expiry and backward-cutoff functions. All 16 functions now also have positive month-end, year-rollover, leap-day and Easter/public-holiday boundary witnesses. No Rule is promoted to Complete.
 
 ## 31 December 2026 — Rule 35/36 semantic refinement batch
 
@@ -45,3 +45,8 @@ The Rule 35 application gateway and Rule 36 conditional expense/cap/costs model 
 ## 2 January 2027 — Rule 35/36 invalid-date acceptance batch
 
 Added invalid Gregorian trigger-date rejection witnesses for all 16 computed Rule 35/36 date functions: the four Rule 35 discovery/trial-document/original-production resolvers and all twelve Rule 36 examination, objection, records, report, expert, joint-minute, plan and admission resolvers. Every function returns `none` for 30 February 2027. The existing 2026 Easter/holiday-crossing fixtures remain in place. Month-end, cross-year and leap-day positive boundaries for every clock, complete clause negatives, source/version proof and independent review remain open. Code commit: `8260556bc5ef363174fe8e27e30c489720e233d0`; integrated Lean acceptance pending.
+
+
+## Rule 35/36 complete calendar matrix — 2 January 2027
+
+Added 64 positive boundary examples across all 16 computed date functions. Each forward resolver (Rule 35 discovery/additional documents; Rule 36 medical examination, objection, records, report-existence notice, plaintiff/defendant expert notices and summaries, joint expert minute, plan notice/admission and examination report) is tested from four trigger dates: 28 January 2027 (month-end), 17 December 2026 (year rollover), 28 February 2028 (leap-year boundary) and 17 March 2027 (Easter/public-holiday crossing). Both backward Rule 35 cut-offs (trial-document particulars and original-document production) receive the same four trigger-date tests. Together with the 16 invalid-date rejection examples, the calendar layer now has 80 targeted examples. Code commit: `ed0a2b72af67f5fddaf10525fa77012ebea97e84`; full Lean validation pending.
