@@ -1,5 +1,15 @@
 # Current execution checkpoint and binding instructions — 2 January 2027
 
+## 2 January 2027 — Rule 69 Rule 67A scale split and provenance correction
+
+The initial priced-charge bridge incorrectly treated Rule 67A(3)(a)'s general costs-order scale as the only scale source. Rule 67A(4)(b) separately permits the costs order to state the scale under which additional practitioner fees are allowed. The revised predicate now distinguishes single-practitioner claims (general order scale, default A) from additional-practitioner claims (the scale specifically stated for the additional practitioners). Two new direct examples accept a matching Rule 67A(4)(b) Scale B and reject a mismatch where the order allows Scale A but the claim uses Scale B.
+
+- Final code in this refinement: `1d7e50b17244099ea7fc1e9719470f4d92c1768a`; additional-practitioner test batch `cfccc35128935716a72916b3c69f108a1b57b4d1`.
+- Provenance: `2b6ac72053d962e88b0bf08355169b31e5d05bd1`; 5,048 declaration occurrences / 5,046 unique keys; Rule 69 provenance group 24/24.
+- The earlier Pages #3645–#3650 failures all traced to the missing final Rule 69 theorem row in the provenance group. The entire Rule 69 group has now been rebuilt with exactly 24 rows and a single proof-boundary statement.
+- Lean #1835 and Pages #3651 are the acceptance gates; both must pass before this increment is marked validated.
+
+
 ## 2 January 2027 — Rule 68A evidence-recipient refinement
 
 The Rule 68A audit now separates the two evidence routes stated in the text: parking/toll proof must be produced to the Registrar or Taxing Master; short-absence subsistence documents must follow the Public Service prescribed route or satisfy the Registrar/Taxing Master. The current executable tranche covers **34/34 predicate witnesses** (6 appearance, 14 transport, 14 subsistence), plus **2/2 clock-hour** and **4/4 travel-distance arithmetic** cases. Added code commits `2f62f11afa4d7961a46c1e4303d7c7ea327a0b72`, `a89c8a0a148dc4c12d3670e80bc9f34d5eedc976`; provenance `aa4e71029b1e0e073c859ac5ceb215a373d6d871`. Lean/Pages validation for this refinement is pending.
