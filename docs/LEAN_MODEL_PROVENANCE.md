@@ -4218,8 +4218,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rule 67, supplied Uniform Rules transcription lines 5953–5978](../Uniform-Rules-of-Court.md#L5953-L5978).
 **Declarations:** 11
 - inductive Rule67FeeItemStatus (L24656)
-- def rule67ItemBStatus (L24663)
 - def rule67ItemAStatus (L24662)
+- def rule67ItemBStatus (L24663)
 - def rule67ItemCIStatus (L24664)
 - def rule67ItemCIIStatus (L24665)
 - def rule67CertificateFeePerCertifiedCopyCents (L24667)
@@ -4227,8 +4227,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule67CourtFeeClaim (L24670)
 - def Rule67CourtFeesCompliant (L24680)
 - theorem rule67_certificate_fee_is_two_rand_per_certificate (L24687)
+- theorem rule67_order_photocopy_fee_is_two_rand_twenty_per_page_or_part (L24694)
 **Proof boundary:** All four source positions are explicit: item (a) is repealed; item (b) is operative at R2.00 per registrar's certificate on certified copies; item (c)(i) is operative at R2.20 per photocopied A4 page or part of a registrar-made order; item (c)(ii) is omitted. The model computes the two operative charges from counts of chargeable units and keeps repealed/omitted items non-chargeable. Positive and negative witnesses check zero/multiple units and under-/overcharging. It does not invent a certificate-issuance workflow or a physical page-measurement workflow not specified by the supplied Rule text.
-**Proof boundary:** Current operative items (b) and (c)(i) are modelled at R2.00 per registrar's certificate on certified copies and R2.20 per photocopied A4 page or part of a registrar-made order. Repealed item (a) and omitted item (c)(ii) are retained as distinct statuses and do not generate fees. Positive and negative witnesses check zero/multiple units and under-/overcharging. The model does not infer a charge for omitted or repealed items, nor does it claim to resolve any tariff item not present in the supplied current transcription.
 
 ### lean/RuleSpecificModels.lean — Rule 71 — repeal of former rules
 **Rule/source references:** [Rule 71, Uniform Rules of Court, source transcription lines 6945–6953](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6945-L6953); substituted by GN R.3397/2023.
