@@ -29415,8 +29415,8 @@ structure Rule68AIntermediaryAllowance where
 /-- Rule 68A(1)(b) measures from the beginning of the required
     appearance hour to the end of the hour in which the intermediary is
     excused. Minute values are measured from midnight on the same court day. -/
-def rule68AClockHourBlocks
-    (requiredMinuteOfDay excusedMinuteOfDay : Nat) : Option Nat :=
+def rule68AClockHourBlocks (requiredMinuteOfDay excusedMinuteOfDay : Nat) :
+    Option Nat :=
   if requiredMinuteOfDay < 1440 ∧ excusedMinuteOfDay < 1440 ∧
       requiredMinuteOfDay ≤ excusedMinuteOfDay then
     some (excusedMinuteOfDay / 60 + 1 - requiredMinuteOfDay / 60)
