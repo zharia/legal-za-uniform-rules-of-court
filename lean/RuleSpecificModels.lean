@@ -29612,7 +29612,7 @@ theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_clock_hour_capped_dail
     (h : Rule68AAppearanceFeeCompliant a) :
     a.dailyAppearanceFeeCents =
       min ((rule68AClockHourBlocks a.appearanceRequiredMinuteOfDay
-        a.appearanceExcusedMinuteOfDay).getD 0 * 21000) 168000 := h.2.2.2
+        a.appearanceExcusedMinuteOfDay).getD 0 * 21000) 168000 := h.2.2.2.2
 
 theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents
     (a : Rule68AIntermediaryAllowance)
