@@ -29591,34 +29591,14 @@ def rule19MediatedNoticeFixture : Rule19NoticeToDefend where
 example : Rule19OrdinaryNoticeCompliant rule19MediatedNoticeFixture := by
   simp [rule19MediatedNoticeFixture, Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
-    countRule19NoticeDaysWithMediation,
-    Rule19MediatedCalendarSequenceValid,
-    Rule19MediatedCalendarDayValid,
-    Rule19WeekdayForOrdinal,
-    Rule19MediatedCalendarDaysConsecutive,
-    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
-    gregorianDateOnOrBefore, gregorianDaysInMonth,
-    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
-    Rule19CountableCourtDayWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule19MediatedExampleCalendarWindow] <;> native_decide
+    countRule19NoticeDaysWithMediation] <;> native_decide
 
 example : ¬ Rule19OrdinaryNoticeCompliant
     { rule19MediatedNoticeFixture with
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 18 } := by
   simp [rule19MediatedNoticeFixture, Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
-    countRule19NoticeDaysWithMediation,
-    Rule19MediatedCalendarSequenceValid,
-    Rule19MediatedCalendarDayValid,
-    Rule19WeekdayForOrdinal,
-    Rule19MediatedCalendarDaysConsecutive,
-    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
-    gregorianDateOnOrBefore, gregorianDaysInMonth,
-    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
-    Rule19CountableCourtDayWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule19MediatedExampleCalendarWindow] <;> native_decide
+    countRule19NoticeDaysWithMediation] <;> native_decide
 
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
@@ -29627,17 +29607,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
-    countRule19NoticeDaysWithMediation,
-    Rule19MediatedCalendarSequenceValid,
-    Rule19MediatedCalendarDayValid,
-    Rule19WeekdayForOrdinal,
-    Rule19MediatedCalendarDaysConsecutive,
-    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
-    gregorianDateOnOrBefore, gregorianDaysInMonth,
-    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
-    Rule19CountableCourtDayWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule19MediatedExampleCalendarWindow] <;> native_decide
+    countRule19NoticeDaysWithMediation] <;> native_decide
 
 example : ¬ Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
@@ -29646,17 +29616,7 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
-    countRule19NoticeDaysWithMediation,
-    Rule19MediatedCalendarSequenceValid,
-    Rule19MediatedCalendarDayValid,
-    Rule19WeekdayForOrdinal,
-    Rule19MediatedCalendarDaysConsecutive,
-    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
-    gregorianDateOnOrBefore, gregorianDaysInMonth,
-    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
-    Rule19CountableCourtDayWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule19MediatedExampleCalendarWindow] <;> native_decide
+    countRule19NoticeDaysWithMediation] <;> native_decide
 
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
@@ -29667,17 +29627,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
-    countRule19NoticeDaysWithMediation,
-    Rule19MediatedCalendarSequenceValid,
-    Rule19MediatedCalendarDayValid,
-    Rule19WeekdayForOrdinal,
-    Rule19MediatedCalendarDaysConsecutive,
-    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
-    gregorianDateOnOrBefore, gregorianDaysInMonth,
-    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
-    Rule19CountableCourtDayWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule19MediatedExampleCalendarWindow] <;> native_decide
+    countRule19NoticeDaysWithMediation] <;> native_decide
 
 example : ¬ Rule19OrdinaryNoticeCompliant
     { rule19MediatedNoticeFixture with
@@ -29689,17 +29639,7 @@ example : ¬ Rule19OrdinaryNoticeCompliant
         fullDateSetIsComplete := False } } := by
   simp [rule19MediatedNoticeFixture, Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
-    countRule19NoticeDaysWithMediation,
-    Rule19MediatedCalendarSequenceValid,
-    Rule19MediatedCalendarDayValid,
-    Rule19WeekdayForOrdinal,
-    Rule19MediatedCalendarDaysConsecutive,
-    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
-    gregorianDateOnOrBefore, gregorianDaysInMonth,
-    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
-    Rule19CountableCourtDayWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule19MediatedExampleCalendarWindow] <;> native_decide
+    countRule19NoticeDaysWithMediation] <;> native_decide
 
 def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.fullResidentialOrBusinessAddressProvided ∧ n.postalAddressProvided ∧
