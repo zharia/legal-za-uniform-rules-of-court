@@ -22,9 +22,9 @@ A milestone percentage is the proportion of its **acceptance units fully accepte
 
 | Milestone | Acceptance units | Accepted | Completion | Supporting measured coverage / outstanding work |
 |---|---:|---:|---:|---|
-| M0 — baseline inventory | 7 baseline deliverables | 7/7 | **100%** | 91/91 Rule IDs, 38/38 active form IDs, 123/123 amendment records, 9/9 Divisions, 16/16 main/local seats indexed; 4,910 Lean declarations reconciled; Lean #1701 and Pages #3241 passed. Frozen code baseline 914bb71f101d7dbb2520f3195585f140285af9b5. |
-| M1 — Rules 1–18 | 24 Rule identifiers | 0/24 | **0%** | Rule 19 composes Rule 41A mediation suspension with ordinary 10-day notice and State default-judgment timing; it now also validates consecutive dates, State defendant classifications, field-level service-address conditions and late-notice/cost triggers. Lean #1712 passed the initial mediation clock; the expanded date/address/late-notice batch is under #1714 validation. Rule 1–18 units remain short of full source, clause, test and integration acceptance. |
-| M2 — Rules 19–37 | 23 Rule identifiers | 0/23 | **0%** | Rule 19 now has typed calendar continuity/weekday validation, all seven State-defendant categories, conditional address-field evidence, separate jurisdiction/irregularity preservation and late-notice costs gates; the full integrated evidence predicate is linked. Rule 20 now has trigger/content negatives, trigger-day, month-end, cross-year, leap-day and holiday-boundary tests, and the legacy model delegates to the canonical Gregorian-date model. Rule 22 now has explicit tests for both deadline branches, per-allegation dispositions, each Rule 22(4) gateway, irregular-step/Rule 30 consequences, month-end, invalid-date, leap-year and holiday boundaries. Rule 26's source-defined pleading clocks are inventoried; Rule 25(1)/(4)/(5) have direct mediation-adjusted boundary pairs (15/16, 10/11, 10/11 days); Rule 41A suspension composes with the underlying pleading deadline, five-day notice clock and Rule 25 automatic-bar clocks. Initial composition passed Lean #1710; all Rule 25(1)/(4)/(5) mediated boundaries passed Lean #1711; Pages #3281–#3285 passed the updated provenance and documentation checks. Rule 19's expanded tests are awaiting final Lean and Pages acceptance; its independent source/version and reviewer gates remain open. The notice-first route passed Lean #1709. No Rule is yet accepted against the full M2 exit gate. |
+| M0 — baseline inventory | 7 baseline deliverables | 7/7 | **100%** | 91/91 Rule IDs, 38/38 active form IDs, 123/123 amendment records, 9/9 Divisions, 16/16 main/local seats indexed; frozen baseline had 4,910 Lean declarations reconciled; current live provenance inventory is 4,952 declarations across eight modules. Lean #1701 and Pages #3241 passed at the frozen baseline. Frozen code baseline 914bb71f101d7dbb2520f3195585f140285af9b5. |
+| M1 — Rules 1–18 | 24 Rule identifiers | 0/24 | **0%** | Rules 1–18: 0/24 identifiers have met the complete M1 source, clause, test, version and integration exit gate. The Rule-by-Rule register and progress ledger record implementation coverage separately; no Rule is credited as accepted on declaration count alone. |
+| M2 — Rules 19–37 | 23 Rule identifiers | 0/23 | **0%** | Rule 19 now has typed calendar continuity/weekday validation, all seven State-defendant categories, conditional address-field evidence, separate jurisdiction/irregularity preservation and late-notice costs gates; the full integrated evidence predicate is linked. Rule 20 now has trigger/content negatives, trigger-day, month-end, cross-year, leap-day and holiday-boundary tests, and the legacy model delegates to the canonical Gregorian-date model. Rule 22 now has explicit tests for both deadline branches, per-allegation dispositions, each Rule 22(4) gateway, irregular-step/Rule 30 consequences, month-end, invalid-date, leap-year and holiday boundaries. The current 4,952-declaration provenance map is being reconciled against the latest eight-module tree; final Rule 19/20/22 Lean acceptance is pending. Rule 26's source-defined pleading clocks are inventoried; Rule 25(1)/(4)/(5) have direct mediation-adjusted boundary pairs (15/16, 10/11, 10/11 days); Rule 41A suspension composes with the underlying pleading deadline, five-day notice clock and Rule 25 automatic-bar clocks. Initial composition passed Lean #1710; all Rule 25(1)/(4)/(5) mediated boundaries passed Lean #1711; Pages #3281–#3285 passed the updated provenance and documentation checks. Rule 19's expanded tests are awaiting final Lean and Pages acceptance; its independent source/version and reviewer gates remain open. The notice-first route passed Lean #1709. No Rule is yet accepted against the full M2 exit gate. |
 | M3 — Rules 38–54 | 23 Rule identifiers | 0/23 | **0%** | All remain short of the full M3 exit gate; model/declaration presence is not counted as Rule completion. |
 | M4 — Rules 55–71 | 21 Rule identifiers | 0/21 | **0%** | Rule 69 endpoint-exclusive reservation dates and typed quarter-hour charging are implemented; Rule 70(1)–(9) and tariff overlays have broad models, with recent page-count boundary tests. No Rule is yet accepted against the complete M4 exit gate; historical source/version and independent-review work remains. |
 | M5 — forms | 38 active forms | 0/38 | **0%** | 38/38 have typed field-slot inventories; 37/38 have recorded page-image comparison (97.37%); full schema, Rule traceability and workflow closure remain outstanding. |
@@ -219,23 +219,23 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 | Order | Milestone | Acceptance units | Accepted | Completion | Current status |
 |---:|---|---:|---:|---:|---|
 | 0 | M0 | 7 | 7 | **100%** | Complete |
-| 1 | M1 | 24 Rule IDs | 0 | **0%** | In progress |
-| 2 | M2 | 23 Rule IDs | 0 | **0%** | In progress |
-| 3 | M3 | 23 Rule IDs | 0 | **0%** | In progress |
-| 4 | M4 | 21 Rule IDs | 0 | **0%** | In progress |
-| 5 | M5 | 38 forms | 0 | **0%** | In progress |
-| 6 | M6 | 123 instruments | 0 | **0%** | In progress |
-| 7 | M7 | 9 Divisions | 0 | **0%** | In progress |
-| 8 | M8 | 1 integrated gate | 0 | **0%** | Not started |
-| 9 | M9 | 1 candidate | 0 | **0%** | Not started |
-| 10 | A1 | 123 instruments | 0 | **0%** | Blocked until M9 |
-| 11 | A2 | 91 Rule IDs | 0 | **0%** | Blocked until M9 |
-| 12 | A3 | 1 repository-wide audit | 0 | **0%** | Blocked until M9 |
-| 13 | A4 | 38 forms | 0 | **0%** | Blocked until M9 |
-| 14 | A5 | 9 Divisions | 0 | **0%** | Blocked until M9 |
-| 15 | A6 | 1 whole-product audit | 0 | **0%** | Blocked until M9 |
-| 16 | A7 | 1 practitioner sign-off | 0 | **0%** | Blocked until M9 |
-| 17 | A8 | 1 release gate | 0 | **0%** | Blocked until A1–A7 |
+| 1 | M1 | 24 Rule IDs | 0 | **0%** | 0/24 Rule IDs accepted; implementation underway; full M1 exit gate unmet |
+| 2 | M2 | 23 Rule IDs | 0 | **0%** | 0/23 Rule IDs accepted; Rules 19/20/22 implementation batches awaiting final CI/source proof |
+| 3 | M3 | 23 Rule IDs | 0 | **0%** | 0/23 Rule IDs accepted; implementation work not yet accepted against M3 exit criteria |
+| 4 | M4 | 21 Rule IDs | 0 | **0%** | 0/21 Rule IDs accepted; implementation work not yet accepted against M4 exit criteria |
+| 5 | M5 | 38 forms | 0 | **0%** | 0/38 forms accepted; schema/image/workflow exit criteria remain open |
+| 6 | M6 | 123 instruments | 0 | **0%** | 0/123 instruments accepted; primary-source impact/version proof remains open |
+| 7 | M7 | 9 Divisions | 0 | **0%** | 0/9 Divisions accepted; circuit districts and per-seat applicability remain open |
+| 8 | M8 | 1 integrated gate | 0 | **0%** | 0/1 integrated gate accepted; blocked by M1–M7 |
+| 9 | M9 | 1 candidate | 0 | **0%** | 0/1 candidate accepted; blocked by M1–M8 |
+| 10 | A1 | 123 instruments | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 11 | A2 | 91 Rule IDs | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 12 | A3 | 1 repository-wide audit | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 13 | A4 | 38 forms | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 14 | A5 | 9 Divisions | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 15 | A6 | 1 whole-product audit | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 16 | A7 | 1 practitioner sign-off | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
+| 17 | A8 | 1 release gate | 0 | **0%** | 0/1 accepted; blocked until M9 or prior audit gates |
 
 **Status discipline:** use Not started, In progress, Partial, Blocked (with reason), or Complete. Mark Complete only when the exit gate is evidenced by committed artefacts and passing checks. Do not use declaration counts or percentages as proxies for legal completeness.
 
