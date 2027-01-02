@@ -1152,21 +1152,21 @@ example : Rule64ACriminalRecordTransferDue
 
 /- Rule 65: cross-Division appointment effects, registrar transmission
    and the prospective 1 December 2020 residence restriction are linked. -/
-example : ¬ Rule65CommissionerEnrolmentCompliant
+example : ¬ Rule65AppointmentCompliant
     ({ appointedByDivisionForAffidavitsOutsideRepublic := True
        commissionerResidesWithinRepublic := True
        appointmentDate := { year := 2021, month := 1, day := 1 } } :
        Rule65ForeignCommissioner) := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : Rule65CommissionerEnrolmentCompliant
+example : Rule65AppointmentCompliant
     ({ appointedByDivisionForAffidavitsOutsideRepublic := True
        commissionerResidesWithinRepublic := False
        appointmentDate := { year := 2021, month := 1, day := 1 } } :
        Rule65ForeignCommissioner) := by
-  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
