@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 2 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 5036 declarations
+**Inventory size:** 5030 declarations
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -10,11 +10,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/ProceduralFramework.lean | 280 |
 | lean/RuleSpecificModels.lean | 2899 |
 | lean/CivilActionSequenceModels.lean | 226 |
-| lean/TrialAndRemedialModels.lean | 401 |
+| lean/TrialAndRemedialModels.lean | 395 |
 | lean/CriminalAndTariffModels.lean | 209 |
 | lean/ScheduleFormCatalogue.lean | 644 |
 | lean/LocalDivisionDirectiveModels.lean | 123 |
-| **Total** | 5036 |
+| **Total** | 5030 |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11
@@ -1727,9 +1727,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 37 — pre-trial direction amendment
 **Rule/source references:** [Rule 37(11), source transcription line 3010](../Uniform-Rules-of-Court.md#L3010).
 **Declarations:** 3
-- structure Rule37PreTrialDirectionAmendment (L3875)
-- def Rule37CourtMayAmendPreTrialDirection (L3879)
-- def ValidRule37PreTrialDirectionAmendment (L3883)
+- structure Rule37PreTrialDirectionAmendment (L3825)
+- def Rule37CourtMayAmendPreTrialDirection (L3829)
+- def ValidRule37PreTrialDirectionAmendment (L3833)
 **Proof boundary:** represents the court's power to amend a direction made under Rule 37 before commencement of trial. It does not invent a separate deadline for the amendment itself.
 ### lean/TrialAndRemedialModels.lean — Rule 37B — administrative archiving
 **Rule/source references:** [Rule 37B, source line 3220](../Uniform-Rules-of-Court.md#L3220)
@@ -1823,12 +1823,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidTrialProcedureVariation (L1760)
 - structure TrialJudgeAdvocateConference (L1764)
 - def ValidTrialJudgeAdvocateConference (L1769)
-- structure Rule39ClosingReplyLimit (L4034)
-- def ValidRule39ClosingReplyLimit (L4042)
-- structure Rule39ThirdPartyEvidenceOrder (L4050)
-- def ValidRule39ThirdPartyEvidenceOrder (L4063)
-- structure Rule39RecordCertificationAndTranscript (L4076)
-- def ValidRule39RecordCertificationAndTranscript (L4091)
+- structure Rule39ClosingReplyLimit (L3984)
+- def ValidRule39ClosingReplyLimit (L3992)
+- structure Rule39ThirdPartyEvidenceOrder (L4000)
+- def ValidRule39ThirdPartyEvidenceOrder (L4013)
+- structure Rule39RecordCertificationAndTranscript (L4026)
+- def ValidRule39RecordCertificationAndTranscript (L4041)
 ### lean/TrialAndRemedialModels.lean — Rule 41 — withdrawal and settlement
 **Rule/source references:** [Rule 41, source line 3660](../Uniform-Rules-of-Court.md#L3660)
 **Declarations:** 28
@@ -1964,31 +1964,31 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 27
 - structure IndigentLitigantApplication (L3235)
 - def ValidIndigentLitigantApplication (L3244)
-- structure Rule40ContinuationApplication (L4115)
-- def ValidRule40ContinuationApplication (L4122)
-- structure Rule40RegistrarReferral (L4128)
-- def Rule40RegistrarMayRefer (L4135)
-- def ValidRule40RegistrarReferral (L4139)
-- structure Rule40AttorneyMeritsInquiry (L4142)
-- def ValidRule40AttorneyMeritsInquiry (L4151)
-- structure Rule40ReplacementPractitioner (L4160)
-- def Rule40ReplacementNominationAvailable (L4165)
-- structure Rule40RosterRotation (L4170)
-- def ValidRule40RosterRotation (L4175)
-- structure Rule40PractitionerWithdrawal (L4180)
-- def ValidRule40PractitionerWithdrawal (L4186)
-- structure Rule40LegacyOpponentChallenge (L4195)
-- def Rule40LegacyOpponentMayChallenge (L4202)
-- def ValidRule40LegacyOpponentChallenge (L4206)
-- structure Rule40GratuitousRepresentationStatement (L4210)
-- def ValidRule40GratuitousRepresentationStatement (L4216)
-- structure Rule40ProcessWithoutFee (L4223)
-- def ValidRule40ProcessWithoutFee (L4235)
-- structure Rule40IndigentRecordHeading (L4247)
-- def ValidRule40IndigentRecordHeading (L4252)
-- structure Rule40LegacyCostsDistribution (L4256)
-- def Rule40LegacyAttorneyMayIncludeOrdinaryFeesAndDisbursements (L4265)
-- def ValidRule40LegacyCostsDistribution (L4269)
+- structure Rule40ContinuationApplication (L4065)
+- def ValidRule40ContinuationApplication (L4072)
+- structure Rule40RegistrarReferral (L4078)
+- def Rule40RegistrarMayRefer (L4085)
+- def ValidRule40RegistrarReferral (L4089)
+- structure Rule40AttorneyMeritsInquiry (L4092)
+- def ValidRule40AttorneyMeritsInquiry (L4101)
+- structure Rule40ReplacementPractitioner (L4110)
+- def Rule40ReplacementNominationAvailable (L4115)
+- structure Rule40RosterRotation (L4120)
+- def ValidRule40RosterRotation (L4125)
+- structure Rule40PractitionerWithdrawal (L4130)
+- def ValidRule40PractitionerWithdrawal (L4136)
+- structure Rule40LegacyOpponentChallenge (L4145)
+- def Rule40LegacyOpponentMayChallenge (L4152)
+- def ValidRule40LegacyOpponentChallenge (L4156)
+- structure Rule40GratuitousRepresentationStatement (L4160)
+- def ValidRule40GratuitousRepresentationStatement (L4166)
+- structure Rule40ProcessWithoutFee (L4173)
+- def ValidRule40ProcessWithoutFee (L4185)
+- structure Rule40IndigentRecordHeading (L4197)
+- def ValidRule40IndigentRecordHeading (L4202)
+- structure Rule40LegacyCostsDistribution (L4206)
+- def Rule40LegacyAttorneyMayIncludeOrdinaryFeesAndDisbursements (L4215)
+- def ValidRule40LegacyCostsDistribution (L4219)
 ### lean/TrialAndRemedialModels.lean — Rule 47A — legal-aid security exemption
 **Declarations:** 2
 - structure LegalAidSecurityPosition (L3254)
@@ -2031,26 +2031,26 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def AffidavitEvidencePermitted (L3312)
 - structure AudiovisualEvidenceApplication (L3316)
 - def ValidAudiovisualEvidenceApplication (L3324)
-- structure Rule38ThingProductionSubpoena (L3890)
-- def ValidRule38ThingProduction (L3904)
-- structure Rule38DocumentReturnEntitlement (L3916)
-- def ValidRule38DocumentReturnEntitlement (L3921)
-- structure Rule38CommissionApplication (L3925)
-- def Rule38CommissionOrderAvailable (L3933)
-- def ValidRule38CommissionOrder (L3937)
-- structure Rule38CommissionSubpoena (L3941)
-- def ValidRule38CommissionSubpoena (L3946)
-- inductive Rule38CommissionExaminationMode (L3950)
-- structure Rule38CommissionExamination (L3955)
-- def ValidRule38CommissionExamination (L3961)
-- structure Rule38CommissionObjection (L3970)
-- def ValidRule38CommissionObjection (L3976)
-- structure Rule38CommissionRecord (L3982)
-- def ValidRule38CommissionRecord (L3993)
-- structure Rule38AudiovisualOrder (L4004)
-- def ValidRule38AudiovisualOrder (L4013)
-- structure Rule38AudiovisualLinkDefinition (L4020)
-- def ValidRule38AudiovisualLinkDefinition (L4026)
+- structure Rule38ThingProductionSubpoena (L3840)
+- def ValidRule38ThingProduction (L3854)
+- structure Rule38DocumentReturnEntitlement (L3866)
+- def ValidRule38DocumentReturnEntitlement (L3871)
+- structure Rule38CommissionApplication (L3875)
+- def Rule38CommissionOrderAvailable (L3883)
+- def ValidRule38CommissionOrder (L3887)
+- structure Rule38CommissionSubpoena (L3891)
+- def ValidRule38CommissionSubpoena (L3896)
+- inductive Rule38CommissionExaminationMode (L3900)
+- structure Rule38CommissionExamination (L3905)
+- def ValidRule38CommissionExamination (L3911)
+- structure Rule38CommissionObjection (L3920)
+- def ValidRule38CommissionObjection (L3926)
+- structure Rule38CommissionRecord (L3932)
+- def ValidRule38CommissionRecord (L3943)
+- structure Rule38AudiovisualOrder (L3954)
+- def ValidRule38AudiovisualOrder (L3963)
+- structure Rule38AudiovisualLinkDefinition (L3970)
+- def ValidRule38AudiovisualLinkDefinition (L3976)
 **Proof boundary:** covers trial subpoenas, Form 16/16A, document/thing production and inspection, privilege exceptions, registrar protection, 10-day lodging/location and five-day party notice, return after inspection, oral evidence default and affidavit exception, commission applications/subpoenas/examination modes/objections/recording/return, and audiovisual-link applications/directions/real-time definition. Complete remedies, costs, all commissioner terms and adversarial cases remain open.
 ### lean/TrialAndRemedialModels.lean — Rule 37A — judicial case management
 **Rule/source references:** [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021)
@@ -2154,15 +2154,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure CriminalFullCourtAppeal (L3798)
 - def ValidCriminalFullCourtAppeal (L3809)
 **Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
-### lean/TrialAndRemedialModels.lean — Rule 67 — court fees
-**Rule/source references:** [Rule 67, source line 5953](../Uniform-Rules-of-Court.md#L5953)
-**Declarations:** 6
-- inductive Rule67FeeItem (L3823)
-- def rule67FeeCents (L3830)
-- theorem rule67_certificate_fee_is_two_rand (L3834)
-- theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L3837)
-- structure Rule67FeeClaim (L3840)
-- def Rule67FeeClaimCompliant (L3845)
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 **Rule/source references:** [Rule 54, baseline transcription line 5324](../Uniform-Rules-of-Court.md#L5324)
 **Declarations:** 4
@@ -3386,9 +3377,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 49A — criminal appeals to the full court
 **Declarations:** 0
 **Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
-### lean/TrialAndRemedialModels.lean — Rule 67 — court fees
-**Declarations:** 0
-**Rule/source references:** [Rule 67, source line 5953](../Uniform-Rules-of-Court.md#L5953)
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 **Declarations:** 0
 **Rule/source references:** [Rule 54, baseline transcription line 5324](../Uniform-Rules-of-Court.md#L5324)
@@ -6409,10 +6397,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 33(2)(b) — selected set-down procedure
 **Rule/source references:** [Rule 33(2)(b), supplied source lines 2354–2397](../Uniform-Rules-of-Court.md#L2354-L2397)
 **Declarations:** 4
-- inductive Rule33SpecialCaseSetDownProcedure (L5480)
-- structure Rule33SpecialCaseSetDownChoice (L5485)
-- def Rule33SpecialCaseSetDownChoiceCompliant (L5490)
-- theorem rule33_selected_setdown_procedure_must_be_convenient (L5496)
+- inductive Rule33SpecialCaseSetDownProcedure (L5430)
+- structure Rule33SpecialCaseSetDownChoice (L5435)
+- def Rule33SpecialCaseSetDownChoiceCompliant (L5440)
+- theorem rule33_selected_setdown_procedure_must_be_convenient (L5446)
 **Proof boundary:** set-down is represented as an explicit choice between trial procedure and opposed-application procedure; the chosen mode must be the one identified as convenient. Positive witnesses cover either selected mode and a negative witness rejects selection of a mode that is not convenient. This does not resolve the comparative judgement of convenience, remaining Rule 33 judicial discretion, or the full source/version audit.
 ### lean/TrialAndRemedialModels.lean — Rule 34(14) — extended application contexts
 **Rule/source references:** [Rule 34(14), supplied source transcription line 2484](../Uniform-Rules-of-Court.md#L2484).
