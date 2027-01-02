@@ -2488,15 +2488,6 @@ theorem rule30_christmas_trigger_counts_ten_court_days :
 /-! Rule 29 and Rule 30 court-day deadline boundary matrix:
     month-end, year rollover, leap day and public-holiday crossings. -/
 
-example : rule29TrialSetDownNoticeExpiry { year := 2027, month := 1, day := 28 } =
-    some { year := 2027, month := 2, day := 11 } := by native_decide
-example : rule29TrialSetDownNoticeExpiry { year := 2026, month := 12, day := 17 } =
-    some { year := 2027, month := 1, day := 4 } := by native_decide
-example : rule29TrialSetDownNoticeExpiry { year := 2028, month := 2, day := 28 } =
-    some { year := 2028, month := 3, day := 13 } := by native_decide
-example : rule29TrialSetDownNoticeExpiry { year := 2027, month := 3, day := 17 } =
-    some { year := 2027, month := 4, day := 5 } := by native_decide
-
 example : rule30NoticeExpiry { year := 2027, month := 1, day := 28 } =
     some { year := 2027, month := 2, day := 11 } := by native_decide
 example : rule30NoticeExpiry { year := 2026, month := 12, day := 17 } =
@@ -2524,8 +2515,6 @@ example : rule30ApplicationExpiry { year := 2028, month := 2, day := 28 } =
 example : rule30ApplicationExpiry { year := 2027, month := 3, day := 17 } =
     some { year := 2027, month := 4, day := 26 } := by native_decide
 
-example : rule29TrialSetDownNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by
-  native_decide
 example : rule30NoticeExpiry { year := 2027, month := 2, day := 30 } = none := by
   native_decide
 example : rule30CureExpiry { year := 2027, month := 2, day := 30 } = none := by
@@ -14402,6 +14391,18 @@ example : rule28CourtAuthorisedAmendmentExpiry { year := 2026, month := 2, day :
   native_decide
 
 example : rule28ConsequentialAdjustmentExpiry { year := 2026, month := 2, day := 30 } = none := by
+  native_decide
+
+example : rule29TrialSetDownNoticeExpiry { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule29TrialSetDownNoticeExpiry { year := 2026, month := 12, day := 17 } =
+    some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule29TrialSetDownNoticeExpiry { year := 2028, month := 2, day := 28 } =
+    some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule29TrialSetDownNoticeExpiry { year := 2027, month := 3, day := 17 } =
+    some { year := 2027, month := 4, day := 5 } := by native_decide
+
+example : rule29TrialSetDownNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by
   native_decide
 
 def Rule29TrialNoticeDateTimely
