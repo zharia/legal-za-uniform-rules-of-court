@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 2 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 5016 declarations
+**Inventory size:** 5019 declarations
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -6520,3 +6520,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule50HearingDateTimeline2026 (L49273)
 - def Rule50HearingDateTimelineCompliant2026 (L49284)
 **Proof boundary:** The timeline binds simultaneous registrar record lodging, a 40-court-day hearing lead unless all parties consent in writing to an earlier date, 20-court-day set-down notice, 15-court-day certified-record service, appellant heads and 10-court-day respondent heads. Eight regression examples exercise the exact no-consent limits, the written-consent alternative, one-day-late notice/service/heads, and failure to lodge the record at the hearing-date application.
+
+
+### lean/LocalDivisionDirectiveModels.lean — GN 7648/2026 — main/local seat jurisdiction transition
+**Declarations:** 3
+- structure GN7648TrialRollTransitionFacts (L647)
+- def GN7648TrialRollTransitionCompliant (L652)
+- theorem gn7648_unconcluded_trial_roll_matters_retain_prior_seat_allocation (L658)
+**Rule/source references:** GN 7648, Government Gazette 54935, 2 July 2026, paragraph 2 and Schedule, printed pp. 4–10; [official Gazette PDF](https://justice.gov.za/legislation/notices/2026/20260702-gg54935gon7648-SupCourts-Jurisdiction.pdf).
+**Proof boundary:** Encodes the transitional treatment for proceedings already placed on the trial roll before 1 July 2026 and not concluded before that date. It requires those proceedings to be concluded under the prior seat allocation, as if GN 7648 had not been published. It does not compute magisterial-district geometry, seat selection or circuit jurisdiction.
