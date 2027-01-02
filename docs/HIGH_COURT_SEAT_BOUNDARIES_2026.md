@@ -65,7 +65,7 @@ GN 7648 withdraws the prior jurisdiction notices for Limpopo, Gauteng/North West
 
 - The entire Ekurhuleni Magisterial District: Palm Ridge and Benoni, Boksburg, Brakpan, Daveyton, Germiston, Kempton Park, Nigel, Springs, Tembisa and Tsakane Sub-Districts.
 - The entire Johannesburg Magisterial District: Johannesburg and Alexandra, Booysens, Lenasia, Randburg, Roodepoort and Soweto Sub-Districts.
-- The entire Sedibeng Magisterial District: Vereeniging and Lesedi (Heidelberg), Midvaal (Meyerton), Sebokeng and Vanderbijlpark Sub-Districts.
+- The entire Sedibeng Magisterial District: Vereeniging and Lesedi (Heidelberg), Midvaal (Meyerton), Sebokeng and Van der Bijlpark Sub-Districts.
 - The entire West Rand Magisterial District: Krugersdorp and Fochville, Kagiso, (Merafong) Oberholzer, Randfontein and Westonaria Sub-Districts.
 
 ### KwaZulu-Natal
@@ -80,7 +80,7 @@ GN 7648 withdraws the prior jurisdiction notices for Limpopo, Gauteng/North West
 
 **Durban — local seat (printed pp. 7–8)**
 
-- eThekwini: Durban and eThekwini North (Ntuzuma), eThekwini South (Mlazi) and eThekwini West (Pinetown) Sub-Districts.
+- eThekwini: Durban and eThekwini North (Ntuzuma), eThekwini South (Emlazi) and eThekwini West (Pinetown) Sub-Districts.
 - iLembe: KwaDukuza and Maphumulo and Ndwedwe Sub-Districts.
 - Ugu: Port Shepstone and Umdoni (Scottburgh), Umuziwabantu (Harding) and Umzumbe Sub-Districts.
 - King Cetshwayo: Empangeni (eMthonjaneni) and Nkandla and Mlalazi (Eshowe) Sub-Districts.
