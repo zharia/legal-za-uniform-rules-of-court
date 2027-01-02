@@ -36,6 +36,6 @@ The former predicate prohibited any Republic-resident commissioner, irrespective
 
 ## Change record
 
-Code commits: `0a5350fe3c926feda927a89129af8ed4c1bc6cd8`, `f08f599a56c8191d602f677cb63fd2e45934b3b8`, `83eaf6d9a1da2cb3f7dfbec6724024cb19b56f6e` and final regression batch `c0cfbcce316abc74d1340da7911a2dced70c19e8`.  
-Latest provenance line refresh: `4724c23dfb9891866607e7a221758b47e6c2573e` (4,989 total declarations; no declaration-count change in the final test-only refinement).  
+Code commits: `0a5350fe3c926feda927a89129af8ed4c1bc6cd8`, `f08f599a56c8191d602f677cb63fd2e45934b3b8`, `83eaf6d9a1da2cb3f7dfbec6724024cb19b56f6e`, `c0cfbcce316abc74d1340da7911a2dced70c19e8` and theorem repair `bbd8dc8e4dd4489177bdf7f4ea506b736adb21da`.  
+Latest provenance line refresh: `1e09dac8ca049d3e5b0b48a74d9dc6656e6d8c8c` (4,989 total declarations; no declaration-count change in the final test-only refinement).  
 Lean and Pages validation: pending at the time of this audit entry.
