@@ -1,5 +1,15 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 61 actor/timing integration
+
+Added `Rule61ActorScopedInterpretationServiceCompliant` to compose the separate court/party/representative understanding triggers and pre-employment inquiry constraints with the existing interpreter service, competence, oath and costs contract. Three integrated witnesses accept a valid actor-triggered service route, reject missing service where a party does not understand the evidence, and reject a competence inquiry conducted after employment. The actor and timing models are now part of the integrated compliance predicate rather than detached helper structures.
+
+- Code: `f989727b7f2ba7d3ae8f883d309f558825a4c90e`.
+- Provenance: `8ed2b760536dced2c81d37e1b7a0b3a90b434d86`; inventory **4,988 declaration occurrences across eight modules**.
+- Rule58–61 audit: `fdc29be07230a921e534ba8e553f30c1ee9d61b9`; semantic register: `50d8c6cd6408a585ddfb52db04176a4f9cc35aef`; matrix: `45c90457daa94fe46882c7a4c770d87f50482283`.
+- Lean/Pages validation pending. Rule61 still requires source/version and inquiry evidence-record proof plus independent review.
+
+
 ## 2 January 2027 — Rule 62 base filing and inspection matrix
 
 Added ten direct positive/negative Rule 62(3)–(7) witnesses: concise consecutive paragraph numbering; exact five-day bundle timing with secured pages and complete index; attorney particulars on a represented respondent's affidavit; registrar rejection only where non-compliance exists; and registrar-office inspection/copy permission only for a party or personally interested person with leave on good cause. Existing tests cover additional-judge copies, printing/reproduction, and the exhibit/facsimile exception.
