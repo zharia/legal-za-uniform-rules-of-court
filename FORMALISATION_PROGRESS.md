@@ -1,5 +1,14 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 24(5)/Rule 30(2) compositional gate
+
+Added Rule24Rule30ApplicationAdmissible and a projection theorem. The composed route requires (1) a Rule 24 non-compliant reconvention, (2) the Rule 24 permission for the other party to act, (3) an irregular step, and (4) Rule 30 application admissibility. Positive and negative witnesses prove that a Rule 24 defect can enter the Rule 30 route only when Rule 30's independent party, notice, particulars and date gates are met; a compliant reconvention cannot use the Rule 24(5) route.
+
+Code commit: 83eb1f5baedd36224b4c0d79e792881a357e08ba. Provenance commit: 19a15bf9f02764044a9adb87306096410afcfda7; exact inventory is now 4,962 declarations across eight modules. Audit documentation updated in 3c856c42957c4476644cc7c92a9c694ecd9ad81b.
+
+Validation history: Lean #1742 failed on stale Rule 24 projections after the Rules 18/20 split; #1743 also included those stale projections and five malformed Rule 27 fixture field indentations. Both defects were corrected in commits bc6e89afbf8ddb375a0d8e371f56496bdebf7c40 and 5840b69cdf88f9f4f64a864d201a2b4f1ed4e903. Lean #1744/#1745 are the subsequent code gates; the Rule 24/Rule 30 composition is newer and requires a fresh Lean run. Pages #3359–#3361 passed for the earlier provenance/Rule 24 documentation; #3362 is the Rule 27 documentation run; the latest Rule 24 composition Pages run is pending.
+
+
 ## 2 January 2027 — Rule 24 particulars separation and Rule 27 remedy alternatives
 
 - **Rule 24 implementation:** split the combined Rules 18/20 particulars proposition into two independently testable predicates; added independent negative witnesses for each, and a positive witness confirming that repeating party names/descriptions is permitted just as omitting them is. Existing negative witnesses continue to cover no permitted delivery route, plaintiff refusal without court permission, defective heading, missing title and omitted subsequent title.
