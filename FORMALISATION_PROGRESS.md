@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 29/30 and Rule 31/32 integrated Lean acceptance
+
+The Rule 29/30 and Rule 31/32 date batch passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1763](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53306423294). This includes Rule 29 trial-notice expiry and direct last-day/next-day witnesses; Rule 30 notice, cure and application boundaries; Rule 31 Form 2C paid-rescission forward/backward 10-court-day functions; and Rule 32 15-day application/hearing and five-day affidavit cutoffs, with calendar/invalid-date coverage. Rule34's later date batch is being validated separately in #1764.
+
+
 ## 2 January 2027 — Rule 34 calendar and costs-notice completion
 
 Rule 34's 15-day offer-acceptance, 10-day performance, 5-day judgment-application notice and 5-day costs-reconsideration periods now have month-end, cross-year, leap-day, public-holiday and invalid-date witnesses. Added the previously missing Rule 34(9) five-day costs-application notice resolver and the same boundary suite. One named declaration added; provenance now 4,978 declarations across eight modules. Rule34 audit, semantic register, matrix, M3 plan and source coverage have been updated.
