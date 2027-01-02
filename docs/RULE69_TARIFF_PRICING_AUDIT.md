@@ -49,8 +49,10 @@ All amounts are integer cents. No fractional-cent conversion, rounding conventio
 | Application mismatch / multiple-scale rejection | 2 | 2 | 100% |
 | Explicit C costs-order scale and unopposed minimum-hour price | 1 | 1 | 100% |
 | Omitted costs-order scale defaults to A | 1 | 1 | 100% |
+| Additional-practitioner Rule 67A(4)(b) scale accepted | 1 | 1 | 100% |
+| Additional-practitioner scale mismatch rejected | 1 | 1 | 100% |
 | Default-A order rejects a Scale B charge | 1 | 1 | 100% |
-| **Total direct pricing examples** | **15** | **15** | **100%** |
+| **Total direct pricing examples** | **17** | **17** | **100%** |
 
 Two additional theorems expose the price ceiling and the costs-order scale identity. Existing quarter-hour duration examples and the Rule 69 reservation-date regression set are retained.
 
@@ -63,6 +65,6 @@ Two additional theorems expose the price ceiling and the costs-order scale ident
 
 ## Change record
 
-- Code: `6ddd0f718bb21cc5339593d49a5029461c946d70` (priced charge and scale tests); `b22312e125350aabd17985fee90d8f24e57454cc` (cost-order/default-scale composition).
-- Provenance: `c96993dd1f947644de40af3a6d79a0a74a04aa26` — exact inventory **5,048 declaration occurrences / 5,046 unique module-qualified keys** across eight modules.
-- Lean run #1833 validates the integrated code head; Pages run #3645 validates the provenance/documentation head. Acceptance is not claimed until both runs pass.
+- Code: `6ddd0f718bb21cc5339593d49a5029461c946d70` (priced charge and initial scale tests); `b22312e125350aabd17985fee90d8f24e57454cc` (initial Rule 67A composition); `1d7e50b17244099ea7fc1e9719470f4d92c1768a` (separate general/additional-practitioner scale branches); `cfccc35128935716a72916b3c69f108a1b57b4d1` (additional-practitioner scale positive/negative witnesses).
+- Provenance: `2b6ac72053d962e88b0bf08355169b31e5d05bd1` — exact inventory **5,048 declaration occurrences / 5,046 unique module-qualified keys** across eight modules.
+- Lean run #1835 validates the integrated code head; Pages run #3651 validates the provenance/documentation head. Acceptance is not claimed until both runs pass.
