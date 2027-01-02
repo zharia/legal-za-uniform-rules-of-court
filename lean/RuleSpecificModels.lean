@@ -14266,6 +14266,21 @@ example : rule28ConsequentialAdjustmentExpiry { year := 2027, month := 3, day :=
     some { year := 2027, month := 4, day := 12 } := by
   native_decide
 
+example : rule28ObjectionExpiry { year := 2026, month := 2, day := 30 } = none := by
+  native_decide
+
+example : rule28LeaveApplicationExpiry { year := 2026, month := 2, day := 30 } = none := by
+  native_decide
+
+example : rule28UnopposedAmendmentExpiry { year := 2026, month := 2, day := 30 } = none := by
+  native_decide
+
+example : rule28CourtAuthorisedAmendmentExpiry { year := 2026, month := 2, day := 30 } = none := by
+  native_decide
+
+example : rule28ConsequentialAdjustmentExpiry { year := 2026, month := 2, day := 30 } = none := by
+  native_decide
+
 def Rule29TrialNoticeDateTimely
     (notificationDate noticeDeliveryDate : GregorianDate) : Bool :=
   match rule29TrialSetDownNoticeExpiry notificationDate with
