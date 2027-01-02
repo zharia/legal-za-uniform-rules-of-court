@@ -2544,6 +2544,51 @@ def ruleCourtDayDeadlineSpecification (ruleNumber subrule amount : Nat)
     lastDayIncluded := true
     courtMayVary := false }
 
+/-! Rule 31(6) and Rule 32(2)–(3) court-day date functions. Rule 31
+    expressly excludes weekends/public holidays for the paid-rescission
+    service/hearing interval. Rule 32 uses the Rule 1 court-day convention
+    for the 15-day application/hearing periods and five-day defence affidavit. -/
+
+def rule31PaidRescissionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 31 6 10
+    "service of Form 2C paid-rescission application before hearing"
+
+def rule31PaidRescissionEarliestHearingDate (serviceDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule31PaidRescissionDeadlineSpecification
+    serviceDate 40 .none 0
+
+def rule31PaidRescissionLatestServiceDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule31PaidRescissionDeadlineSpecification
+    hearingDate 40
+
+def rule32ApplicationDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 32 2 15
+    "date of delivery of the defendant's plea"
+
+def rule32ApplicationExpiry (pleaDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule32ApplicationDeadlineSpecification
+    pleaDate 40 .none 0
+
+def rule32HearingLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 32 2 15
+    "date of delivery of summary-judgment application"
+
+def rule32HearingEarliestDate (applicationDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule32HearingLeadTimeSpecification
+    applicationDate 40 .none 0
+
+def rule32DefendantAffidavitDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 32 3 5
+    "date of summary-judgment hearing"
+
+def rule32DefendantAffidavitLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule32DefendantAffidavitDeadlineSpecification
+    hearingDate 30
+
 /-! Rule 49(1)(c): a party is not compelled to request reasons. If the court
     declares that reasons will be furnished on application and a party elects
     to request them, the request is due within ten Rule 1 court days after the
@@ -15019,6 +15064,75 @@ theorem rule31_confession_requires_actual_confession_personal_signature_and_inde
       (c.witnessedByDefendantAttorneyNotPlaintiffAttorney ∨
         c.alternativelyVerifiedByAffidavit) :=
   ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-! Rule 31/32 court-day date boundary witnesses. -/
+
+example : rule31PaidRescissionEarliestHearingDate
+    { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule31PaidRescissionEarliestHearingDate
+    { year := 2026, month := 12, day := 17 } =
+    some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule31PaidRescissionEarliestHearingDate
+    { year := 2028, month := 2, day := 28 } =
+    some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule31PaidRescissionEarliestHearingDate
+    { year := 2027, month := 3, day := 17 } =
+    some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule31PaidRescissionEarliestHearingDate
+    { year := 2027, month := 2, day := 30 } = none := by native_decide
+
+example : rule31PaidRescissionLatestServiceDate
+    { year := 2027, month := 2, day := 18 } =
+    some { year := 2027, month := 2, day := 4 } := by native_decide
+example : rule31PaidRescissionLatestServiceDate
+    { year := 2027, month := 1, day := 4 } =
+    some { year := 2026, month := 12, day := 17 } := by native_decide
+
+example : rule32ApplicationExpiry
+    { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule32ApplicationExpiry
+    { year := 2026, month := 12, day := 17 } =
+    some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule32ApplicationExpiry
+    { year := 2028, month := 2, day := 28 } =
+    some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule32ApplicationExpiry
+    { year := 2027, month := 3, day := 17 } =
+    some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule32ApplicationExpiry
+    { year := 2027, month := 2, day := 30 } = none := by native_decide
+
+example : rule32HearingEarliestDate
+    { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule32HearingEarliestDate
+    { year := 2026, month := 12, day := 17 } =
+    some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule32HearingEarliestDate
+    { year := 2028, month := 2, day := 28 } =
+    some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule32HearingEarliestDate
+    { year := 2027, month := 3, day := 17 } =
+    some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule32HearingEarliestDate
+    { year := 2027, month := 2, day := 30 } = none := by native_decide
+
+example : rule32DefendantAffidavitLatestDate
+    { year := 2027, month := 2, day := 18 } =
+    some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule32DefendantAffidavitLatestDate
+    { year := 2027, month := 1, day := 4 } =
+    some { year := 2026, month := 12, day := 24 } := by native_decide
+example : rule32DefendantAffidavitLatestDate
+    { year := 2028, month := 3, day := 20 } =
+    some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule32DefendantAffidavitLatestDate
+    { year := 2027, month := 4, day := 12 } =
+    some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule32DefendantAffidavitLatestDate
+    { year := 2027, month := 2, day := 30 } = none := by native_decide
 
 structure Rule31DefaultJudgmentFacts where
   claimIsNotDebtOrLiquidatedDemand : Prop
