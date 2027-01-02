@@ -82,7 +82,7 @@ GN 7648 withdraws the prior jurisdiction notices for Limpopo, Gauteng/North West
 
 - eThekwini: Durban and eThekwini North (Ntuzuma), eThekwini South (Mlazi) and eThekwini West (Pinetown) Sub-Districts.
 - iLembe: KwaDukuza and Maphumulo and Ndwedwe Sub-Districts.
-- Ugu: Port Shepstone and Umdoni (Scottburgh), uMzumbe and uMuzibabantu (Harding) Sub-Districts.
+- Ugu: Port Shepstone and Umdoni (Scottburgh), Umuziwabantu (Harding) and Umzumbe Sub-Districts.
 - King Cetshwayo: Empangeni (eMthonjaneni) and Nkandla and Mlalazi (Eshowe) Sub-Districts.
 - uMkhanyakude: Ubombo and Ingwavuma, Mtubatuba and uMhlabuyalingana (Manguzi) Sub-Districts.
 - Zululand: Ulundi and AbaQulusi (Vryheid), Nongoma and uPhongolo Sub-Districts.
