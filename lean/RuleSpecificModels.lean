@@ -23845,6 +23845,61 @@ def Rule63MagistratesPowerOfAttorneyExemption
   d.lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney →
     (d.documentKind = .powerOfAttorney ∧ d.dulySignedAndAttestedByTwoCompetentWitnesses)
 
+/-! Rule 63(1) signed-document scope is distinct from the authenticator's
+    signature required by the ordinary Rule 63(2) route. -/
+
+structure Rule63SignedDocumentScope where
+  authentication : Rule63ForeignDocumentAuthentication
+  underlyingDocumentSignedByPurportedSignatory : Prop
+
+def Rule63SignedDocumentAuthenticationSufficient
+    (s : Rule63SignedDocumentScope) : Prop :=
+  s.underlyingDocumentSignedByPurportedSignatory ∧
+    Rule63AuthenticationSufficient s.authentication
+
+def Rule63SignedDocumentCourtAcceptancePower
+    (s : Rule63SignedDocumentScope) : Prop :=
+  s.underlyingDocumentSignedByPurportedSignatory ∧
+    Rule63CourtOrPublicOfficeAcceptancePower s.authentication
+
+example : Rule63SignedDocumentAuthenticationSufficient
+    { authentication := rule63OrdinaryAuthenticationFixture
+      underlyingDocumentSignedByPurportedSignatory := True } := by
+  simp [Rule63SignedDocumentAuthenticationSufficient,
+    Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
+    rule63OrdinaryAuthenticationFixture]
+
+example : ¬ Rule63SignedDocumentAuthenticationSufficient
+    { authentication := rule63OrdinaryAuthenticationFixture
+      underlyingDocumentSignedByPurportedSignatory := False } := by
+  simp [Rule63SignedDocumentAuthenticationSufficient,
+    Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
+    rule63OrdinaryAuthenticationFixture]
+
+example : Rule63SignedDocumentCourtAcceptancePower
+    { authentication := {
+        rule63OrdinaryAuthenticationFixture with
+        authenticationAtForeignPlace := False
+        authenticatorSignsAuthentication := False
+        authenticatorSealAffixed := False
+        courtOrPublicOfficeSatisfiedActuallySigned := True }
+      underlyingDocumentSignedByPurportedSignatory := True } := by
+  simp [Rule63SignedDocumentCourtAcceptancePower,
+    Rule63CourtOrPublicOfficeAcceptancePower, Rule63DocumentDefinitionCompliant,
+    rule63OrdinaryAuthenticationFixture]
+
+example : ¬ Rule63SignedDocumentCourtAcceptancePower
+    { authentication := {
+        rule63OrdinaryAuthenticationFixture with
+        authenticationAtForeignPlace := False
+        authenticatorSignsAuthentication := False
+        authenticatorSealAffixed := False
+        courtOrPublicOfficeSatisfiedActuallySigned := True }
+      underlyingDocumentSignedByPurportedSignatory := False } := by
+  simp [Rule63SignedDocumentCourtAcceptancePower,
+    Rule63CourtOrPublicOfficeAcceptancePower, Rule63DocumentDefinitionCompliant,
+    rule63OrdinaryAuthenticationFixture]
+
 theorem rule63_hague_apostille_is_a_sufficient_authentication_route
     (d : Rule63ForeignDocumentAuthentication)
     (h : d.apostilleFromHagueConventionState) :
