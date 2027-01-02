@@ -1,5 +1,15 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 63 underlying document signature scope
+
+Separated the underlying document's purported signatory from the authenticator's own signature. Added `Rule63SignedDocumentScope`, an integrated ordinary-authentication predicate and a signed-document court/public-office discretion predicate. Four witnesses accept a signed ordinary document, reject an unsigned document, accept discretionary Rule 63(4) treatment for a signed document, and reject it for an unsigned document. This closes the prior model gap in which authentication signature and underlying document signature were not separately represented.
+
+- Code: `1b1087f3aa754bc48263dba7d5ccbebddb49ee8d`.
+- Provenance: `4d2dc6ef7e7c9d072ac7bcced20e26f5e1f07db3`; inventory **4,987 declaration occurrences across eight modules**.
+- Rule63 audit: `2bebb460da8472c6bf90ad27fe9099dc6dcc8741`; semantic register: `9fea08ccbbacffaedbce295449391f52499b75dd`; matrix: `a990d4a8102dccf561e44ab88b69e16698af45f4`.
+- Lean/Pages validation pending. Remaining Rule 63 boundaries are context interpretation, opaque section 8 officer definition, Convention/source/version proof and independent review.
+
+
 ## 2 January 2027 — Rule 61 actor-specific interpreter and pre-employment inquiry model
 
 Rule 61(1) now has a separate actor model for the court, a party and that party's representative. Each actor independently triggers interpretation when not sufficiently conversant; each has a positive and negative witness, plus a no-trigger control. Rule 61(2) now has an explicit pre-employment inquiry model: if the court conducts the inquiry, it must occur before employment and be grounded in judicial expediency or a party's reasonable request. Both lawful triggers and both invalid cases are tested. Rule 61(3) adds explicit costs-in-the-cause default, missing-default rejection and court-ordered alternative treatment tests alongside the official-language/requesting-party expense branch.
