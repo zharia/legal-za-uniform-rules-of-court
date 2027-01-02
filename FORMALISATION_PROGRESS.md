@@ -1,3 +1,13 @@
+# 2 January 2027 — GN 7648/2026 seat boundaries and transition
+
+- Produced `docs/HIGH_COURT_SEAT_BOUNDARIES_2026.md`: structured Column D jurisdiction summaries for **16/16** gazetted main/local seats across **9/9** Divisions, with printed Gazette page references, principal magisterial districts/sub-districts and express exclusions. Linked the digest from the canonical seat register and local-directive inventory.
+- Added the GN 7648 paragraph 2 trial-roll transition to `lean/LocalDivisionDirectiveModels.lean`: proceedings placed on the trial roll before 1 July 2026 and not concluded before commencement must retain the prior seat allocation. Positive, negative and non-applicable examples added.
+- Code: `57ad9eb5052c6eab7b7ea93a98efe4a15110a4e3`; **Lean #1825 passed** the full eight-module build and unfinished-proof/axiom guard.
+- Provenance: `bcbfef337f698cc5f4812a270db14c237fe99e52`; live inventory **5,019 declaration occurrences / 5,017 unique declaration keys**.
+- **Pages #3607 passed** the complete provenance, legal-source consistency and browser acceptance pipeline.
+- The three earlier Pages failures (#3604–#3606) occurred before the provenance group was added; #3607 is the passing run against the corrected provenance head.
+- M7 acceptance remains 0/9 Divisions. Independent boundary proofreading/geospatial data, circuit-court Gazette inventory, complete subsidiary/seat-specific directive archive, per-seat applicability, local calendars and operational Court Online status remain open.
+
 # 2 January 2027 — Rule 68A global-scope and allowance-boundary correction
 
 A further audit of the source's opening paragraph found that its applicability limits govern the entire tariff, not only the appearance fee. The transport and subsistence predicates now also require non-criminal proceedings, a section 37A(1) appointment and no full-time State employment. Transport claims now require an actually and necessarily taken journey between court and the intermediary's residence/business. Subsistence claims require an obligatory service-related absence and evidence that any claimed travel distance was actually travelled.
