@@ -1,5 +1,16 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 68 tariff audit and item 14 correction
+
+- Added `docs/RULE68_SHERIFF_TARIFF_AUDIT.md`, reconciling Rule 68(1)–(3) and tariff items 1–17 against the source transcription and the GN R.6753/2025 tariff facts already recorded in `AMENDMENT_REGISTER.md`.
+- Confirmed the fixed tariff catalogue has **51 entries** and a uniqueness theorem. Items 5(d)(xi) and 10 remain explicit source-confirmed blank positions; no missing tariff language is invented.
+- Corrected Rule 68 item 14: R11/page fax/e-mail fees now include actual telephone charges. The model requires telephone charges claimed to equal charges incurred. Added **1 positive and 1 negative witness**.
+- Corrected three stale Rule 68 witnesses: item 3 travel now uses R8/km; item 5(d)(x) uses the tiered 9%/6% commission.
+- **Lean:** #1816 passed on `e2c61f7f233c5c98393860b7977f499e14a3392d`; #1817 passed on `f69b53bc0477b26f02b420a40ac4bb53080b9ab4`.
+- **Provenance:** #3571 passed after adding three missing declaration entries; 5,009 declaration occurrences / 5,007 unique declaration keys across eight modules. Provenance commit `31f96be4964cdd1f147f8adaaf60e6bdc8a0aa67`.
+- **Acceptance:** Rule 68 remains unaccepted. Gazette page-image/version chain, operational claim workflow, exhaustive independent review and practitioner sign-off remain open.
+
+
 ## 2 January 2027 — Rule 68A scope and clock-hour correction
 
 - **Source:** `Uniform-Rules-of-Court.md:6361–6435`. The appearance-fee predicate now requires all three opening-scope conditions: section 37A(1) appointment, non-criminal proceedings and no full-time State employment. A negative witness rejects criminal proceedings.
