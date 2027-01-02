@@ -17,15 +17,15 @@
 
 `Rule67CourtFeeClaim` carries the count of registrar certificates on certified copies, the count of A4 photocopy pages or parts of registrar-made orders, and the two claimed totals in cents. The predicate computes the only two operative charges from the supplied tariff: 200 cents per certificate and 220 cents per A4 page or part. It does not allow the claimant to select a tariff rate.
 
-The three statuses for repealed item 67(a), operative item 67(c)(i), and omitted item 67(c)(ii) remain distinct. Neither repealed nor omitted entries generate an invented charge.
+All four positions now have explicit statuses: item 67(a) repealed, item 67(b) operative, item 67(c)(i) operative, and item 67(c)(ii) omitted. Repealed and omitted entries cannot generate charges. Neither repealed nor omitted entries generate an invented charge.
 
 ## Acceptance evidence
 
-- Rule item statuses: **3/3** direct definitional witnesses.
+- Rule item statuses: **4/4** direct definitional witnesses (items 67(a), 67(b), 67(c)(i) and 67(c)(ii)).
 - Positive fee arithmetic: **3/3** examples (one certificate/one page unit; three certificates/no page units; no certificates/two page units).
 - Negative fee arithmetic: **4/4** examples (certificate undercharge, photocopy undercharge, certificate overcharge and photocopy overcharge).
 - Arithmetic theorems: **2/2** (R2.00 per certificate and R2.20 per A4 page or part).
-- Rule-specific Lean declarations: **10/10** indexed in the Rule 67 provenance group.
+- Rule-specific Lean declarations: **11/11** indexed in the Rule 67 provenance group.
 
 ## Remaining Rule 67 acceptance work
 
@@ -39,6 +39,6 @@ Rule 67 is **not accepted as a complete Rule**. Outstanding:
 
 ## Change and validation record
 
-Implementation commit: `90704af887c160f1c360378b2988b915d51030f1`.  
-Provenance commit: `5a89b444908d5ba58a6a33e4e9405c9d4788e61f`; inventory **5,006 declaration occurrences / 5,004 unique keys** across eight Lean modules.  
-The full eight-module Lean build passed in run #1809 on `90704af887c160f1c360378b2988b915d51030f1`. Pages provenance, legal-source consistency and Playwright browser acceptance passed in run #3559 on `05759c7f746cc41b866e6712af72354822dbcd3a`.
+Implementation baseline: `90704af887c160f1c360378b2988b915d51030f1`; status refinement: `76e453779f8cf4b00c5ead6b71b710a49c573bdd`.  
+Latest provenance: `ad353f467eca2abc01ca801a10b06a8f2b8b06e5`; inventory **5,034 declaration occurrences / 5,032 unique declaration keys** across eight Lean modules.  
+Earlier code validation: Lean #1809 passed on the implementation baseline; Pages #3559 passed on the earlier documentation head. The explicit 67(b) status refinement requires the new Lean and Pages runs; they are not yet claimed.
