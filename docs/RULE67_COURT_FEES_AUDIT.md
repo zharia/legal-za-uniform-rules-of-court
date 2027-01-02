@@ -31,14 +31,13 @@ All four positions now have explicit statuses: item 67(a) repealed, item 67(b) o
 
 Rule 67 is **not accepted as a complete Rule**. Outstanding:
 
-1. Verify the original GN R.1157 and GN R.3397 Gazette page images and exact substitution/renumbering/omission chain from material already included in the repository; if unavailable, retain an explicit source gap.
-2. Audit the complete current Rule 67 text and every surviving item against the supplied source, not merely the two currently operative charges represented here.
-3. Add any additional source-defined operative fee items if the in-repository controlling text reveals them; do not infer omitted fees.
-4. Add workflow tests for certificate issuance and registrar order-copy requests once the source corpus defines those operational steps.
-5. Complete independent clause review and independent South African practitioner review.
+1. **Open:** verify the original GN R.1157 and GN R.3397 Gazette page images and exact repeal/substitution/renumbering/omission chain from material already admitted to the repository. The transcribed current Rule has all four positions expressly modelled; the original Gazette image/version chain is the remaining source proof.
+2. **Complete against the current supplied text:** all four positions (67(a), 67(b), 67(c)(i), 67(c)(ii)) are explicitly status-coded and witnessed; both operative fee calculations are derived from chargeable-unit counts. No further operative fee item appears in the supplied current Rule 67 transcription.
+3. **No invented workflow:** the current Rule text does not specify a certificate-issuance request sequence or order-copy operational procedure. Those are not added as legal duties without a source. Operational implementation may be documented separately when a source-backed workflow is available.
+4. **Open:** independent clause review and independent South African practitioner review.
 
 ## Change and validation record
 
 Implementation baseline: `90704af887c160f1c360378b2988b915d51030f1`; status refinement: `76e453779f8cf4b00c5ead6b71b710a49c573bdd`.  
 Latest provenance: `ad353f467eca2abc01ca801a10b06a8f2b8b06e5`; inventory **5,034 declaration occurrences / 5,032 unique declaration keys** across eight Lean modules.  
-Earlier code validation: Lean #1809 passed on the implementation baseline; Pages #3559 passed on the earlier documentation head. The explicit 67(b) status refinement requires the new Lean and Pages runs; they are not yet claimed.
+**Final validation:** [Lean #1827](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53352409846) passed the full eight-module build and unfinished-proof/axiom guard on code head `76e453779f8cf4b00c5ead6b71b710a49c573bdd`. [Pages #3622](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53352678107) passed provenance, legal-source consistency, navigation/accessibility, procedural guide and browser checks on documentation head `245bd8db494b5623e699630e409ac8c259093803`. Pages #3618–#3621 were failed attempts caused by the missing Rule 67 photocopy-fee theorem row; the row and duplicate proof-boundary block were corrected before #3622.
