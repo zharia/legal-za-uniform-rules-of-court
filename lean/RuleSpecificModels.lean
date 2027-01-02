@@ -45261,6 +45261,34 @@ example : rule37MinutesLatestDate { year := 2027, month := 2, day := 30 } = none
 example : rule37BSetDownExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule37BRegistrarNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rule 53 current review timeline calendar matrix. -/
+example : rule53RecordDispatchExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule53ApplicantAmendmentExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule53OppositionNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule53OppositionAffidavitExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 3, day := 11 } := by native_decide
+example : rule53ReplyAffidavitExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule53RecordDispatchExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule53ApplicantAmendmentExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule53OppositionNoticeExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule53OppositionAffidavitExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 2, day := 1 } := by native_decide
+example : rule53ReplyAffidavitExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule53RecordDispatchExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule53ApplicantAmendmentExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule53OppositionNoticeExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule53OppositionAffidavitExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 4, day := 11 } := by native_decide
+example : rule53ReplyAffidavitExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule53RecordDispatchExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule53ApplicantAmendmentExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule53OppositionNoticeExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
+example : rule53OppositionAffidavitExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 5, day := 4 } := by native_decide
+example : rule53ReplyAffidavitExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule53RecordDispatchExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule53ApplicantAmendmentExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule53OppositionNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule53OppositionAffidavitExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule53ReplyAffidavitExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule53RecordDispatchExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+
 /-! Rule 46 and Rule 46A invalid trigger-date rejection across every Gregorian resolver. -/
 example : rule46ReservePriceStipulationExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule46SaleEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
