@@ -65,5 +65,5 @@ The zero value is an absence sentinel for the July 2025 version, not a chargeabl
 ## Validation evidence
 
 - Rule 70 portal-upload version correction code commits: `0e398debd6b9d161f4c3dc0cd8cddc27d78c08f9` (catalogue overlay) and `c92e725f04b8416f6d235cf9cc3b26199cb82d11` (versioned rate).
-- Provenance refreshed in `7fe04e1776725ed2ce394804041116bf5d5ce647`; inventory: 5,013 declaration occurrences / 5,011 unique declaration keys across eight modules.
-- Lean runs #1819 and #1820 and Pages #3587 are the acceptance gates for this correction; their completed results will be recorded in the progress ledger.
+- Provenance refreshed in `7fe04e1776725ed2ce394804041116bf5d5ce647`; inventory: 5,016 declaration occurrences / 5,014 unique declaration keys across eight modules.
+- Lean runs #1819 and #1820 passed the preceding Rule 70 portal-upload changes. The final version-presence proof passed the full eight-module Lean build in [run #1821](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340114664), exact code head `68c10828d12a5aae4d1a8b91d2666c8571780f31`. The complete Pages/provenance/legal-source/browser pipeline passed in [run #3589](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340189928), documentation head `b808c887118983ea2710423964318cf26bdf69ce`.
