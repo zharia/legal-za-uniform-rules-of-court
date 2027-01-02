@@ -29659,13 +29659,29 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       ordinaryCivilDefendant := False
       stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } := by
-  simp [Rule19StateDefaultJudgmentTimingCompliant, rule19MediatedNoticeFixture, rule19_state_notice_elapsed_31]
+  change True ∧ True → ((20 ≤ 20 ∨ False) ∧
+    Rule19StateDefaultJudgmentElapsedCompliant
+      { rule19MediatedNoticeFixture with
+        ordinaryCivilDefendant := False
+        stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+        noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } = some true)
+  intro _
+  exact ⟨Or.inl (by decide), rule19_state_notice_elapsed_31⟩
 example : ¬ Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
       ordinaryCivilDefendant := False
       stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } := by
-  simp [Rule19StateDefaultJudgmentTimingCompliant, rule19MediatedNoticeFixture, rule19_state_notice_elapsed_30]
+  change ¬ (True ∧ True → ((20 ≤ 20 ∨ False) ∧
+    Rule19StateDefaultJudgmentElapsedCompliant
+      { rule19MediatedNoticeFixture with
+        ordinaryCivilDefendant := False
+        stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+        noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } = some true))
+  intro h
+  have hElapsed := (h ⟨True.intro, True.intro⟩).2
+  rw [rule19_state_notice_elapsed_30] at hElapsed
+  cases hElapsed
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
       ordinaryCivilDefendant := False
@@ -29673,7 +29689,16 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       stateNoticePeriodCourtDays := 10
       courtAuthorisesShorterStatePeriod := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } := by
-  simp [Rule19StateDefaultJudgmentTimingCompliant, rule19MediatedNoticeFixture, rule19_state_notice_elapsed_17_shorter]
+  change True ∧ True → ((20 ≤ 10 ∨ True) ∧
+    Rule19StateDefaultJudgmentElapsedCompliant
+      { rule19MediatedNoticeFixture with
+        ordinaryCivilDefendant := False
+        stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+        stateNoticePeriodCourtDays := 10
+        courtAuthorisesShorterStatePeriod := True
+        noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } = some true)
+  intro _
+  exact ⟨Or.inr True.intro, rule19_state_notice_elapsed_17_shorter⟩
 example : ¬ Rule19OrdinaryNoticeCompliant
     { rule19MediatedNoticeFixture with
       mediationSuspension := {
