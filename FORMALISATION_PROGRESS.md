@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 34 calendar and costs-notice completion
+
+Rule 34's 15-day offer-acceptance, 10-day performance, 5-day judgment-application notice and 5-day costs-reconsideration periods now have month-end, cross-year, leap-day, public-holiday and invalid-date witnesses. Added the previously missing Rule 34(9) five-day costs-application notice resolver and the same boundary suite. One named declaration added; provenance now 4,978 declarations across eight modules. Rule34 audit, semantic register, matrix, M3 plan and source coverage have been updated.
+
+Code commit 822e40b64859d8ffa52120b9742deb0f1f3102e5; provenance commit 09b7fd20d8ec2e489f283a2948d84dc2cda2a835. Lean #1764 and Pages validation are pending. Rule34 clause interactions, acceptance conditions, costs discretion, amendment/version proof and independent review remain open.
+
+
 ## 2 January 2027 — Rule 29 deadline test placement repair
 
 Lean #1762 exposed a forward-reference in the Rule 29 calendar suite: the trial-notice expiry witnesses were authored before rule29TrialSetDownNoticeExpiry was defined. The four calendar witnesses and invalid-date witness have now been moved after that definition; the direct Rule29TrialNoticeDateTimely last-day/next-day pair remains after its own definition. No declaration count change. Code commit fd157c05dd27d84c35c5052908097a96e0a23198; provenance line refresh efdd0ec714cf5f4bb1cb1865455cb6c32df1296b. Lean #1763 is the current full-build gate.
