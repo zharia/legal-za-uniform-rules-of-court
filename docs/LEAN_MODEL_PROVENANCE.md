@@ -4464,7 +4464,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule68AClockHourBlocks (L29633)
 - def Rule68AAppearanceFeeCompliant (L29640)
 - def Rule68ATransportAllowanceCompliant (L29650)
-- def Rule68ATravelAbsenceAllowanceHours (L29675)
 - def Rule68ASubsistenceAllowanceCompliant (L29679)
 - theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_clock_hour_capped_daily (L29698)
 - theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents (L29705)
