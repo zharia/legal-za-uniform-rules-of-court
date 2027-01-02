@@ -1154,9 +1154,6 @@ example : Rule64ACriminalRecordTransferDue
    and the prospective 1 December 2020 residence restriction are linked. -/
 example : ¬ Rule65CommissionerEnrolmentCompliant
     ({ appointedByDivisionForAffidavitsOutsideRepublic := True
-       becomesCommissionerOfHighCourtByAppointment := True
-       entitledToEnrolmentInEveryOtherDivision := True
-       eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
        commissionerResidesWithinRepublic := True
        appointmentDate := { year := 2021, month := 1, day := 1 } } :
        Rule65ForeignCommissioner) := by
@@ -1166,9 +1163,6 @@ example : ¬ Rule65CommissionerEnrolmentCompliant
 
 example : Rule65CommissionerEnrolmentCompliant
     ({ appointedByDivisionForAffidavitsOutsideRepublic := True
-       becomesCommissionerOfHighCourtByAppointment := True
-       entitledToEnrolmentInEveryOtherDivision := True
-       eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
        commissionerResidesWithinRepublic := False
        appointmentDate := { year := 2021, month := 1, day := 1 } } :
        Rule65ForeignCommissioner) := by
