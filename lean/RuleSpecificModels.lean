@@ -14217,6 +14217,55 @@ example : Rule28WithinExpiry (rule28ConsequentialAdjustmentExpiry { year := 2026
     { year := 2026, month := 2, day := 24 } = false := by
   native_decide
 
+/-! Rule 28 court-day boundary suite: month-end, year rollover, leap day
+    and the 2027 March public-holiday sequence. These are Rule 1 court-day
+    calculations; Rule 26's seasonal pleading exclusion remains a separate
+    unresolved cross-rule classification. -/
+
+example : rule28ObjectionExpiry { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 11 } := by
+  native_decide
+
+example : rule28LeaveApplicationExpiry { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 11 } := by
+  native_decide
+
+example : rule28UnopposedAmendmentExpiry { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 11 } := by
+  native_decide
+
+example : rule28CourtAuthorisedAmendmentExpiry { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 11 } := by
+  native_decide
+
+example : rule28ConsequentialAdjustmentExpiry { year := 2027, month := 1, day := 28 } =
+    some { year := 2027, month := 2, day := 18 } := by
+  native_decide
+
+example : rule28ObjectionExpiry { year := 2026, month := 12, day := 17 } =
+    some { year := 2027, month := 1, day := 4 } := by
+  native_decide
+
+example : rule28ConsequentialAdjustmentExpiry { year := 2026, month := 12, day := 17 } =
+    some { year := 2027, month := 1, day := 11 } := by
+  native_decide
+
+example : rule28ObjectionExpiry { year := 2028, month := 2, day := 28 } =
+    some { year := 2028, month := 3, day := 13 } := by
+  native_decide
+
+example : rule28ConsequentialAdjustmentExpiry { year := 2028, month := 2, day := 28 } =
+    some { year := 2028, month := 3, day := 20 } := by
+  native_decide
+
+example : rule28ObjectionExpiry { year := 2027, month := 3, day := 17 } =
+    some { year := 2027, month := 4, day := 5 } := by
+  native_decide
+
+example : rule28ConsequentialAdjustmentExpiry { year := 2027, month := 3, day := 17 } =
+    some { year := 2027, month := 4, day := 12 } := by
+  native_decide
+
 def Rule29TrialNoticeDateTimely
     (notificationDate noticeDeliveryDate : GregorianDate) : Bool :=
   match rule29TrialSetDownNoticeExpiry notificationDate with
