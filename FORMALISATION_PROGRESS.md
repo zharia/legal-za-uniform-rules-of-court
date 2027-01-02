@@ -1,5 +1,19 @@
 # 2 January 2027 — GN 7648/2026 seat boundaries and transition
 
+## 2 January 2027 — Rule 68A proof recipients and subsistence document standards
+
+The source text requires parking/toll proof to be produced to the Registrar or Taxing Master, and permits short-absence subsistence documentation to follow the Public Service prescribed-document route or satisfy the Registrar/Taxing Master. The model now represents those destinations and alternatives as closed Lean inductive types rather than unqualified booleans.
+
+- Added `Rule68AProofRecipient` with Registrar/Taxing Master choices and `Rule68ASubsistenceDocumentRoute` with Public Service/Registrar/Taxing Master choices.
+- Parking/toll claims require satisfactory proof, an actual/necessary court-to-residence/business journey, a reasonable actual expense and a permitted proof recipient.
+- Under-24-hour subsistence claims require reasonable actual expenses, corroborative documents and one valid documentation route.
+- Added **6** direct witnesses: 2 positive parking recipient cases + 1 missing-recipient rejection; 2 positive alternate document-route cases + 1 missing-route rejection.
+- Rule 68A predicate coverage is now **34/34** (appearance 6/6, transport 14/14, subsistence 14/14); 2/2 clock-hour and 4/4 distance arithmetic boundaries remain.
+- Code: `2f62f11afa4d7961a46c1e4303d7c7ea327a0b72` and theorem repair `a89c8a0a148dc4c12d3670e80bc9f34d5eedc976`.
+- Provenance: `aa4e71029b1e0e073c859ac5ceb215a373d6d871`; live inventory **5,036 occurrences / 5,034 unique keys**.
+- Integrated Lean and final Pages validation pending; do not count the increment as validated until both pass.
+
+
 ## 2 January 2027 — Rule 67 full item-status disposition
 
 The current Rule 67 source has four positions, not three: 67(a) repealed; 67(b) operative; 67(c)(i) operative; and 67(c)(ii) omitted. The model already derived the two operative charges, but did not give item 67(b) an explicit status declaration. Added `rule67ItemBStatus = .operative` and a direct equality witness. The audit and provenance register now enumerate all four positions.
