@@ -55,3 +55,8 @@ Neither Rule is marked Complete. The tests prove only that the stated predicates
 ## 1 January 2027 — Rule 53 actual-date sequence validation boundary
 
 The Rule53 date timeline is included in the full eight-module build passed in run #1667 for code head 24df0e5465f58f1ff648b7d2feb5c02373339d6f. It connects record dispatch/availability, amendment, original/amended opposition notice, answering affidavit and reply to separate Rule1 triggers. Same-day receipt/service remains available where the source allows it; pre-trigger and late dates are rejected. Rule53 remains **Partial** pending role/channel and service/return permutations, year/holiday boundaries, GN R.3397/2023 page-image/version proof, Rule6 cross-rule assurance and independent review.
+
+
+## Rule 53 current review calendar matrix — 2 January 2027
+
+Added 20 positive calendar witnesses across all five current Rule 53 date functions: 15-court-day record dispatch, 10-court-day amendment, 15-court-day opposition notice, 30-court-day answering affidavit and 10-court-day reply affidavit. Each function is tested from month-end (28 January 2027), year rollover (17 December 2026), leap-year boundary (28 February 2028) and Easter/public-holiday sequence (17 March 2027). Six invalid-date witnesses reject 30 February 2027. This does not close the separate source/version, record-access, service, Rule 6 set-down, decision-maker or independent-review gaps. Code commit: `cab6a695c0f0e6bcfbaf6a4df7611e6eee694301`; integrated Lean validation pending.
