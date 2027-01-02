@@ -45230,6 +45230,27 @@ example : rule37DiscoveryAfterTrialNoticeExpiry
   native_decide
 
 
+/-! Rule 35–36 invalid trigger-date rejection across every computed
+    deadline and backward cut-off resolver. -/
+
+example : rule35DiscoveryExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule35AdditionalDocumentResponseExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule35TrialDocumentParticularsLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule35OriginalDocumentProductionLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+
+example : rule36MedicalExaminationEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36ExaminationObjectionExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36MedicalRecordsExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36ReportExistenceNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36PlaintiffExpertNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36DefendantExpertNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36PlaintiffExpertSummaryExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36DefendantExpertSummaryExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36JointExpertMinuteExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36PlanNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36PlanAdmissionExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule36ExaminationReportExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+
 /-! ## Rule 34 / 34A adversarial regression batch
 
 The baseline offer fixture is valid only at the 15-day acceptance boundary.
