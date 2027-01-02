@@ -635,4 +635,50 @@ theorem gauteng_rule315_requires_complete_checklist_and_registrar_invitation
     c.completeAccurateChecklist ∧ c.defaultJudgmentRegistrarInvited :=
   ⟨h.2.2.1, h.2.2.2.1⟩
 
+
+/-! ## GN 7648/2026 — main/local seat jurisdiction and trial-roll transition
+
+Official source: GN 7648, GG 54935, 2 July 2026, Schedule pp. 4–10;
+effective 1 July 2026. Paragraph 2 preserves the former seat-jurisdiction
+treatment for proceedings already placed on the trial roll but not concluded
+before commencement.
+-/
+
+structure GN7648TrialRollTransitionFacts where
+  alreadyPlacedOnTrialRollBefore1July2026 : Prop
+  notConcludedBefore1July2026 : Prop
+  concludedUnderPriorSeatAllocation : Prop
+
+def GN7648TrialRollTransitionCompliant
+    (f : GN7648TrialRollTransitionFacts) : Prop :=
+  (f.alreadyPlacedOnTrialRollBefore1July2026 ∧
+    f.notConcludedBefore1July2026) →
+      f.concludedUnderPriorSeatAllocation
+
+theorem gn7648_unconcluded_trial_roll_matters_retain_prior_seat_allocation
+    (f : GN7648TrialRollTransitionFacts)
+    (h : GN7648TrialRollTransitionCompliant f)
+    (placed : f.alreadyPlacedOnTrialRollBefore1July2026)
+    (unconcluded : f.notConcludedBefore1July2026) :
+    f.concludedUnderPriorSeatAllocation :=
+  h ⟨placed, unconcluded⟩
+
+example : GN7648TrialRollTransitionCompliant
+    { alreadyPlacedOnTrialRollBefore1July2026 := True
+      notConcludedBefore1July2026 := True
+      concludedUnderPriorSeatAllocation := True } := by
+  simp [GN7648TrialRollTransitionCompliant]
+
+example : ¬ GN7648TrialRollTransitionCompliant
+    { alreadyPlacedOnTrialRollBefore1July2026 := True
+      notConcludedBefore1July2026 := True
+      concludedUnderPriorSeatAllocation := False } := by
+  simp [GN7648TrialRollTransitionCompliant]
+
+example : GN7648TrialRollTransitionCompliant
+    { alreadyPlacedOnTrialRollBefore1July2026 := False
+      notConcludedBefore1July2026 := True
+      concludedUnderPriorSeatAllocation := False } := by
+  simp [GN7648TrialRollTransitionCompliant]
+
 end SouthAfricanUniformRules
