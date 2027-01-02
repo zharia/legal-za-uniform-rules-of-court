@@ -24584,7 +24584,7 @@ example : ¬ Rule65AppointmentCompliant
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65AppointmentCompliant
+example : Rule65AppointmentCompliant
     { appointedByDivisionForAffidavitsOutsideRepublic := True
       commissionerResidesWithinRepublic := False
       appointmentDate := { year := 2020, month := 12, day := 2 } } := by
@@ -24608,21 +24608,37 @@ example : ¬ Rule65AppointmentCompliant
     gregorianOrdinal, validGregorianDate, gregorianLeapYear,
     gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
-example : ¬ Rule65AppointmentCompliant
-    { appointedByDivisionForAffidavitsOutsideRepublic := True
-      commissionerResidesWithinRepublic := False
-      appointmentDate := { year := 2021, month := 1, day := 1 } } := by
-  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
-    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
-    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+example : Rule65RegistrarTransmissionCompliant
+    { appointedCommissionerNamesIncluded := True
+      appointedCommissionerAddressesIncluded := True
+      transmittedToAllOtherDivisionRegistrars := True } := by
+  simp [Rule65RegistrarTransmissionCompliant]
 
-example : ¬ Rule65AppointmentCompliant
-    { appointedByDivisionForAffidavitsOutsideRepublic := True
-      commissionerResidesWithinRepublic := False
-      appointmentDate := { year := 2021, month := 1, day := 1 } } := by
-  simp [Rule65AppointmentCompliant, rule65SubstitutionCommencementDate,
-    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
-    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
+example : ¬ Rule65RegistrarTransmissionCompliant
+    { appointedCommissionerNamesIncluded := False
+      appointedCommissionerAddressesIncluded := True
+      transmittedToAllOtherDivisionRegistrars := True } := by
+  simp [Rule65RegistrarTransmissionCompliant]
+
+example : ¬ Rule65RegistrarTransmissionCompliant
+    { appointedCommissionerNamesIncluded := True
+      appointedCommissionerAddressesIncluded := False
+      transmittedToAllOtherDivisionRegistrars := True } := by
+  simp [Rule65RegistrarTransmissionCompliant]
+
+example : ¬ Rule65RegistrarTransmissionCompliant
+    { appointedCommissionerNamesIncluded := True
+      appointedCommissionerAddressesIncluded := True
+      transmittedToAllOtherDivisionRegistrars := False } := by
+  simp [Rule65RegistrarTransmissionCompliant]
+
+example (c : Rule65ForeignCommissioner) (h : Rule65AppointmentCompliant c) :
+    Rule65CommissionerOfHighCourtByAppointment c :=
+  rule65_appointment_confers_high_court_commissioner_status c h
+
+example (c : Rule65ForeignCommissioner) (h : Rule65AppointmentCompliant c) :
+    Rule65EnrolmentEntitlementInEveryOtherDivision c :=
+  rule65_appointment_confers_enrolment_entitlement_in_every_other_division c h
 
 inductive Rule67AScale where
   | A
