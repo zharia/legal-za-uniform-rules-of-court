@@ -32,7 +32,9 @@ The integrated service contract joins three distinct subrules. Where evidence is
 
 Positive/negative fixtures test the need-to-service trigger, competency/oath, no-trigger/no-service state, party-expense branch and court-directed alternative allocation.
 
-Remaining work: refine the three distinct understanding actors, pre-employment inquiry timing and evidence/competence records, test every cost allocation and court-direction branch, source/version audit and independent review.
+Rule 61 now separately models the three statutory understanding actors (court, party and representative), with independent positive/negative witnesses for each trigger and a no-trigger control. A separate pre-employment inquiry model requires an inquiry, if conducted, to be supported by expediency or a reasonable party request and to occur before employment; tests cover both lawful triggers, late inquiry and absence of a trigger. The costs matrix now tests the ordinary costs-in-the-cause default, rejection when that default is omitted, and court-ordered alternative allocation, in addition to the official-language/requesting-party expense branch.
+
+Remaining work: source/version audit, evidentiary record details and independent review.
 
 ## Validation record
 
@@ -47,3 +49,10 @@ Rules58–61 remain **Partial**. Compilation and provenance do not certify legal
 ## Rule 60(3) independent alternative-ground regression — 2 January 2027
 
 Added three Lean witnesses proving that the no-sworn-translator route is not a prerequisite to the distinct interests-of-justice/expense/inconvenience/delay route, and that the latter fails without its expense/inconvenience/delay condition or a competent alternative translator. The model still requires actual court admission and certification of correctness; it does not turn the court's discretion into a duty. Code commit 7dc1f1e03f930caf665fd31aaadf417faaf993e4; provenance line refresh f7bac6a8228c10cc1946c2c71a2fcce979f2164f. Lean and Pages validation pending.
+
+
+## Rule 61 actor, inquiry timing and costs regression — 2 January 2027
+
+Added four declarations: actor-specific understanding scope and interpreter trigger; pre-employment competence/integrity inquiry and its compliance predicate. Twelve actor/inquiry witnesses distinguish the court, party and representative independently, confirm no interpreter is required where all understand the evidence, allow an inquiry where expedient or reasonably requested, and reject inquiry after employment or without either trigger. Three additional cost witnesses cover costs-in-the-cause default, failure to apply that default where no exception/order exists, and court-ordered alternative treatment. This strengthens the clause-specific structure without making a discretionary inquiry mandatory.
+
+Code commits `a482ee1beda3fa68544cc8c1c9215bedb99e8981` and `31ed85c2c3cc7482201bad7158124ffa0cf3dc8e`; provenance commits `6f26967e995fed97b551a82d6086a3aed057f18c` and `a29728748cafee26366d5291292f3023d1bb90d5`. Lean and Pages validation pending.
