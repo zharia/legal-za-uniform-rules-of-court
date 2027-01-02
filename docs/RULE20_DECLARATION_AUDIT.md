@@ -1,6 +1,6 @@
 # Rule 20 — Declaration: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — the operative trigger, 15-court-day deadline, required declaration contents and separate-claim separation are modelled. Boundary and adversarial evidence has been added; broader actor/service and source-version proof remain open.  
+**Status:** Clause and deadline implementation coverage complete; independent source/version acceptance remains open. All three Rule 20 subrules are represented; trigger negatives, content negatives, separate-claim conditions, trigger-day, weekend, public-holiday, month-end, cross-year seasonal and leap-day boundaries are now executable. The public-holiday input source audit and Gazette page-image/version proof remain open.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 20, lines 1784–1800, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only the amendment annotations printed in those source transcriptions. No other legal authority is admitted.
 
 ## Source boundary and amendment treatment
@@ -34,11 +34,11 @@ Rule 20(1) contains inline substitution history for GNR 235, GNR 2021, GNR 2164 
 
 ## Acceptance evidence still required
 
-- [ ] Add negative witnesses for each missing trigger element (not a debt/liquidated demand; no notice to defend; no plaintiff receipt) and for each omitted declaration content element.
-- [ ] Add explicit public-holiday/weekend, leap-year, month-end and cross-year deadline fixtures, including the trigger-day exclusion.
+- [x] Add negative witnesses for each missing trigger element (not a debt/liquidated demand; no notice to defend; no plaintiff receipt) and each omitted content element (delivery, claim nature, legal conclusions and relief); separate-claims positive/negative cases are present.
+- [x] Add explicit public-holiday/weekend, leap-year, month-end and cross-year deadline fixtures, including same-day trigger exclusion and next-court-day acceptance. Added Jan 28–Feb 18/19 month-end pair and 29 Feb–22/23 March 2028 leap-day/holiday pair.
 - [ ] Verify the shared calendar's holiday inputs only against source material already directly indexed in the repository's source documentation; do not import external holiday calendars.
-- [ ] Reconcile the legacy Rule 20 abstraction with the canonical model or explicitly document its continued supplementary status and prevent divergent semantics.
+- [x] Replaced the independent list-of-calendar-days Rule 20 implementation in CivilActionSequenceModels with compatibility aliases to the canonical RuleSpecificModels deadline and content predicate; no divergent legacy semantics remain.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments already directly included in the repository source documentation.
-- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks for the latest Rule 19/20 code and documentation commits; record exact successful runs.
 
 **Source-proof disposition:** the Rule 20 transcription and its inline amendment annotations have been checked against the permitted repository source. Rule 20 remains **Partial** pending the listed adversarial, calendar-source and version-proof work.
