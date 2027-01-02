@@ -1,5 +1,18 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rules 35–53 integrated date acceptance
+
+Integrated Lean acceptance evidence:
+- [#1772](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53309910314) passed the Rule 35–37/37B calendar suite: 64 Rule 35–36 positive cases, 16 Rule 35–36 invalid-date rejections, 32 Rule 37/37B positive cases and 8 Rule 37/37B invalid-date rejections.
+- [#1773](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53310058463) passed the Rule 43 reply/hearing-notice boundary suite.
+- [#1774](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53310170838) passed the Rule 47–48 calendar suite.
+- [#1775](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53310391698) passed Rule 49A/51 appeal notice boundaries.
+- [#1776](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53310572689) passed invalid-date rejection across 11 Rule 46 and two Rule 46A Gregorian date functions.
+- [#1778](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53311103525) passed Rule 53's full current review deadline matrix after increasing the 30-court-day answering-affidavit resolver's search horizon to 60 calendar days.
+
+Further Rule 38, 41A and 45 positive date matrices are in [#1780](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53311323165), currently running. These date suites are implementation/verification evidence only; they do not close full Rule source, clause, version, discretion, form and independent-review exit criteria.
+
+
 ## 2 January 2027 — provenance acceptance defect repaired
 
 Pages runs #3426–#3432 exposed one remaining exact-key mismatch: the RuleSpecificModels Lean source contained `rule34CostsApplicationEarliestDate` but the provenance inventory omitted it (source keys 4,977; inventory keys 4,976). Added the missing declaration at its actual source line 15682, corrected the Rule 31–34 section declaration count to 49, and reconciled the global inventory to 4,977. This is a direct source-to-inventory repair, not a blanket count adjustment. Pages run #3433 is the validation gate for the fix.
