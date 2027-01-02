@@ -38,12 +38,12 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 
 ## Acceptance evidence still required
 
-- [ ] Add positive and negative witnesses for party agreement excluding the court route versus a valid court application; missing scope, notice or good cause; pre-expiry/post-expiry; each expiry-consequence remedy; condonation; revival and no-reservice.
+- [x] Add positive and negative witnesses for party agreement excluding the court route versus a valid court application; missing scope, notice or good cause; pre-expiry/post-expiry; separate recall, variation and cancellation outcomes; optional terms; condonation; revival and no-reservice.
 - [x] Add Form 17 late-reply and Form 26 late-opposition bridges to Rule 27(3), with positive good-cause/court-condonation and negative no-good-cause witnesses. The positive fixture confirms that Rule 27(3) does not import Rule 27(1)'s notice gateway.
 - [x] Add Form 17 and Form 26 late-extension bridges under Rule 27(1)–(2), with positive actual-order routes and negative application-only/no-good-cause witnesses.
 - [x] Add a cross-rule test showing how a Rule 26 bar can be addressed through the Rule 27 extension/condonation routes without treating either as automatic: late extension plus an expiry-consequence order, or actual good-cause condonation; an application alone does not lift the bar.
 - [ ] Add independent tests for time limits fixed by the Rules, a court order, and an order extending/abridging time, using only in-repository Rule text.
-- [ ] Add explicit tests for the optional terms and distinct recall/variation/cancellation outcomes without treating any as mandatory.
+- [x] Add explicit tests for optional court terms (no terms imposed, terms imposed and complied with, terms imposed but not complied with) and distinct recall, variation and cancellation outcomes without treating any as mandatory.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [x] Run the full Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance suite after the latest Rule 27 changes: Lean #1543 and Pages #3144 passed on implementation code commit 337fcd1e0e2c950230004937c1942d98bf4ae725.
 
@@ -63,3 +63,8 @@ The new Rule26BarRule27ReliefCompliant and Rule26BarLiftedByRule27Relief predica
 ## Form 17/Form 26 Rule 27(1)–(2) late-extension integration — 1 January 2027
 
 The new predicates Form17Rule43LateReplyExtensionRouteCompliant and Form26Rule70LateOppositionExtensionRouteCompliant require an actual extension/abridgement grant, application after expiry, Rule 27(1)'s covered-time-limit/notice/good-cause gateway and a compliant Rule 27(2) expiry-consequence order. Six regressions cover both positive routes and reject application without order and order without good cause for each form. These are distinct from the Rule 27(3) condonation predicates. The combined Form 17/Form 26 Rule 27(1)–(3) tranche passed the full eight-module Lean build and unfinished-proof/axiom guard in run #1546 and Pages provenance/legal-source/browser checks in run #3174.
+
+
+## Rule 27 optional terms and expiry-consequence alternatives — 2 January 2027
+
+The extension/abridgement model now represents recall, variation and cancellation as three separate court outcomes rather than collapsing variation and cancellation into one Boolean. Court-imposed terms are optional; where the model records that terms were imposed, the terms must be complied with. Four regressions cover variation alone, cancellation alone, recall with complied-with terms, and cancellation with imposed but uncomplied-with terms. The model continues to require the post-expiry extension route and actual court order before an expiry consequence can be adjusted. Lean run #1743 is the acceptance gate for this code batch; provenance line references were refreshed in commit e9e5a74703ddc280ad98a3e181c5ca6771d0cf93.
