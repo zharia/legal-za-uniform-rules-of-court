@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 29/30 expanded sequence and calendar suite
+
+The Rule 29 and Rule 30 date suite now includes exact last-day/next-day trial-notice witnesses, a Rule 30 cure-expiry same-day rejection and next-day acceptance, and acceptance on the exact fifteenth application day. All three Rule 30 sequential periods and the Rule 29 trial-notice deadline have month-end, cross-year, leap-day, public-holiday and invalid-date fixtures. Three named Rule 30 timeline theorems were added; provenance is now 4,968 declarations across eight modules. M3's Rule 29/30 row, semantic register, audit and source coverage have been updated. The Rule 29 closure-route and Rule 30 actor/remedy/source-version gaps remain open.
+
+Code commit bb4e4f1ac7077b55b76d9b44c32968d2e5ba35b1; provenance commit 54164e42f6aeb103ccc858ef6be6f2b7218c90ea. Lean #1759 is the current integrated acceptance gate; fresh Pages checks for the 4,968-declaration inventory are pending.
+
+
 ## 2 January 2027 — Rule 29/30 calendar and sequence boundary batch
 
 Added Rule 29 trial-notice last-day/next-day witnesses and Rule 30 sequential timeline tests for the 10-day awareness notice, 10-day cure period and 15-day application window. The suite now rejects an application on the cure expiry date, accepts the following day, accepts the exact fifteenth application day and rejects the late day. Month-end, cross-year, leap-day, public-holiday and invalid-date witnesses cover the Rule 29 deadline and all three Rule 30 date functions. The Rule 29/30 audit, semantic register, master matrix and source coverage are updated. Rule 29 closure-route completeness, Rule 30 actor/remedy countermodels and source/version proof remain open.
