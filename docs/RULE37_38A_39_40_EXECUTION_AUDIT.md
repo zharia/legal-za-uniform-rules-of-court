@@ -60,4 +60,9 @@ Added 32 positive date witnesses across all eight computed Rule 37/37B functions
 
 ## Rule 38 invalid-date coverage — 2 January 2027
 
-Added invalid trigger-date rejection for all four Rule 38 computed deadlines: witness-document lodgement, registrar notice of availability, thing-location response and inspection notice. Each rejects 30 February 2027. Positive month-end/cross-year/leap-day/holiday matrices and full clause/source review remain open. Code commit: `3d3e1615e8c8e5a633e85eedc36770e113c261c9`; integrated Lean validation pending.
+Added invalid trigger-date rejection for all four Rule 38 computed deadlines: witness-document lodgement, registrar notice of availability, thing-location response and inspection notice. Each rejects 30 February 2027. All four Rule38 deadline functions now have month-end, cross-year, leap-day and Easter/public-holiday positive boundaries in addition to invalid-date rejection. Full clause/source review remains open. Code commit: `3d3e1615e8c8e5a633e85eedc36770e113c261c9`; integrated Lean validation pending.
+
+
+## Rule 38 complete date matrix — 2 January 2027
+
+Added 16 positive calendar examples across all four Rule 38 computed deadlines, covering 10/5-court-day document/thing lodgement, availability, location and inspection notice periods. Each resolver is tested at month-end, year rollover, leap-day and Easter/public-holiday boundaries; four invalid-date rejections remain alongside these tests. Code commit: `515eee8b91028871f8db01575d3146bcfde1629a`; integrated Lean validation pending.
