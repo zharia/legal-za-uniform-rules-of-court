@@ -30130,6 +30130,8 @@ def Rule67A69QuarterHourPricingCompliant
     (p : Rule69PricedQuarterHourCharge) : Prop :=
   costs.courtHasAwardedCosts ∧
     costs.partyPartyFeesOrDisbursementsIncludedInBill ∧
+    Rule67ACostsTariffCompliant costs ∧
+    Rule67AScaleDeterminationCompliant costs ∧
     Rule67A69SelectedScaleCompliant costs a ∧
     Rule69QuarterHourChargeUnderApplicationCompliant a p ∧
     p.scale = costs.scaleApplied
@@ -30140,7 +30142,7 @@ theorem rule67a69_quarter_hour_price_uses_cost_order_scale
     (p : Rule69PricedQuarterHourCharge)
     (h : Rule67A69QuarterHourPricingCompliant costs a p) :
     p.scale = costs.scaleApplied :=
-  h.2.2.2.2.2
+  h.2.2.2.2.2.2
 
 theorem rule69_unopposed_application_charge_has_one_hour_minimum
     (c : Rule69QuarterHourCharge)
