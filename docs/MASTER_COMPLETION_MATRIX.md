@@ -633,3 +633,17 @@ The Rule 1 court-day and Rule 70(3B)(b) year-end-exclusion resolver passed the e
 The previously unavailable Gazette image for printed page 75 is now readable. Form 11 was compared across printed pp. 74–75 (PDF viewer pp. 25–26), and Form 12 across printed pp. 75–76 (PDF viewer pp. 26–27). The comparison covers every operative field and instruction in each form, including Form 11's two First Schedule parts, Second Schedule, conditional objection particulars, former-document chronology/custodian, no-other-documents statement and oath/signature; and Form 12's addressee, 15-day response, four document categories, possession/custodian particulars, compelling-order/costs warning and attorney/address block. Existing Form 11/12 Lean predicates and transcriptions agree with the rendered Gazette pages. forms/FORM_SOURCE_AUDIT.md and docs/FORM_SCHEMA_COMPLETION_MATRIX.md now record the completed proof.
 
 This closes the specific Form 11/12 primary page-image blocker; it does not certify independent practitioner review or close M5. The form matrix now has 16 of 38 active form rows without full field-by-field image proof (previously reported as 17). Form 8 remains separately open, along with the other listed forms and the Form 16B source/form discrepancy.
+
+
+## 2 January 2027 — Latest integrated implementation-validation evidence
+
+The following increments are now included in passing integrated CI:
+
+- Rule 68A: all three opening-scope conditions, derived clock-hour fee calculation, daily cap and direct edge witnesses. Lean #1821 passed the full eight-module build and unfinished-proof/axiom guard.
+- Rule 70: portal-upload tariff item presence is version-bound; the item is absent from the July 2025 base catalogue and present only in the November 2025 GN R.6753/2025 overlay. Lean #1821 passed.
+- Pages #3589 passed the full documentation acceptance pipeline: declaration provenance, legal-source/coverage consistency, index/navigation/accessibility hooks, static assets/controls, public guide coverage and browser smoke tests.
+- Live provenance: **5,016 declaration occurrences / 5,014 unique declaration keys** across eight modules.
+
+Evidence: [Lean #1821](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340114664), code head `68c10828d12a5aae4d1a8b91d2666c8571780f31`; [Pages #3589](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340189928), documentation head `b808c887118983ea2710423964318cf26bdf69ce`.
+
+This is increment-level implementation and validation evidence only. M4 remains 0/21 accepted Rules because the milestone exit gate additionally requires complete primary-source/version reconciliation, clause and exception coverage, cross-rule assurance and independent practitioner review. The overall matrix is not promoted on the strength of compilation or CI alone.
