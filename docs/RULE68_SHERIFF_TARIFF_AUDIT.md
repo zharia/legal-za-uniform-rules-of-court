@@ -77,6 +77,6 @@ Direct witnesses:
 
 ## Validation evidence
 
-- Lean formalisation run **#1816** passed the full eight-module build and unfinished-proof/axiom guard on code commit `e2c61f7f233c5c98393860b7977f499e14a3392d`.
-- Item 14 telephone-charge correction code commit: `f69b53bc0477b26f02b420a40ac4bb53080b9ab4`; full Lean validation for that commit is pending.
-- The preceding three stale Rule 68 witness values were corrected in `e2c61f7f233c5c98393860b7977f499e14a3392d`: item 3 amounts now match R8/km; item 5(d)(x) uses the tiered 9%/6% commission.
+- Lean formalisation run **#1816** passed on code commit `e2c61f7f233c5c98393860b7977f499e14a3392d`; **#1817** passed the full eight-module build and unfinished-proof/axiom guard on item 14 correction commit `f69b53bc0477b26f02b420a40ac4bb53080b9ab4`.
+- Pages/provenance run **#3571** passed on documentation/provenance commit `31f96be4964cdd1f147f8adaaf60e6bdc8a0aa67`; inventory is 5,009 declaration occurrences / 5,007 unique keys across eight modules.
+- The three stale Rule 68 witness values were corrected in `e2c61f7f233c5c98393860b7977f499e14a3392d`: item 3 amounts now match R8/km; item 5(d)(x) uses the tiered 9%/6% commission. Item 14's actual telephone charges are now modelled separately and included in the total.
