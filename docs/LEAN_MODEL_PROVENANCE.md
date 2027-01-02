@@ -8,13 +8,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 |---|---:|
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2845 |
+| lean/RuleSpecificModels.lean | 2873 |
 | lean/CivilActionSequenceModels.lean | 226 |
 | lean/TrialAndRemedialModels.lean | 401 |
 | lean/CriminalAndTariffModels.lean | 204 |
 | lean/ScheduleFormCatalogue.lean | 644 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | 4952 |
+| **Total** | 4988 |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11
