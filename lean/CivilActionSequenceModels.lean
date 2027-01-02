@@ -53,57 +53,32 @@ theorem notice_to_defend_does_not_itself_waive_objection :
     ¬ NoticeWaivesObjection := by
   simp [NoticeWaivesObjection]
 
-/-! ## Rule 20 — declaration -/
+/-! ## Rule 20 — canonical declaration compatibility aliases
 
-def rule20DeclarationDeadline : DeadlineSpecification :=
-  { authority := { number := 20, subrule := some 1, suffix := "" }
-    requirement := { amount := 15, unit := .courtDays, startsAfterTrigger := true }
-    triggerDescription := "plaintiff's receipt of notice of intention to defend"
-    excludedDays := []
-    excludesPublicHolidays := true
-    firstDayExcluded := true
-    lastDayIncluded := true
-    courtMayVary := false }
+The former list-of-CalendarDay implementation duplicated Rule 20's deadline
+and content semantics. Retain its public names as aliases to the canonical
+Gregorian-date model in RuleSpecificModels; there is no independent
+elapsed-day Rule 20 model.
+-/
 
-structure DeclarationRequirement where
-  debtOrLiquidatedDemand : Bool
-  combinedSummons : Bool
-  noticeToDefendReceived : Prop
-  calendarDaysAfterReceipt : List CalendarDay
-  declarationDelivered : Prop
-  claimNatureStated : Prop
-  legalConclusionsStated : Prop
-  reliefPrayedFor : Prop
-  severalDistinctClaimsOnSeparateAndDistinctFacts : Prop
-  distinctClaimsSeparatelyStated : Prop
+abbrev rule20DeclarationDeadline : DeadlineSpecification :=
+  rule20DeclarationDeadlineSpecification
 
-def ValidDeclaration (d : DeclarationRequirement) : Prop :=
-  (d.debtOrLiquidatedDemand = true ∧ d.combinedSummons = false ∧
-    d.noticeToDefendReceived →
-      (d.declarationDelivered ∧
-        countDeadlineDays rule20DeclarationDeadline d.calendarDaysAfterReceipt ≤ 15)) ∧
-  (d.declarationDelivered →
-    (d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
-      (d.severalDistinctClaimsOnSeparateAndDistinctFacts →
-        d.distinctClaimsSeparatelyStated)))
+abbrev DeclarationRequirement := Rule20DeclarationDuty
+
+abbrev ValidDeclaration (d : DeclarationRequirement) : Prop :=
+  Rule20DeclarationCompliant d
 
 theorem declaration_contents_follow_when_delivered
-    (d : DeclarationRequirement) (h : ValidDeclaration d)
-    (hd : d.declarationDelivered) :
-    d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
-      (d.severalDistinctClaimsOnSeparateAndDistinctFacts →
-        d.distinctClaimsSeparatelyStated) :=
-  h.2 hd
-
-example :
-    countDeadlineDays rule20DeclarationDeadline
-      (rule17ExampleCourtDayWindow 21) = 15 := by
-  decide
-
-example :
-    ¬ (countDeadlineDays rule20DeclarationDeadline
-      (rule17ExampleCourtDayWindow 22) ≤ 15) := by
-  decide
+    (d : DeclarationRequirement)
+    (h : ValidDeclaration d)
+    (hrequired : Rule20DeclarationRequired d) :
+    d.declarationDelivered ∧ d.natureOfClaimStated ∧
+      d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
+      (d.severalDistinctClaimsFoundedOnSeparateAndDistinctFacts →
+        d.separateDistinctClaimsAndFacts) :=
+  rule20_declaration_must_state_claim_nature_legal_conclusions_and_relief
+    d h hrequired
 
 /-! ## Rule 21 — further particulars -/
 
