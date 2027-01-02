@@ -60,3 +60,8 @@ The Rule53 date timeline is included in the full eight-module build passed in ru
 ## Rule 53 current review calendar matrix — 2 January 2027
 
 Added 20 positive calendar witnesses across all five current Rule 53 date functions: 15-court-day record dispatch, 10-court-day amendment, 15-court-day opposition notice, 30-court-day answering affidavit and 10-court-day reply affidavit. Each function is tested from month-end (28 January 2027), year rollover (17 December 2026), leap-year boundary (28 February 2028) and Easter/public-holiday sequence (17 March 2027). Six invalid-date witnesses reject 30 February 2027. This does not close the separate source/version, record-access, service, Rule 6 set-down, decision-maker or independent-review gaps. Code commit: `cab6a695c0f0e6bcfbaf6a4df7611e6eee694301`; integrated Lean validation pending.
+
+
+## Rule 53 30-court-day resolver correction — 2 January 2027
+
+The new year-rollover/Easter matrix exposed a bounded-search defect in the 30-court-day answering-affidavit resolver: its 45-calendar-day search horizon could be shorter than the calendar span required to count 30 court days when public holidays intervene. Increased the search horizon to 60 calendar days while retaining the legal period at 30 court days and the existing next-court-day adjustment. This is a computational search bound correction, not an alteration of the prescribed period. Code commit: `e241299248a7f720dd2f874f275924ee868fd076`; integrated Lean validation pending.
