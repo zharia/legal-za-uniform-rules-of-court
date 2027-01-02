@@ -12,9 +12,9 @@ The current model represents: (1) summons process for accused or witnesses, issu
 
 The former summons predicate used the Attorney-General/deputy witness exception as an alternative to the process endorsement field. This was too broad. Rule55(1)'s exception concerns endorsement/formal issue by or on behalf of the Attorney-General for that witness process. Rule55(3) separately directs that all Circuit Court process be endorsed by the person suing it out. The shared process predicate now requires general endorsement unconditionally, including on the AG/deputy witness route. The AG-specific exception is not used to waive that separate requirement.
 
-A positive witness exercises the AG/deputy witness route while retaining general endorsement. A negative witness rejects AG/deputy witness process when that general endorsement is absent. The shared predicate also continues to require date, signature and direction to the sheriff.
+A positive witness exercises the AG/deputy witness route while retaining general endorsement. A negative witness rejects AG/deputy witness process when that general endorsement is absent. The shared predicate also continues to require date, signature and direction to the sheriff. The new issuer matrix accepts all four authorised issuer branches (Provincial registrar, Circuit Court registrar, magistrates' court clerk where no Circuit Court registrar is present, and clerk to a judge where no Circuit Court registrar is present) and rejects both fallback clerks when a Circuit Court registrar is present. Four separate negative witnesses reject missing date, issuing-officer signature, general endorsement or sheriff direction. Arrest-and-bail process accepts magistrate/judge issue and rejects an unqualified issuer.
 
-**Remaining Rule55 work:** full source/version/Gazette audit; every issuer fallback combination; date/signature/endorsement boundary cases; arrest/bail and process formalities cross-links; partial/complete circuit-town fines return conditions; execution process after record deposit; and independent practitioner review.
+**Remaining Rule55 work:** full source/version/Gazette audit; partial/complete circuit-town fines return conditions; execution process after record deposit; and independent practitioner review. The four issuer routes, both fallback exclusions, four common process-formality negatives, AG witness/general-endorsement interaction and arrest/bail issuer condition now have direct witnesses.
 
 ## Rule 56 — general criminal proceedings
 
@@ -27,3 +27,10 @@ A new integrated contract in CriminalAndTariffModels joins RuleSpecificModels' c
 ## Validation boundary
 
 The endorsement correction is in code head 120cf21ffbefa31bd66e8174f5d3f71e163cf52c. Full eight-module Lean build passed in run #1682 (https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53199059287). The recalculated all-module provenance is committed with this audit/matrix update. Pages run #3227 failed at the stale Rule55 line entry before the refresh; the refreshed provenance now includes the exact Rule55 declaration lines and six Rule56 integration declarations. The next Pages/source/browser run must pass on the resulting documentation head. Rule55 correction Lean #1682 passed; Rule56 Lean #1683 is pending. Rules55–56 remain Partial.
+
+
+## Rule 55 issuer and process-formality regression — 2 January 2027
+
+Added a reusable process fixture and 14 direct Lean examples: all four permitted issuer routes; both negative fallback cases where a Circuit Court registrar is present; the AG/deputy witness exception with and without Rule 55(3) general endorsement; separate rejection of missing issue-date, issuer signature, general endorsement and sheriff direction; and positive/negative magistrate-or-judge arrest-and-bail issue. The model's issuer fallback is now tested against the exact place-of-sitting condition in Rule 55(1). The remaining Rule 55 open work is narrowed to execution/fine-return field completeness, source/version and independent review.
+
+Code commit `1efb825a23c087864a1c2cdd342c423e9ae6cb94`; provenance refresh `01fff5fff2a224b9e81a198bc7f1f4015ac62556`. Lean and Pages validation pending.
