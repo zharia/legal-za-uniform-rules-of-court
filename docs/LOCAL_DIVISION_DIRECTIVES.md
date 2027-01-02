@@ -21,7 +21,7 @@
 
 ## Main and local seat scope — GN 7648/2026
 
-The seat and territorial-jurisdiction baseline is now separately recorded in [HIGH_COURT_SEAT_REGISTER.md](HIGH_COURT_SEAT_REGISTER.md). GN 7648, GG 54935, 2 July 2026, effective 1 July 2026, determines the areas of all main and local seats in all nine Divisions. It withdraws the prior Limpopo notice that established Lephalale as a local seat; Thohoyandou is the Limpopo local seat in the current Schedule. The Department of Justice's general court-directory page still lists Lephalale and is stale on this point; the later Gazette controls. The seat register distinguishes the 16 gazetted main/local seats from circuit courts and Phase 2 proposals. Local practice directions must now be reconciled at seat level, not presumed to apply uniformly across a Division.
+The seat and territorial-jurisdiction baseline is recorded in [HIGH_COURT_SEAT_REGISTER.md](HIGH_COURT_SEAT_REGISTER.md), with a structured Column D transcription for all 16 seats in [HIGH_COURT_SEAT_BOUNDARIES_2026.md](HIGH_COURT_SEAT_BOUNDARIES_2026.md). GN 7648, GG 54935, 2 July 2026, effective 1 July 2026, determines the areas of all main and local seats in all nine Divisions. It withdraws the prior Limpopo notice that established Lephalale as a local seat; Thohoyandou is the Limpopo local seat in the current Schedule. The Department of Justice's general court-directory page still lists Lephalale and is stale on this point; the later Gazette controls. The seat register distinguishes the 16 gazetted main/local seats from circuit courts and Phase 2 proposals. Local practice directions must now be reconciled at seat level, not presumed to apply uniformly across a Division.
 
 ## Recent operative directive digest
 
