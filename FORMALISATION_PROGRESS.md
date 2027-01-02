@@ -1,3 +1,13 @@
+# 2 January 2027 — Rule 68A global-scope and allowance-boundary correction
+
+A further audit of the source's opening paragraph found that its applicability limits govern the entire tariff, not only the appearance fee. The transport and subsistence predicates now also require non-criminal proceedings, a section 37A(1) appointment and no full-time State employment. Transport claims now require an actually and necessarily taken journey between court and the intermediary's residence/business. Subsistence claims require an obligatory service-related absence and evidence that any claimed travel distance was actually travelled.
+
+**Regression inventory:** 28/28 predicate witnesses (6 appearance, 11 transport, 11 subsistence); 2/2 exact clock-hour function boundaries; 4/4 travel-distance allowance boundaries (0, 1, 600 and 601 km). New negative witnesses cover criminal proceedings, missing appointment, full-time State employment, wrong journey endpoints, non-obligatory absence and unsupported distance.
+
+**Validation history:** Lean #1822 and #1823 failed on the first implementation attempts (proof conjunction projection, adversarial examples placed before their fixture, and a stale positive journey fixture). Those failures are not counted. The proof projection, test placement and fixture were corrected in code commit `531be0f64665d233bc222bf43c9d10ca1c66c6c3`; **Lean #1824 passed** the full eight-module build and unfinished-proof/axiom guard. Provenance line map `41a4aa2b0f17f8c84ca7ff97cf2937d8620a3471`; **Pages #3597 passed** provenance, source consistency and browser acceptance.
+
+Rule 68A remains unaccepted pending primary Gazette page-image/version proof, permitted-corpus rate reconciliation, operational claim workflow and independent practitioner review.
+
 # 2 January 2027 — Rule 68A and Rule 70 integrated validation closure
 
 - The Rule 68A scope and derived clock-hour fee changes are covered by the integrated eight-module Lean build and unfinished-proof/axiom guard. **Lean #1821 passed** on descendant code head `68c10828d12a5aae4d1a8b91d2666c8571780f31`.
