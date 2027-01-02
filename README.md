@@ -333,7 +333,7 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 
 ## M0 exit checklist — complete
 
-<badge label="100% · 7/7" color="success" /> The seven baseline deliverables are accepted. This closes inventory and scope definition only; it does not certify legal semantics or close later milestones.
+**Complete — 100% (7/7).** The seven baseline deliverables are accepted. This closes inventory and scope definition only; it does not certify legal semantics or close later milestones.
 
 - [x] 91/91 canonical Rule identifiers, including inserted/lettered identifiers, indexed and reconciled to the structural register.
 - [x] 38/38 active First and Second Schedule form identifiers indexed and reconciled to the form crosswalk.
