@@ -26933,7 +26933,7 @@ example : Rule68Item3TravelClaimCompliant
       forwardAndReturnOfficeDistanceKmOrPart := 8
       forwardAndReturnClosestCourthouseDistanceKmOrPart := 12
       billableDistanceKmOrPart := 8
-      amountCents := 6000 } := by
+      amountCents := 6400 } := by
   simp [Rule68Item3TravelClaimCompliant]
 
 example : ¬ Rule68Item3TravelClaimCompliant
@@ -26951,7 +26951,7 @@ example : Rule68Item3TravelClaimCompliant
       forwardAndReturnOfficeDistanceKmOrPart := 8
       forwardAndReturnClosestCourthouseDistanceKmOrPart := 12
       billableDistanceKmOrPart := 12
-      amountCents := 9000 } := by
+      amountCents := 9600 } := by
   simp [Rule68Item3TravelClaimCompliant]
 
 example : Rule68Item3SharedJourneyAllocationCompliant
@@ -42328,7 +42328,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       item5dXClaimed := True
       movablePropertySoldInExecution := True
       movableSaleProceedsCents := 106000
-      item5dXFeeHundredthsOfCent := 900000 } := by
+      item5dXFeeHundredthsOfCent := 954000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
     rule68MovableWritSaleCommissionHundredths]
