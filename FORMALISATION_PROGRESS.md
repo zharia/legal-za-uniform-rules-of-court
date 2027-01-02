@@ -1,5 +1,16 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 68A scope and clock-hour correction
+
+- **Source:** `Uniform-Rules-of-Court.md:6361–6435`. The appearance-fee predicate now requires all three opening-scope conditions: section 37A(1) appointment, non-criminal proceedings and no full-time State employment. A negative witness rejects criminal proceedings.
+- **Fee calculation:** the former caller-supplied hour count is removed. The model derives chargeable clock-hour blocks from the required-appearance minute and excusal minute; each block is R210, capped at R1,680 per day. It rejects reversed and out-of-range times.
+- **Tests:** 12/12 textual clause rows represented; 8/8 direct witnesses across scope, appearance, transport and subsistence; 2/2 exact clock-hour function boundary examples. This is model coverage, not full Rule acceptance.
+- **Outstanding:** Gazette page-image/version proof, Public Service rates where the permitted corpus contains them, operational claim workflow, exhaustive independent review and practitioner review.
+- **Code:** `7e21b267608fe8bb30c90f890775b298039a3f76` (non-criminal scope); `1ae4b6cd948109c266e363da6b0ef521cf09ddbe` (fee theorem projection).
+- **Provenance:** `c65cc0c1cf29354ddf2ce9eeeaff67403fbe9d55`; live inventory 5,006 declaration occurrences / 5,004 unique keys.
+- **Validation:** current code and documentation checks pending; earlier full Lean #1809 validates Rule 67 code, not these later Rule 68A commits.
+
+
 **Rule 65 integrated fixture repair — 2 January 2027:** the first build after the duty-field refinement found two older integrated witnesses in `TrialAndRemedialModels.lean` still using the former structure fields. Both witnesses now use the explicit appointment/status/enrolment/registrar-transmission fields and a post-commencement date. The integrated positive fixture is a non-resident appointment; the negative fixture is a resident appointment after commencement. All eight provenance module line maps have been refreshed in place; declaration inventory remains exactly **4,989**. Code: `f3c1cd8dd9310b26f5cd5ebd5131fa357b5060a1`; provenance: `ab076abdf591f4b94ee189b51a1ae343e14788fc`. The subsequent full Lean build is the acceptance gate.
 
 
