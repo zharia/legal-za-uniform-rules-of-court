@@ -45344,6 +45344,16 @@ example : rule45MovableSaleEarliestDate { year := 2027, month := 3, day := 17 } 
 example : rule45SheriffSaleNoticeLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 2, day := 24 } := by native_decide
 example : rule45SheriffSecondSaleNoticeLatestDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 3, day := 3 } := by native_decide
 
+/-! Rule 46A respondent opposition and earliest-hearing sequence boundaries. -/
+example : rule46ARespondentOppositionExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
+example : rule46ARespondentOppositionExpiry { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 4 } := by native_decide
+example : rule46ARespondentOppositionExpiry { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 13 } := by native_decide
+example : rule46ARespondentOppositionExpiry { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 5 } := by native_decide
+example : rule46AEarliestHearingDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 18 } := by native_decide
+example : rule46AEarliestHearingDate { year := 2026, month := 12, day := 17 } = some { year := 2027, month := 1, day := 11 } := by native_decide
+example : rule46AEarliestHearingDate { year := 2028, month := 2, day := 28 } = some { year := 2028, month := 3, day := 20 } := by native_decide
+example : rule46AEarliestHearingDate { year := 2027, month := 3, day := 17 } = some { year := 2027, month := 4, day := 12 } := by native_decide
+
 /-! Rule 46 and Rule 46A invalid trigger-date rejection across every Gregorian resolver. -/
 example : rule46ReservePriceStipulationExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule46SaleEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
