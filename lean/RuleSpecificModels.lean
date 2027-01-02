@@ -29609,7 +29609,10 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
-    countRule19NoticeDaysWithMediation] <;> native_decide
+    countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
+    Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
+    gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
+    Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool]
 
 example : ¬ Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
@@ -29618,7 +29621,10 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
-    countRule19NoticeDaysWithMediation] <;> native_decide
+    countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
+    Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
+    gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
+    Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool]
 
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
@@ -29629,7 +29635,10 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
-    countRule19NoticeDaysWithMediation] <;> native_decide
+    countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
+    Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
+    gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
+    Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool]
 
 example : ¬ Rule19OrdinaryNoticeCompliant
     { rule19MediatedNoticeFixture with
