@@ -29582,6 +29582,17 @@ theorem rule47a_demand_alone_does_not_displace_legal_aid_exemption
 
 /-! ## Rule 68A — non-criminal intermediary fees and allowances -/
 
+inductive Rule68AProofRecipient where
+  | registrar
+  | taxingMaster
+  deriving DecidableEq, Repr
+
+inductive Rule68ASubsistenceDocumentRoute where
+  | publicServicePrescribed
+  | registrarSatisfied
+  | taxingMasterSatisfied
+  deriving DecidableEq, Repr
+
 structure Rule68AIntermediaryAllowance where
   proceedingsAreNonCriminal : Prop
   intermediaryNotFullTimeStateEmployee : Prop
@@ -29598,6 +29609,7 @@ structure Rule68AIntermediaryAllowance where
   engineCapacityWithin1551To1750Maximum : Prop
   parkingOrTollClaimed : Prop
   satisfactoryProofOfParkingOrToll : Prop
+  parkingOrTollProofRecipient : Option Rule68AProofRecipient
   reasonableActualParkingOrTollExpense : Prop
   residenceAndBusinessAtDifferentLocations : Prop
   closerLocationUsedOrCourtDirectedAlternative : Prop
@@ -29609,6 +29621,7 @@ structure Rule68AIntermediaryAllowance where
   publicServiceSubsistenceRateApplied : Prop
   reasonableActualSubsistenceExpenses : Prop
   corroborativeSubsistenceDocumentsProvided : Prop
+  subsistenceDocumentRoute : Option Rule68ASubsistenceDocumentRoute
   fullAbsencePeriodClaimed : Prop
   travelDistanceKilometres : Nat
   fareIncludesMealsAndAccommodation : Prop
@@ -29650,6 +29663,7 @@ def Rule68ATransportAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop
     (a.journeyActuallyAndNecessarilyTaken ∧
       a.journeyBetweenCourtAndResidenceOrBusiness ∧
       a.satisfactoryProofOfParkingOrToll ∧
+      a.parkingOrTollProofRecipient.isSome ∧
       a.reasonableActualParkingOrTollExpense)) ∧
   (a.residenceAndBusinessAtDifferentLocations ∧
       (a.publicTransportUsed ∨ a.privateTransportUsed) →
@@ -29677,7 +29691,8 @@ def Rule68ASubsistenceAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Pr
         a.publicServiceSubsistenceRateApplied
       else
         (a.reasonableActualSubsistenceExpenses ∧
-          a.corroborativeSubsistenceDocumentsProvided)) ∧
+          a.corroborativeSubsistenceDocumentsProvided ∧
+          a.subsistenceDocumentRoute.isSome)) ∧
       ¬ a.fareIncludesMealsAndAccommodation)
 
 theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_clock_hour_capped_daily
@@ -44101,6 +44116,7 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
     engineCapacityWithin1551To1750Maximum := False
     parkingOrTollClaimed := False
     satisfactoryProofOfParkingOrToll := False
+    parkingOrTollProofRecipient := none
     reasonableActualParkingOrTollExpense := False
     residenceAndBusinessAtDifferentLocations := False
     closerLocationUsedOrCourtDirectedAlternative := False
@@ -44112,6 +44128,7 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
     publicServiceSubsistenceRateApplied := False
     reasonableActualSubsistenceExpenses := False
     corroborativeSubsistenceDocumentsProvided := False
+    subsistenceDocumentRoute := none
     fullAbsencePeriodClaimed := False
     travelDistanceKilometres := 0
     fareIncludesMealsAndAccommodation := False
@@ -44125,6 +44142,7 @@ example : Rule68ASubsistenceAllowanceCompliant
       absenceHours := 23
       reasonableActualSubsistenceExpenses := True
       corroborativeSubsistenceDocumentsProvided := True
+      subsistenceDocumentRoute := some .publicServicePrescribed
       fullAbsencePeriodClaimed := True
       subsistenceAllowanceClaimed := True } := by
   simp [Rule68ASubsistenceAllowanceCompliant,
@@ -44148,6 +44166,82 @@ example : ¬ Rule68ATransportAllowanceCompliant
       satisfactoryProofOfParkingOrToll := True
       reasonableActualParkingOrTollExpense := True } := by
   simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+/-- Rule 68A(2)(b): parking/toll proof must be produced to one of
+    the two expressly named recipients. -/
+example : Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
+      parkingOrTollClaimed := True
+      satisfactoryProofOfParkingOrToll := True
+      parkingOrTollProofRecipient := some .registrar
+      reasonableActualParkingOrTollExpense := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
+      parkingOrTollClaimed := True
+      satisfactoryProofOfParkingOrToll := True
+      parkingOrTollProofRecipient := some .taxingMaster
+      reasonableActualParkingOrTollExpense := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := True
+      journeyBetweenCourtAndResidenceOrBusiness := True
+      parkingOrTollClaimed := True
+      satisfactoryProofOfParkingOrToll := True
+      parkingOrTollProofRecipient := none
+      reasonableActualParkingOrTollExpense := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+/-- Rule 68A(3)(a)(ii): short-absence documents may use either the
+    prescribed Public Service route or the Registrar/Taxing Master route. -/
+example : Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
+      actualResidenceAbsenceHours := 23
+      absenceHours := 23
+      reasonableActualSubsistenceExpenses := True
+      corroborativeSubsistenceDocumentsProvided := True
+      subsistenceDocumentRoute := some .registrarSatisfied
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
+      actualResidenceAbsenceHours := 23
+      absenceHours := 23
+      reasonableActualSubsistenceExpenses := True
+      corroborativeSubsistenceDocumentsProvided := True
+      subsistenceDocumentRoute := some .taxingMasterSatisfied
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : ¬ Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      absenceObligedForIntermediaryService := True
+      actualResidenceAbsenceHours := 23
+      absenceHours := 23
+      reasonableActualSubsistenceExpenses := True
+      corroborativeSubsistenceDocumentsProvided := True
+      subsistenceDocumentRoute := none
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
 
 example : rule68AClockHourBlocks 540 599 = some 1 := by native_decide
 example : rule68AClockHourBlocks 540 600 = some 2 := by native_decide
