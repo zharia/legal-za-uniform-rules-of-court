@@ -29613,7 +29613,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
     Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
     Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
-    validGregorianDate, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
+    validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
 
 example : ¬ Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
@@ -29626,7 +29626,7 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
     Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
     Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
-    validGregorianDate, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
+    validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
 
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
@@ -29641,7 +29641,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
     Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
     Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
-    validGregorianDate, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
+    validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
 
 example : ¬ Rule19OrdinaryNoticeCompliant
     { rule19MediatedNoticeFixture with
