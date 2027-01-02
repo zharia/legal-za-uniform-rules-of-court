@@ -29,7 +29,7 @@
 - Rule 29(2)(b): party who applied for the trial date delivers notice to all other parties within 10 court days after registrar notification; the date clock is executable.
 - Existing positive theorems prove each of the four closure routes and the trial-notice duties.
 - New negative witnesses reject closure where any one of the joined-issue conditions is absent; the last day has elapsed but the pleading was filed; the written agreement was not filed; or the disagreement route lacks the application or court declaration. Further witnesses reject registrar failure, applicant failure to notify and invalid trial-notice dates.
-- Outstanding: integrated 10/11-day boundary confirmation, positive fixture coverage for each closure route, and broader calendar continuity.
+- Rule 29's 10/11-day boundary now has explicit timely/late witnesses, including month-end, cross-year, leap-day and public-holiday expiry functions. Remaining: positive fixture coverage for each closure route and broader calendar continuity.
 
 ## Rule 30 — Irregular proceedings (source lines 2076–2113)
 
@@ -40,7 +40,7 @@
 - Rule 30(5): source marks the subrule repealed; no operative duty is modelled.
 - Executable witnesses accept the last day of the 15-day application window and reject the next day; reject late notice; reject application on the cure-period expiry date; accept application on the following day; reject invalid dates.
 - Negative witnesses reject missing other-party step, applicant standing, all-party notice, particulars, hearing, irregularity finding, and a non-exclusive extension application.
-- Outstanding: full 10/11-day and 15/16-day boundary matrix for every sequence; explicit no-knowing-step and remedy-scope countermodels; broader calendar continuity; source/version proof.
+- Rule 30 now has explicit 10/11-day awareness and cure boundaries, the exact 15th application day and rejection after the window, plus month-end, cross-year, leap-day, public-holiday and invalid-date expiry witnesses for all three sequential clocks. Remaining: broader no-knowing-step and remedy-scope countermodels, full calendar continuity and source/version proof.
 
 ## Rule 30A — Non-compliance with Rules and Court Orders (source lines 2114–2134)
 
@@ -110,3 +110,8 @@ The Rule 31 test batch covers both confession verification alternatives, the div
 
 
 **Validation:** the Rule 30/30A and Rule 31/32 regression suite passed full Lean build and unfinished-proof/axiom guard in [run #52982614936](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52982614936) for `b6af9f00a57ea86d5faa66442e7d9009f9b46511`. The Rule 30 challenge fixture was corrected to the actual final day of its 15-court-day application window (13 May 2026); the earlier 14 May date was late and could not serve as a positive fixture.
+
+
+## Rule 29/30 sequential deadline boundary batch — 2 January 2027
+
+Rule 29 now has an explicit last-day/next-day trial-notice pair. Rule 30 now proves rejection of an application on the cure-period expiry date, acceptance on the following day, and acceptance on the exact fifteenth application day (in addition to the existing late-day rejection). The separate Rule 29 and Rule 30 expiry functions have month-end, cross-year, leap-day, public-holiday and invalid-date tests. These tests use the Rule 1 court-day resolver. Lean run #1758 is the integrated acceptance gate; provenance line references were refreshed in the current commit.
