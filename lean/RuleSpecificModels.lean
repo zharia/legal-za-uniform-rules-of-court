@@ -45261,6 +45261,21 @@ example : rule37MinutesLatestDate { year := 2027, month := 2, day := 30 } = none
 example : rule37BSetDownExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule37BRegistrarNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rule 46 and Rule 46A invalid trigger-date rejection across every Gregorian resolver. -/
+example : rule46ReservePriceStipulationExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46SaleEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46SalePublicationEarliestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46SalePublicationLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46SheriffNoticeToCreditorsLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46ConditionsPreparationLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46FurtherConditionsLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46ConditionsSettlementLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46ConditionsInspectionStartDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46ConditionsServiceLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46ConditionsModificationLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46ARespondentOppositionExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule46AEarliestHearingDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+
 /-! Rule 49A and Rule 51 ten-court-day appeal notice boundary matrix. -/
 example : rule49ACriminalAppealNoticeExpiry { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 2, day := 11 } := by native_decide
 example : rule51CriminalAppealHearingNoticeLatestDate { year := 2027, month := 1, day := 28 } = some { year := 2027, month := 1, day := 14 } := by native_decide
