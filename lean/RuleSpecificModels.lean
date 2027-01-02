@@ -8943,7 +8943,7 @@ example : Rule20DeclarationDateTimely
 /- Rule 20 trigger-day, month-end and leap-year boundaries. -/
 example : Rule20DeclarationDateTimely
     { year := 2027, month := 1, day := 28 }
-    { year := 2027, month := 1, day := 28 } = false := by
+    { year := 2027, month := 1, day := 28 } = true := by
   native_decide
 
 example : Rule20DeclarationDateTimely
@@ -29559,6 +29559,7 @@ example : Rule19OrdinaryNoticeCompliant rule19MediatedNoticeFixture := by
     Rule19WeekdayForOrdinal,
     Rule19MediatedCalendarDaysConsecutive,
     elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
+    gregorianDateOnOrBefore,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29574,6 +29575,7 @@ example : ¬ Rule19OrdinaryNoticeCompliant
     Rule19WeekdayForOrdinal,
     Rule19MediatedCalendarDaysConsecutive,
     elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
+    gregorianDateOnOrBefore,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29591,6 +29593,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
     Rule19WeekdayForOrdinal,
     Rule19MediatedCalendarDaysConsecutive,
     elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
+    gregorianDateOnOrBefore,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29608,6 +29611,7 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
     Rule19WeekdayForOrdinal,
     Rule19MediatedCalendarDaysConsecutive,
     elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
+    gregorianDateOnOrBefore,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29627,6 +29631,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
     Rule19WeekdayForOrdinal,
     Rule19MediatedCalendarDaysConsecutive,
     elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
+    gregorianDateOnOrBefore,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29647,6 +29652,7 @@ example : ¬ Rule19OrdinaryNoticeCompliant
     Rule19WeekdayForOrdinal,
     Rule19MediatedCalendarDaysConsecutive,
     elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
+    gregorianDateOnOrBefore,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -30103,21 +30109,15 @@ example : ¬ Rule19OrdinaryNoticeWithinTenDays
   decide
 
 example : Rule19VacationDay
-    { weekday := .wednesday, isPublicHoliday := false
-           month := 12
-           dayOfMonth := 16 } = true := by
+    (Rule19CalendarDay.mk .wednesday false 12 16) = true := by
   decide
 
 example : Rule19VacationDay
-    { weekday := .wednesday, isPublicHoliday := false
-           month := 1
-           dayOfMonth := 15 } = true := by
+    (Rule19CalendarDay.mk .wednesday false 1 15) = true := by
   decide
 
 example : Rule19VacationDay
-    { weekday := .monday, isPublicHoliday := false
-           month := 12
-           dayOfMonth := 15 } = false := by
+    (Rule19CalendarDay.mk .monday false 12 15) = false := by
   decide
 
 
