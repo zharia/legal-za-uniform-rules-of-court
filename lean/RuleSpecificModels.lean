@@ -29643,8 +29643,7 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     rule19_mediated_calendar_window_30_valid, rule19_mediated_fixture_suspension_valid,
-    countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
-    Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
+    countRule19NoticeDaysWithMediation, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
     Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
     validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
@@ -29659,8 +29658,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     rule19_mediated_calendar_window_17_valid, rule19_mediated_fixture_suspension_valid,
-    countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
-    Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
+    countRule19NoticeDaysWithMediation, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
     Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
     validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
